@@ -149,6 +149,51 @@
     <div id="studentPortalContent" class="p-4 md:p-6 space-y-5"></div>
   </div>
 
+  <!-- ==================== ৩.২ ফাইল লিংক লগইন গেট (দোকানদার / প্রিন্ট-অনলি) ==================== -->
+  <div id="filePortalLoginGate" class="hidden flex-1 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800 p-6 md:p-8 w-full max-w-md text-center">
+      <div class="w-16 h-16 bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-xs">
+        <i data-lucide="printer" class="w-8 h-8"></i>
+      </div>
+      <span id="filePortalBadge" class="inline-block bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-300 text-[11px] font-bold px-3 py-1 rounded-full mb-2">
+        ফাইল প্রিন্ট ও ডাউনলোড
+      </span>
+      <h2 id="filePortalWelcomeTitle" class="text-xl md:text-2xl font-bold text-slate-900 dark:text-white leading-snug">
+        ডকুমেন্ট ফাইল পোর্টাল
+      </h2>
+      <p id="filePortalWelcomeSubtitle" class="text-xs md:text-sm text-slate-600 dark:text-slate-400 mt-2 mb-6 leading-relaxed">
+        ফাইলগুলো দেখতে ও প্রিন্ট করতে ফাইল পাসওয়ার্ড দিন
+      </p>
+
+      <form id="filePortalLoginForm" class="space-y-4">
+        <input type="text" id="filePortalKeyInput" placeholder="ফাইল পাসওয়ার্ড লিখুন" required
+          class="input-box text-center text-base font-mono tracking-wider py-3.5">
+        <button type="submit" id="filePortalLoginBtn"
+          class="w-full bg-sky-600 hover:bg-sky-700 text-white font-semibold py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+          <i data-lucide="unlock" class="w-4 h-4"></i>
+          <span>ফাইলগুলো দেখুন</span>
+        </button>
+      </form>
+      <p id="filePortalLoginError" class="text-rose-500 text-xs font-medium mt-3 hidden"></p>
+    </div>
+  </div>
+
+  <!-- ==================== ৩.৩ ফাইল লিংক ভিউ (দোকানদার / প্রিন্ট-অনলি) ==================== -->
+  <div id="filePortalView" class="hidden w-full max-w-3xl mx-auto flex-1">
+    <div class="bg-white dark:bg-slate-900 md:my-6 md:rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+      <div class="p-4 md:p-6 border-b border-slate-100 dark:border-slate-800 flex flex-wrap gap-3 justify-between items-center bg-slate-50/70 dark:bg-slate-800/40">
+        <div>
+          <h3 id="filePortalStudentName" class="text-lg font-bold text-slate-900 dark:text-white">ডকুমেন্ট সমূহ</h3>
+          <p id="filePortalStudentId" class="text-xs text-slate-500 dark:text-slate-400"></p>
+        </div>
+        <button onclick="downloadFilePortalZip()" id="filePortalZipBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 shadow-sm">
+          <i data-lucide="file-archive" class="w-4 h-4"></i> সব ফাইল ZIP ডাউনলোড
+        </button>
+      </div>
+      <div id="filePortalContent" class="p-4 md:p-6 space-y-4"></div>
+    </div>
+  </div>
+
   <!-- ==================== মূল অ্যাডমিন ড্যাশবোর্ড ==================== -->
   <div id="mainApp" class="hidden w-full max-w-6xl mx-auto flex-1">
 
@@ -530,6 +575,40 @@
           </div>
           <input type="checkbox" id="showPasswordsToggle" class="w-5 h-5 accent-emerald-600 rounded cursor-pointer">
         </label>
+
+        <!-- ফাইল লিংক (দোকানদার / প্রিন্ট-অনলি) কন্ট্রোল -->
+        <div class="bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800 p-3.5 rounded-2xl space-y-2.5">
+          <label class="flex items-center justify-between cursor-pointer">
+            <div>
+              <span class="text-xs font-bold text-sky-900 dark:text-sky-200 flex items-center gap-1.5">
+                <i data-lucide="printer" class="w-3.5 h-3.5 text-sky-600"></i> ফাইল লিংক (দোকান / প্রিন্ট-অনলি)
+              </span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400 block">দোকানদার শুধু ফাইল প্রিন্ট/ডাউনলোড করতে পারবে, কোনো পাসওয়ার্ড বা ড্রাইভ লিংক দেখবে না</span>
+            </div>
+            <input type="checkbox" id="fileLinkEnabledToggle" onchange="toggleFileLinkFields()" class="w-5 h-5 accent-sky-600 rounded cursor-pointer shrink-0 ml-2">
+          </label>
+
+          <div id="fileLinkFieldsBox" class="space-y-2 pt-1 border-t border-sky-200/70 dark:border-sky-800/60">
+            <div>
+              <label class="text-[11px] font-bold text-slate-600 dark:text-slate-300">ফাইল লিংক পাসওয়ার্ড</label>
+              <div class="flex gap-2 mt-1">
+                <input type="text" id="fileKeyInput" placeholder="ফাইল পাসওয়ার্ড" class="input-box font-mono font-bold text-sky-800 dark:text-sky-300 text-xs">
+                <button type="button" onclick="regenerateFileCredentials()" class="px-2.5 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 rounded-xl text-[11px] font-semibold text-slate-700 dark:text-slate-200 shrink-0">
+                  নতুন পাসওয়ার্ড
+                </button>
+              </div>
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-600 dark:text-slate-300">ফাইল লিংক (দোকানদারের জন্য)</label>
+              <div class="flex gap-2 mt-1">
+                <input type="text" id="generatedFileUrl" readonly class="input-box bg-white dark:bg-slate-800 text-[11px] font-mono">
+                <button type="button" onclick="copyText(document.getElementById('generatedFileUrl').value, 'ফাইল লিংক')" class="px-2.5 py-1.5 bg-sky-600 text-white rounded-xl text-[11px] font-semibold shrink-0">
+                  কপি
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -568,7 +647,7 @@
       <div class="grid grid-cols-2 gap-2">
         <div>
           <label class="text-[11px] font-semibold text-slate-500">বিশ্ববিদ্যালয় (ঐচ্ছিক)</label>
-          <select id="msgUniSelect" onchange="applySelectedTemplate()" class="input-box text-xs mt-0.5">
+          <select id="msgUniSelect" onchange="onMsgUniChange()" class="input-box text-xs mt-0.5">
             <option value="">সাধারণ / সকল</option>
             <option value="DU">ঢাকা বিশ্ববিদ্যালয় (DU)</option>
             <option value="RU">রাজশাহী বিশ্ববিদ্যালয় (RU)</option>
@@ -679,7 +758,7 @@
 
   <script>
     // আপনার Google Apps Script Web App URL
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzIOVMiXckOHlHPfr9gkV-bEHE5ImYx_a1TqZ4klE3LWFtOswtdNEv0Cu08Dgy8ckW-/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw4UrLUMmeJb13smZF2NvDGDIJOUaQ7sWiVjB3HhCN9Z5Sc3TI56vPA5hC5uXRiw-9Y/exec";
     const AVAILABLE_UNITS = ["A", "B", "C", "D", "E", "IBA"];
 
     const CORE_UNIS = [
@@ -703,6 +782,8 @@
     let activeProfileStudent = null;
     let currentPortalToken = "";
     let currentPortalKey = "";
+    let currentFileToken = "";
+    let currentFileKey = "";
     let appSettings = { uniLinks: {}, templates: [], adminWhatsApp: "8801814892163" };
     let selectedTemplateIdx = 0;
 
@@ -736,9 +817,16 @@
     // ==================== URL চেক: এনক্রিপ্টেড পোর্টাল নাকি অ্যাডমিন ====================
     const urlParams = new URLSearchParams(window.location.search);
     const portalTokenParam = urlParams.get("portal");
+    const filesTokenParam = urlParams.get("files");
 
     window.addEventListener("DOMContentLoaded", async () => {
-      if (portalTokenParam) {
+      if (filesTokenParam) {
+        currentFileToken = filesTokenParam.trim();
+        document.getElementById("adminLoginGate").classList.add("hidden");
+        document.getElementById("filePortalLoginGate").classList.remove("hidden");
+        await loadFilePortalWelcomeName(currentFileToken);
+        lucide.createIcons();
+      } else if (portalTokenParam) {
         currentPortalToken = portalTokenParam.trim();
         document.getElementById("adminLoginGate").classList.add("hidden");
         document.getElementById("studentLoginGate").classList.remove("hidden");
@@ -1429,6 +1517,33 @@
         `;
       });
 
+      const unappliedList = CORE_UNIS.filter(u => {
+        const hasBase = c[u.base] || c[u.base + 1] || c[u.base + 2] || c[u.base + 3];
+        const r = rich[u.key] || {};
+        const hasRich = r.unit || r.roll || (r.docs && r.docs.length);
+        return !hasBase && !hasRich;
+      });
+      const unappliedUnisHtml = unappliedList.length ? `
+        <div class="bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 space-y-2.5">
+          <h4 class="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+            <i data-lucide="globe" class="w-4 h-4 text-slate-500"></i> আবেদন করা হয়নি এমন বিশ্ববিদ্যালয়সমূহ
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${unappliedList.map(u => {
+              const link = uLinks[u.key] || "";
+              return `
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+                  <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">${escapeHtml(u.name)} (${escapeHtml(u.short)})</span>
+                  ${link
+                    ? `<a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" class="no-print text-[11px] font-bold bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 px-2.5 py-1 rounded-lg hover:bg-sky-100 flex items-center gap-1 shrink-0">আবেদন পোর্টাল <i data-lucide="external-link" class="w-3 h-3"></i></a>`
+                    : `<span class="text-[10px] text-slate-400">লিংক সেট নেই</span>`}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      ` : "";
+
       let adminAccessBox = "";
       if (!isReadOnlyStudent) {
         const savedKey = (c[48] || "").trim();
@@ -1495,6 +1610,7 @@
         <div class="space-y-3">
           <h4 class="font-bold text-slate-900 dark:text-white text-base">বিশ্ববিদ্যালয়সমূহের আবেদন ও ডকুমেন্ট</h4>
           ${unisHtml || `<p class="text-xs text-slate-400">কোনো বিশ্ববিদ্যালয়ের তথ্য যোগ করা হয়নি।</p>`}
+          ${unappliedUnisHtml}
         </div>
       `;
     }
@@ -1548,15 +1664,38 @@
       if (!existingKey) existingKey = generateStrongPassword(10);
       if (!existingToken) existingToken = generateSecureToken(28);
 
-      let pSet = { showPasswords: true };
-      try { pSet = JSON.parse(c[52] || '{"showPasswords":true}'); } catch (e) {}
+      let pSet = { showPasswords: true, fileLinkEnabled: false, fileToken: "", fileKey: "" };
+      try { pSet = Object.assign(pSet, JSON.parse(c[52] || "{}")); } catch (e) {}
+
+      const fileToken = (pSet.fileToken || "").trim() || generateSecureToken(24);
+      const fileKey = (pSet.fileKey || "").trim() || generateStrongPassword(6);
 
       document.getElementById("shareKeyInput").value = existingKey;
       document.getElementById("showPasswordsToggle").checked = pSet.showPasswords !== false;
+      document.getElementById("fileLinkEnabledToggle").checked = pSet.fileLinkEnabled === true;
+      document.getElementById("fileKeyInput").value = fileKey;
+
       const baseUrl = window.location.origin + window.location.pathname;
       document.getElementById("generatedShareUrl").value = `${baseUrl}?portal=${encodeURIComponent(existingToken)}`;
+      document.getElementById("generatedFileUrl").value = `${baseUrl}?files=${encodeURIComponent(fileToken)}`;
+      toggleFileLinkFields();
       document.getElementById("shareConfigModal").classList.remove("hidden");
       lucide.createIcons();
+    }
+
+    function toggleFileLinkFields() {
+      const enabled = document.getElementById("fileLinkEnabledToggle").checked;
+      const box = document.getElementById("fileLinkFieldsBox");
+      if (box) box.style.opacity = enabled ? "1" : "0.55";
+    }
+
+    function regenerateFileCredentials() {
+      const newFileKey = generateStrongPassword(6);
+      const newFileToken = generateSecureToken(24);
+      const baseUrl = window.location.origin + window.location.pathname;
+      document.getElementById("fileKeyInput").value = newFileKey;
+      document.getElementById("generatedFileUrl").value = `${baseUrl}?files=${encodeURIComponent(newFileToken)}`;
+      showToast("নতুন ফাইল লিংক ও পাসওয়ার্ড তৈরি হয়েছে (সেভ করুন)");
     }
 
     function closeShareConfigModal() {
@@ -1578,6 +1717,11 @@
       const shareUrl = document.getElementById("generatedShareUrl").value;
       const showPasswords = document.getElementById("showPasswordsToggle").checked;
       const portalToken = new URL(shareUrl).searchParams.get("portal") || "";
+
+      const fileLinkEnabled = document.getElementById("fileLinkEnabledToggle").checked;
+      const fileKey = document.getElementById("fileKeyInput").value.trim();
+      const fileUrl = document.getElementById("generatedFileUrl").value;
+      const fileToken = new URL(fileUrl).searchParams.get("files") || "";
       const btn = document.getElementById("saveShareKeyBtn");
 
       if (!shareKey || !portalToken) { alert("সিক্রেট কী ও লিংক সঠিক নয়!"); return; }
@@ -1592,17 +1736,23 @@
           studentId: activeProfileStudent.cols[0],
           shareKey,
           portalToken,
-          showPasswords
+          showPasswords,
+          fileLinkEnabled,
+          fileToken,
+          fileKey
         });
         if (result.status === "success") {
           activeProfileStudent.cols[48] = shareKey;
           activeProfileStudent.cols[49] = portalToken;
-          activeProfileStudent.cols[52] = JSON.stringify({ showPasswords });
+          activeProfileStudent.cols[52] = JSON.stringify(result.portalSettings || { showPasswords, fileLinkEnabled, fileToken, fileKey });
           updateDashboardStats();
           renderStudentGrid();
           openStudentProfile(activeProfileStudent.cols[0]);
 
-          const msg = `🎓 ভর্তি আবেদন ও অ্যাডমিট কার্ড পোর্টাল\nস্বাগতম ${activeProfileStudent.cols[1]}!\n\nতোমার সকল বিশ্ববিদ্যালয়ের আবেদন তথ্য ও অ্যাডমিট কার্ড দেখতে নিচের লিংকে প্রবেশ করো:\n🔗 পোর্টাল লিংক: ${shareUrl}\n🔑 সিক্রেট কী: ${shareKey}`;
+          const filePart = fileLinkEnabled
+            ? `\n\n🖨️ দোকানদারের জন্য প্রিন্ট/ফাইল লিংক (শুধুমাত্র ফাইল প্রিন্ট ও ডাউনলোড, কোনো পাসওয়ার্ড দেখা যাবে না):\n🔗 ফাইল লিংক: ${fileUrl}\n🔑 ফাইল পাসওয়ার্ড: ${fileKey}`
+            : "";
+          const msg = `🎓 ভর্তি আবেদন ও অ্যাডমিট কার্ড পোর্টাল\nস্বাগতম ${activeProfileStudent.cols[1]}!\n\n📌 তোমার ব্যক্তিগত পোর্টাল (সব তথ্য, পাসওয়ার্ড ও ডকুমেন্ট):\n🔗 পোর্টাল লিংক: ${shareUrl}\n🔑 সিক্রেট কী: ${shareKey}${filePart}`;
           navigator.clipboard.writeText(msg);
           showToast("সেভ হয়েছে এবং মেসেজ কপি হয়েছে!");
           closeShareConfigModal();
@@ -1681,6 +1831,27 @@
       applySelectedTemplate();
     }
 
+    function onMsgUniChange() {
+      if (activeProfileStudent) {
+        const selectedUni = document.getElementById("msgUniSelect").value;
+        const unitInput = document.getElementById("msgUnitInput");
+        if (selectedUni) {
+          let rich = {};
+          try { rich = JSON.parse(activeProfileStudent.cols[46] || "{}"); } catch (e) {}
+          const uniObj = CORE_UNIS.find(u => u.short === selectedUni);
+          const uData = uniObj ? (rich[uniObj.key] || {}) : {};
+          if (uData.unit) {
+            unitInput.value = uData.unit;
+          } else {
+            unitInput.value = "";
+          }
+        } else {
+          unitInput.value = "";
+        }
+      }
+      applySelectedTemplate();
+    }
+
     function applySelectedTemplate() {
       if (!activeProfileStudent) return;
       const c = activeProfileStudent.cols;
@@ -1694,13 +1865,25 @@
       const baseUrl = window.location.origin + window.location.pathname;
       const link = token ? `${baseUrl}?portal=${encodeURIComponent(token)}` : baseUrl;
 
+      let pSet = { fileLinkEnabled: false, fileToken: "", fileKey: "" };
+      try { pSet = Object.assign(pSet, JSON.parse(c[52] || "{}")); } catch (e) {}
+      const fileLink = pSet.fileToken ? `${baseUrl}?files=${encodeURIComponent(pSet.fileToken)}` : "(ফাইল লিংক তৈরি করা হয়নি)";
+      const fileKey = pSet.fileKey || "(সেট করা হয়নি)";
+      const fileBlock = (pSet.fileLinkEnabled && pSet.fileToken)
+        ? `\n\n🖨️ দোকানদারের জন্য প্রিন্ট/ফাইল লিংক (শুধুমাত্র ফাইল প্রিন্ট ও ডাউনলোড, কোনো পাসওয়ার্ড দেখা যাবে না):\n🔗 ফাইল লিংক: ${fileLink}\n🔑 ফাইল পাসওয়ার্ড: ${fileKey}`
+        : "";
+
       let text = tpl.body
         .replace(/\{name\}/g, c[1] || "")
         .replace(/\{id\}/g, c[0] || "")
         .replace(/\{uni\}/g, uni)
         .replace(/\{unit\}/g, unit ? `(${unit})` : "")
         .replace(/\{link\}/g, link)
-        .replace(/\{key\}/g, key);
+        .replace(/\{key\}/g, key)
+        .replace(/\{fileLink\}/g, fileLink)
+        .replace(/\{fileKey\}/g, fileKey)
+        .replace(/\{fileBlock\}/g, fileBlock)
+        .replace(/ -এর/g, "-এর");
 
       document.getElementById("msgPreviewBox").value = text;
     }
@@ -1753,8 +1936,47 @@
             </div>
           `;
 
+          const pSet = data.portalSettings || { fileLinkEnabled: false, fileToken: "", fileKey: "" };
+          const baseUrl = window.location.origin + window.location.pathname;
+          const fileUrl = pSet.fileToken ? `${baseUrl}?files=${encodeURIComponent(pSet.fileToken)}` : "";
+          const fileLinkManageHtml = `
+            <div class="bg-sky-50/80 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800 rounded-2xl p-4 space-y-3 no-print">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <h4 class="font-bold text-sky-950 dark:text-sky-200 text-sm flex items-center gap-1.5">
+                    <i data-lucide="printer" class="w-4 h-4 text-sky-600"></i> দোকানদারের জন্য ফাইল লিংক (প্রিন্ট-অনলি)
+                  </h4>
+                  <p class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">কম্পিউটার দোকান থেকে ডকুমেন্ট প্রিন্ট/ডাউনলোড করতে এই লিংক দিন। এতে কোনো পাসওয়ার্ড দেখা যাবে না।</p>
+                </div>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer shrink-0">
+                  <span class="text-[11px] font-bold text-slate-700 dark:text-slate-300" id="studentFileStatusText">${pSet.fileLinkEnabled ? "চালু (ON)" : "বন্ধ (OFF)"}</span>
+                  <input type="checkbox" id="studentFileLinkToggle" ${pSet.fileLinkEnabled ? "checked" : ""} onchange="saveStudentFileLinkSettings()" class="w-5 h-5 accent-sky-600 rounded cursor-pointer">
+                </label>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                <div>
+                  <label class="text-[11px] font-bold text-slate-600 dark:text-slate-300">ফাইল লিংক পাসওয়ার্ড (এডিট করা যাবে)</label>
+                  <div class="flex gap-1.5 mt-1">
+                    <input type="text" id="studentFileKeyInput" value="${escapeHtml(pSet.fileKey || '')}" placeholder="নতুন পাসওয়ার্ড" class="input-box text-xs font-mono font-bold">
+                    <button type="button" onclick="saveStudentFileLinkSettings()" id="studentFileSaveBtn" class="px-3 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-bold shrink-0">সেভ</button>
+                  </div>
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold text-slate-600 dark:text-slate-300">ফাইল লিংক</label>
+                  <div class="flex gap-1.5 mt-1">
+                    <input type="text" id="studentFileUrlInput" readonly value="${escapeHtml(fileUrl || 'সেভ করলে লিংক তৈরি হবে')}" class="input-box text-[11px] font-mono bg-white dark:bg-slate-900">
+                    <button type="button" onclick="shareStudentFileLink()" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shrink-0 flex items-center gap-1">
+                      <i data-lucide="share-2" class="w-3.5 h-3.5"></i> শেয়ার
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
           document.getElementById("studentPortalContent").innerHTML = `
             <div id="printableArea" class="space-y-5">${buildStudentProfileHTML(sCols, true, data.uniLinks)}</div>
+            ${fileLinkManageHtml}
             ${reportBoxHtml}
           `;
           lucide.createIcons();
@@ -1770,6 +1992,255 @@
       btn.innerHTML = `<span>তথ্য আনলক করুন</span><i data-lucide="unlock" class="w-4 h-4"></i>`;
       lucide.createIcons();
     });
+
+    // ==================== স্টুডেন্ট পোর্টাল থেকে ফাইল লিংক ম্যানেজ ====================
+    async function saveStudentFileLinkSettings() {
+      const enabled = document.getElementById("studentFileLinkToggle").checked;
+      const fileKey = document.getElementById("studentFileKeyInput").value.trim();
+      const statusText = document.getElementById("studentFileStatusText");
+      const btn = document.getElementById("studentFileSaveBtn");
+      if (statusText) statusText.innerText = enabled ? "চালু (ON)" : "বন্ধ (OFF)";
+      if (btn) { btn.disabled = true; btn.innerText = "..."; }
+
+      try {
+        const res = await apiPost({
+          action: "updateStudentFileSettings",
+          token: currentPortalToken,
+          key: currentPortalKey,
+          fileLinkEnabled: enabled,
+          fileKey: fileKey
+        });
+        if (res.status === "success" && res.portalSettings) {
+          const baseUrl = window.location.origin + window.location.pathname;
+          const fileUrl = `${baseUrl}?files=${encodeURIComponent(res.portalSettings.fileToken)}`;
+          document.getElementById("studentFileUrlInput").value = fileUrl;
+          document.getElementById("studentFileKeyInput").value = res.portalSettings.fileKey || "";
+          showToast(enabled ? "ফাইল লিংক চালু ও সেভ হয়েছে!" : "ফাইল লিংক বন্ধ করা হয়েছে!");
+        } else {
+          alert(res.message || "সেভ করা যায়নি।");
+        }
+      } catch (e) {
+        alert("নেটওয়ার্ক সমস্যা হয়েছে।");
+      }
+      if (btn) { btn.disabled = false; btn.innerText = "সেভ"; }
+    }
+
+    function shareStudentFileLink() {
+      const url = document.getElementById("studentFileUrlInput").value;
+      const key = document.getElementById("studentFileKeyInput").value.trim();
+      if (!url || !url.includes("?files=")) {
+        alert("আগে সেভ বাটনে ক্লিক করে লিংক তৈরি করুন।");
+        return;
+      }
+      const msg = `🖨️ ফাইল প্রিন্ট ও ডাউনলোড লিংক:\n🔗 লিংক: ${url}\n🔑 পাসওয়ার্ড: ${key}`;
+      if (navigator.share) {
+        navigator.share({ title: "ফাইল প্রিন্ট লিংক", text: msg }).catch(() => copyText(msg, "ফাইল লিংক মেসেজ"));
+      } else {
+        copyText(msg, "ফাইল লিংক মেসেজ");
+      }
+    }
+
+    // ==================== ফাইল লিংক পোর্টাল (দোকানদার / প্রিন্ট-অনলি) ====================
+    async function loadFilePortalWelcomeName(fileToken) {
+      const titleEl = document.getElementById("filePortalWelcomeTitle");
+      const subEl = document.getElementById("filePortalWelcomeSubtitle");
+      try {
+        const data = await apiPost({ action: "getFilePortalWelcome", fileToken });
+        if (data.status === "success" && data.studentName) {
+          document.getElementById("filePortalBadge").innerText = `Student ID: #${data.studentId}`;
+          titleEl.innerText = `${data.studentName} — ডকুমেন্ট ফাইল`;
+          subEl.innerText = "ফাইলগুলো প্রিন্ট বা ডাউনলোড করতে নিচে ফাইল পাসওয়ার্ড দিন।";
+        } else {
+          titleEl.innerText = "ফাইল লিংক বন্ধ বা মেয়াদোত্তীর্ণ";
+          subEl.innerText = data.message || "এই লিংকটি বর্তমানে সক্রিয় নেই।";
+          document.getElementById("filePortalLoginForm").classList.add("hidden");
+        }
+      } catch (e) {}
+    }
+
+    document.getElementById("filePortalLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fileKey = document.getElementById("filePortalKeyInput").value.trim();
+      const btn = document.getElementById("filePortalLoginBtn");
+      const err = document.getElementById("filePortalLoginError");
+      err.classList.add("hidden");
+      btn.disabled = true;
+      btn.innerText = "যাচাই করা হচ্ছে...";
+
+      try {
+        const data = await apiPost({ action: "getFilePortalData", fileToken: currentFileToken, fileKey });
+        if (data.status === "success") {
+          currentFileKey = fileKey;
+          document.getElementById("filePortalLoginGate").classList.add("hidden");
+          document.getElementById("filePortalView").classList.remove("hidden");
+          document.getElementById("filePortalStudentName").innerText = `${data.studentName} — ডকুমেন্ট সমূহ`;
+          document.getElementById("filePortalStudentId").innerText = `Student ID: #${data.studentId}`;
+          renderFilePortalDocs(data.docs || [], data.unappliedUnis || [], data.uniLinks || {});
+          lucide.createIcons();
+        } else {
+          err.innerText = data.message || "ভুল পাসওয়ার্ড!";
+          err.classList.remove("hidden");
+        }
+      } catch (error) {
+        err.innerText = "নেটওয়ার্ক সমস্যা হয়েছে। আবার চেষ্টা করুন।";
+        err.classList.remove("hidden");
+      }
+      btn.disabled = false;
+      btn.innerHTML = `<i data-lucide="unlock" class="w-4 h-4"></i><span>ফাইলগুলো দেখুন</span>`;
+      lucide.createIcons();
+    });
+
+    function renderFilePortalDocs(docs, unappliedUnis = [], uniLinks = {}) {
+      const container = document.getElementById("filePortalContent");
+      let html = "";
+      if (!docs.length) {
+        html += `<div class="text-center py-8 text-slate-500 text-sm">কোনো ডকুমেন্ট সংরক্ষিত নেই।</div>`;
+      } else {
+        const grouped = {};
+        docs.forEach(d => {
+          if (!grouped[d.uni]) grouped[d.uni] = [];
+          grouped[d.uni].push(d);
+        });
+        html += Object.keys(grouped).map(uni => `
+          <div class="border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
+            <div class="bg-slate-50 dark:bg-slate-800/70 px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 font-bold text-sm text-slate-800 dark:text-slate-200 flex items-center gap-2">
+              <i data-lucide="folder" class="w-4 h-4 text-sky-600"></i> ${escapeHtml(uni)}
+            </div>
+            <div class="divide-y divide-slate-100 dark:divide-slate-800">
+              ${grouped[uni].map(d => `
+                <div class="p-3.5 flex flex-wrap items-center justify-between gap-2 hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <i data-lucide="file-text" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                    <span class="text-xs font-semibold text-slate-800 dark:text-slate-200 truncate">${escapeHtml(d.label)}</span>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="printSingleFile(${d.index}, this)" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-xs">
+                      <i data-lucide="printer" class="w-3.5 h-3.5"></i> প্রিন্ট
+                    </button>
+                    <button type="button" onclick="downloadSingleFile(${d.index}, this)" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-xs">
+                      <i data-lucide="download" class="w-3.5 h-3.5"></i> ডাউনলোড
+                    </button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `).join("");
+      }
+
+      if (unappliedUnis && unappliedUnis.length) {
+        html += `
+          <div class="bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 space-y-2.5 mt-4">
+            <h4 class="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+              <i data-lucide="globe" class="w-4 h-4 text-slate-500"></i> আবেদন করা হয়নি এমন বিশ্ববিদ্যালয়সমূহ
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${unappliedUnis.map(u => {
+                const link = uniLinks[u.key] || "";
+                return `
+                  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+                    <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">${escapeHtml(u.name)}</span>
+                    ${link
+                      ? `<a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 px-2.5 py-1 rounded-lg hover:bg-sky-100 flex items-center gap-1 shrink-0">আবেদন পোর্টাল <i data-lucide="external-link" class="w-3 h-3"></i></a>`
+                      : `<span class="text-[10px] text-slate-400">লিংক সেট নেই</span>`}
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function base64ToBlob(base64, mimeType) {
+      const byteChars = atob(base64);
+      const byteNumbers = new Array(byteChars.length);
+      for (let i = 0; i < byteChars.length; i++) byteNumbers[i] = byteChars.charCodeAt(i);
+      return new Blob([new Uint8Array(byteNumbers)], { type: mimeType });
+    }
+
+    async function printSingleFile(docIndex, btn) {
+      const orig = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerText = "লোড হচ্ছে...";
+      try {
+        const res = await apiPost({ action: "getPrintFile", fileToken: currentFileToken, fileKey: currentFileKey, docIndex });
+        if (res.status !== "success") { alert(res.message || "ফাইল লোড করা যায়নি।"); return; }
+        const blob = base64ToBlob(res.base64, res.mimeType);
+        const blobUrl = URL.createObjectURL(blob);
+
+        if (res.mimeType.startsWith("image/")) {
+          const w = window.open("", "_blank");
+          w.document.write(`<html><head><title>${escapeHtml(res.name)}</title><style>body{margin:0;display:flex;justify-content:center;align-items:center;min-height:100vh;}img{max-width:100%;max-height:100vh;}</style></head><body oncontextmenu="return false;"><img src="${blobUrl}" onload="window.print();"></body></html>`);
+          w.document.close();
+        } else {
+          const iframe = document.createElement("iframe");
+          iframe.style.position = "fixed";
+          iframe.style.right = "0";
+          iframe.style.bottom = "0";
+          iframe.style.width = "0";
+          iframe.style.height = "0";
+          iframe.style.border = "0";
+          iframe.src = blobUrl;
+          document.body.appendChild(iframe);
+          iframe.onload = () => {
+            try { iframe.contentWindow.focus(); iframe.contentWindow.print(); } catch (e) { window.open(blobUrl, "_blank"); }
+          };
+        }
+      } catch (e) {
+        alert("প্রিন্ট করতে সমস্যা হয়েছে।");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = orig;
+      }
+    }
+
+    async function downloadSingleFile(docIndex, btn) {
+      const orig = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerText = "ডাউনলোড...";
+      try {
+        const res = await apiPost({ action: "getPrintFile", fileToken: currentFileToken, fileKey: currentFileKey, docIndex });
+        if (res.status !== "success") { alert(res.message || "ডাউনলোড করা যায়নি।"); return; }
+        const blob = base64ToBlob(res.base64, res.mimeType);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = res.name || "document";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+      } catch (e) {
+        alert("ডাউনলোড করতে সমস্যা হয়েছে।");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = orig;
+      }
+    }
+
+    async function downloadFilePortalZip() {
+      const btn = document.getElementById("filePortalZipBtn");
+      const orig = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerText = "ZIP তৈরি হচ্ছে...";
+      try {
+        const res = await apiPost({ action: "filePortalZip", fileToken: currentFileToken, fileKey: currentFileKey });
+        if (res.status === "success") {
+          triggerBase64Download(res.base64, res.fileName);
+          showToast("ZIP ডাউনলোড শুরু হয়েছে!");
+        } else {
+          alert(res.message || "ZIP তৈরি করা যায়নি।");
+        }
+      } catch (e) {
+        alert("নেটওয়ার্ক সমস্যা হয়েছে।");
+      }
+      btn.disabled = false;
+      btn.innerHTML = orig;
+      lucide.createIcons();
+    }
 
     // ==================== ZIP ডাউনলোড (Admin & Student Portal) ====================
     function triggerBase64Download(base64, fileName) {
