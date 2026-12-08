@@ -119,7 +119,7 @@
 
   <!-- ==================== স্টুডেন্ট রিড-অনলি পোর্টাল ভিউ ==================== -->
   <div id="studentPortalView" class="hidden w-full max-w-3xl mx-auto flex-1">
-    <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-4 py-3.5 flex items-center justify-between gap-2 no-print">
+    <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-4 py-3.5 flex flex-wrap items-center justify-between gap-2 no-print">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="bg-emerald-600 text-white p-2 rounded-xl shadow-xs shrink-0">
           <i data-lucide="graduation-cap" class="w-5 h-5"></i>
@@ -130,8 +130,8 @@
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="downloadPortalZip()" id="portalZipBtn" class="bg-emerald-50 dark:bg-emerald-950 hover:bg-emerald-100 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-semibold px-3 py-2 rounded-xl flex items-center gap-1.5">
-          <i data-lucide="archive" class="w-4 h-4"></i> <span class="hidden sm:inline">সব ফাইল ZIP</span>
+        <button onclick="downloadPortalZip()" id="portalZipBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] sm:text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 shadow-xs">
+          <i data-lucide="archive" class="w-4 h-4 shrink-0"></i> <span>সব ফাইল জিপ আকারে ডাউনলোড করুন</span>
         </button>
         <button onclick="window.print()" class="bg-indigo-50 dark:bg-indigo-950 hover:bg-indigo-100 text-indigo-700 dark:text-indigo-300 text-xs font-semibold px-3 py-2 rounded-xl flex items-center gap-1.5">
           <i data-lucide="printer" class="w-4 h-4"></i> <span class="hidden sm:inline">প্রিন্ট</span>
@@ -180,7 +180,7 @@
 
   <!-- ==================== ৩.৩ ফাইল লিংক ভিউ (দোকানদার / প্রিন্ট-অনলি) ==================== -->
   <div id="filePortalView" class="hidden w-full max-w-3xl mx-auto flex-1">
-    <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-4 py-3.5 flex items-center justify-between gap-2 no-print">
+    <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-4 py-3.5 flex flex-wrap items-center justify-between gap-2 no-print">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="bg-sky-600 text-white p-2 rounded-xl shadow-xs shrink-0">
           <i data-lucide="printer" class="w-5 h-5"></i>
@@ -191,8 +191,8 @@
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="downloadFilePortalZip()" id="filePortalZipBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 shadow-xs">
-          <i data-lucide="file-archive" class="w-4 h-4"></i> <span class="hidden sm:inline">সব ফাইল ZIP</span>
+        <button onclick="downloadFilePortalZip()" id="filePortalZipBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] sm:text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 shadow-xs">
+          <i data-lucide="file-archive" class="w-4 h-4 shrink-0"></i> <span>সব ফাইল জিপ আকারে ডাউনলোড করুন</span>
         </button>
         <button onclick="toggleDarkMode()" title="থিম পরিবর্তন" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
           <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
@@ -517,8 +517,8 @@
           <button onclick="openShareConfigModal()" title="শেয়ার লিংক ও পাসওয়ার্ড কন্ট্রোল" class="px-2.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1 shadow-xs">
             <i data-lucide="key" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">শেয়ার</span>
           </button>
-          <button onclick="downloadStudentZip()" id="adminZipBtn" title="সব ফাইল ZIP ডাউনলোড" class="p-2 rounded-xl bg-purple-50 dark:bg-purple-950 hover:bg-purple-100 text-purple-700 dark:text-purple-300 text-xs font-semibold">
-            <i data-lucide="archive" class="w-4 h-4"></i>
+          <button onclick="downloadStudentZip()" id="adminZipBtn" title="সব ফাইল জিপ আকারে ডাউনলোড করুন" class="px-2.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-bold flex items-center gap-1 shadow-xs">
+            <i data-lucide="archive" class="w-3.5 h-3.5 shrink-0"></i> <span>সব ফাইল জিপ আকারে ডাউনলোড করুন</span>
           </button>
           <button onclick="copyFullStudentSummary()" title="সব তথ্য কপি" class="p-2 rounded-xl bg-slate-200/70 dark:bg-slate-700 text-slate-700 dark:text-slate-200">
             <i data-lucide="clipboard-copy" class="w-4 h-4"></i>
@@ -2132,8 +2132,18 @@
           document.getElementById("filePortalLoginGate").classList.add("hidden");
           document.getElementById("filePortalView").classList.remove("hidden");
           document.getElementById("filePortalStudentName").innerText = `${data.studentName} — ফাইল পোর্টাল`;
-          document.getElementById("filePortalStudentId").innerText = `Student ID: #${data.studentId} • শুধু আবেদন ও ফাইল`;
-          renderFilePortalDocs(data.appliedUnis || [], data.unappliedUnis || [], data.uniLinks || {});
+          document.getElementById("filePortalStudentId").innerText = `Student ID: #${data.studentId} • শুধু আবেদন ও ফাইল প্রিন্ট`;
+          let appliedList = Array.isArray(data.appliedUnis) ? data.appliedUnis : null;
+          if (!appliedList && Array.isArray(data.docs)) {
+            const grp = {};
+            data.docs.forEach(d => {
+              const uName = d.uni || "Documents";
+              if (!grp[uName]) grp[uName] = { key: uName.toLowerCase(), name: uName, units: [], docs: [] };
+              grp[uName].docs.push({ index: d.index, label: d.label });
+            });
+            appliedList = Object.values(grp);
+          }
+          renderFilePortalDocs(appliedList || [], data.unappliedUnis || [], data.uniLinks || {});
           lucide.createIcons();
         } else {
           err.innerText = data.message || "ভুল পাসওয়ার্ড!";
@@ -2182,11 +2192,8 @@
                         <span class="text-xs font-semibold text-slate-800 dark:text-slate-200 truncate">${escapeHtml(d.label)}</span>
                       </div>
                       <div class="flex items-center gap-2 shrink-0">
-                        <button type="button" onclick="printSingleFile(${d.index}, this)" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-xs">
-                          <i data-lucide="printer" class="w-3.5 h-3.5"></i> প্রিন্ট
-                        </button>
-                        <button type="button" onclick="downloadSingleFile(${d.index}, this)" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-xs">
-                          <i data-lucide="download" class="w-3.5 h-3.5"></i> ডাউনলোড
+                        <button type="button" onclick="printSingleFile(${d.index}, this)" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 shadow-xs">
+                          <i data-lucide="printer" class="w-3.5 h-3.5"></i> প্রিন্ট করুন
                         </button>
                       </div>
                     </div>
@@ -2235,33 +2242,63 @@
       return new Blob([new Uint8Array(byteNumbers)], { type: mimeType });
     }
 
+    let activePrintIframe = null;
+
     async function printSingleFile(docIndex, btn) {
       const orig = btn.innerHTML;
       btn.disabled = true;
-      btn.innerText = "লোড হচ্ছে...";
+      btn.innerText = "প্রিন্ট প্রস্তুত হচ্ছে...";
       try {
         const res = await apiPost({ action: "getPrintFile", fileToken: currentFileToken, fileKey: currentFileKey, docIndex });
         if (res.status !== "success") { alert(res.message || "ফাইল লোড করা যায়নি।"); return; }
+
+        if (activePrintIframe && activePrintIframe.parentNode) {
+          activePrintIframe.parentNode.removeChild(activePrintIframe);
+        }
+
         const blob = base64ToBlob(res.base64, res.mimeType);
         const blobUrl = URL.createObjectURL(blob);
 
-        if (res.mimeType.startsWith("image/")) {
-          const w = window.open("", "_blank");
-          w.document.write(`<html><head><title>${escapeHtml(res.name)}</title><style>body{margin:0;display:flex;justify-content:center;align-items:center;min-height:100vh;}img{max-width:100%;max-height:100vh;}</style></head><body oncontextmenu="return false;"><img src="${blobUrl}" onload="window.print();"></body></html>`);
-          w.document.close();
-        } else {
-          const iframe = document.createElement("iframe");
-          iframe.style.position = "fixed";
-          iframe.style.right = "0";
-          iframe.style.bottom = "0";
-          iframe.style.width = "0";
-          iframe.style.height = "0";
-          iframe.style.border = "0";
-          iframe.src = blobUrl;
-          document.body.appendChild(iframe);
-          iframe.onload = () => {
-            try { iframe.contentWindow.focus(); iframe.contentWindow.print(); } catch (e) { window.open(blobUrl, "_blank"); }
+        const iframe = document.createElement("iframe");
+        iframe.style.position = "fixed";
+        iframe.style.right = "0";
+        iframe.style.bottom = "0";
+        iframe.style.width = "1px";
+        iframe.style.height = "1px";
+        iframe.style.opacity = "0.01";
+        iframe.style.border = "0";
+        iframe.style.pointerEvents = "none";
+        activePrintIframe = iframe;
+        document.body.appendChild(iframe);
+
+        if (res.mimeType && res.mimeType.startsWith("image/")) {
+          const doc = iframe.contentDocument || iframe.contentWindow.document;
+          doc.open();
+          doc.write(`<!DOCTYPE html><html><head><title>${escapeHtml(res.name || "Document")}</title><style>@page{margin:8mm;}body{margin:0;display:flex;justify-content:center;align-items:center;min-height:100vh;}img{max-width:100%;max-height:100vh;object-fit:contain;}</style></head><body oncontextmenu="return false;"><img id="pImg" src="${blobUrl}"></body></html>`);
+          doc.close();
+          const img = doc.getElementById("pImg");
+          const trigger = () => {
+            try {
+              iframe.contentWindow.focus();
+              iframe.contentWindow.print();
+            } catch (e) {
+              alert("সরাসরি প্রিন্ট চালু করা যায়নি। অনুগ্রহ করে সব ফাইল জিপ আকারে ডাউনলোড করে প্রিন্ট করুন।");
+            }
           };
+          if (img.complete) trigger();
+          else img.onload = trigger;
+        } else {
+          iframe.onload = () => {
+            setTimeout(() => {
+              try {
+                iframe.contentWindow.focus();
+                iframe.contentWindow.print();
+              } catch (e) {
+                alert("এই ব্রাউজারে PDF সরাসরি প্রিন্ট সাপোর্ট করছে না। অনুগ্রহ করে ডেস্কটপ ব্রাউজার ব্যবহার করুন অথবা উপরের 'সব ফাইল জিপ আকারে ডাউনলোড করুন' বাটন ব্যবহার করুন।");
+              }
+            }, 300);
+          };
+          iframe.src = blobUrl;
         }
       } catch (e) {
         alert("প্রিন্ট করতে সমস্যা হয়েছে।");
