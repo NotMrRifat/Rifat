@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    OMAR FARUK MIAH (RIFAT HASSAN) PORTFOLIO — DATA MODULE v5.0
    Comprehensive Content for Skills, Tools, Projects, Bots, Ventures & CLI
    ============================================================ */
@@ -6,6 +6,9 @@
 var PORTFOLIO_DATA = (typeof window !== 'undefined' ? (window.PORTFOLIO_DATA = window.PORTFOLIO_DATA || {}) : {});
 
 Object.assign(PORTFOLIO_DATA, {
+  // Paste your Formspree, Web3Forms, or n8n/Telegram webhook URL here for live in-browser form submissions:
+  contactWebhook: "",
+
   profile: {
     name: "Omar Faruk Miah",
     displayName: "OMAR FARUK",
@@ -24,7 +27,7 @@ Object.assign(PORTFOLIO_DATA, {
     instagram: "https://www.instagram.com/NotMrRifat",
     telegram: "https://t.me/NotMrRifat",
     youtube: "https://www.youtube.com/@NonTechRifat",
-    heroImage: "header.png"
+    heroImage: "assets/images/header.png"
   },
 
   /* ── 1. COMPREHENSIVE SKILLS DATA (17 Verified Skills) ────── */
@@ -78,7 +81,7 @@ Object.assign(PORTFOLIO_DATA, {
       icon: `<svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`,
       description: "100% private in-browser photo tool to crop, resize to exact pixels/cm/inches, compress to a target KB, and export at 300 DPI for passports and applications.",
       techStack: ["Canvas API", "300 DPI Engine", "Client-Side", "Privacy-First"],
-      openUrl: "StyResizer.html",
+      openUrl: "tools/StyResizer.html",
       btnText: "Launch StyResizer →"
     },
     {
@@ -93,7 +96,7 @@ Object.assign(PORTFOLIO_DATA, {
       icon: `<svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
       description: "High-precision live countdown timer and multi-interval study focus clock featuring audio alerts, calligraphy motifs, and persistent storage.",
       techStack: ["Tailwind CSS", "Web Audio API", "Local Storage", "Vanilla JS"],
-      openUrl: "timer.html",
+      openUrl: "tools/timer.html",
       btnText: "Launch Timer →"
     },
     {
@@ -108,7 +111,7 @@ Object.assign(PORTFOLIO_DATA, {
       icon: `<svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
       description: "Master life routine and academic preparation syllabus hub with structured time blocks, prayer schedules, checklists, and clean print layout.",
       techStack: ["Interactive Table", "Tailwind CSS", "Print Engine", "Bilingual"],
-      openUrl: "pilodetailsnode.html",
+      openUrl: "tools/pilodetailsnode.html",
       btnText: "Open Syllabus →"
     },
     {
@@ -159,6 +162,7 @@ Object.assign(PORTFOLIO_DATA, {
   projects: [
     {
       id: "proj-studious",
+      screenshot: "assets/images/projects/studious-ai.jpg",
       title: "Studious AI",
       category: "Web apps",
       catKey: "ai",
@@ -177,6 +181,7 @@ Object.assign(PORTFOLIO_DATA, {
     },
     {
       id: "proj-stymetics",
+      screenshot: "assets/images/projects/stymetics.jpg",
       title: "StyMetics",
       category: "E-Commerce",
       catKey: "ecommerce",
@@ -195,6 +200,7 @@ Object.assign(PORTFOLIO_DATA, {
     },
     {
       id: "proj-styresizer",
+      screenshot: "assets/images/projects/styresizer.jpg",
       title: "StyResizer",
       category: "Web tools",
       catKey: "tools",
@@ -207,12 +213,13 @@ Object.assign(PORTFOLIO_DATA, {
       features: ["Target KB Compression", "300 DPI Export", "Exact cm/in/px Crop", "100% Client-Side"],
       tags: ["HTML5 Canvas", "Vanilla JS", "Privacy-First"],
       previewType: "resizer",
-      liveUrl: "StyResizer.html",
+      liveUrl: "tools/StyResizer.html",
       codeUrl: "https://github.com/NotMrRifat",
       caseStudyUrl: "#"
     },
     {
       id: "proj-billing",
+      screenshot: "assets/images/projects/tenant-billing.jpg",
       title: "Tenant Billing",
       category: "Software",
       catKey: "tools",
@@ -231,6 +238,7 @@ Object.assign(PORTFOLIO_DATA, {
     },
     {
       id: "proj-routine",
+      screenshot: "assets/images/projects/plo-routine.jpg",
       title: "PLO Routine Hub",
       category: "Web apps",
       catKey: "web",
@@ -243,12 +251,13 @@ Object.assign(PORTFOLIO_DATA, {
       features: ["Mobile-First Grid", "Anchor Navigation", "Dynamic Slot Highlight", "Print Ready"],
       tags: ["HTML5", "CSS3", "JavaScript"],
       previewType: "routine",
-      liveUrl: "pilodetailsnode.html",
+      liveUrl: "tools/pilodetailsnode.html",
       codeUrl: "https://github.com/NotMrRifat",
       caseStudyUrl: "#"
     },
     {
       id: "proj-focus",
+      screenshot: "assets/images/projects/focus-clock.jpg",
       title: "Focus Clock",
       category: "Web tools",
       catKey: "tools",
@@ -261,7 +270,7 @@ Object.assign(PORTFOLIO_DATA, {
       features: ["Zero-Drift Timer", "Web Audio Alerts", "Pomodoro Blocks", "Persistent State"],
       tags: ["Vanilla JS", "Web Audio API", "Tailwind"],
       previewType: "timer",
-      liveUrl: "timer.html",
+      liveUrl: "tools/timer.html",
       codeUrl: "https://github.com/NotMrRifat",
       caseStudyUrl: "#"
     }
@@ -491,21 +500,21 @@ Object.assign(PORTFOLIO_DATA, {
       name: "StyResizer",
       summary: "100% private in-browser photo tool that crops, resizes to exact pixels/cm/inches, compresses to a target KB, and exports 300 DPI images for passports and applications.",
       stack: "HTML5 Canvas · Vanilla JS · Privacy-First",
-      url: "StyResizer.html"
+      url: "tools/StyResizer.html"
     },
     {
       id: "timer",
       name: "Focus Clock",
       summary: "Zero-drift study focus clock and countdown timer with synthesized Web Audio API alerts and persistent local settings.",
       stack: "Tailwind CSS · Web Audio API · Local Storage",
-      url: "timer.html"
+      url: "tools/timer.html"
     },
     {
       id: "routine",
       name: "PLO Routine",
       summary: "Master daily routine and exam syllabus hub featuring prayer time blocks, interactive checklists, and clean print view.",
       stack: "Interactive Grid · Print Engine · Bilingual",
-      url: "pilodetailsnode.html"
+      url: "tools/pilodetailsnode.html"
     },
     {
       id: "telegram",
