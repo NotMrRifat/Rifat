@@ -1,4 +1,4 @@
-{
+﻿{
   "redirects": [
     {
       "source": "/:path*",
@@ -8,7 +8,7 @@
           "value": "rifathassan.vercel.app"
         }
       ],
-      "destination": "https://omarfaruk.eu.cc/:path*",
+      "destination": "https://omarfaruk.dev.bd/:path*",
       "permanent": true
     }
   ]

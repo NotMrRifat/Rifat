@@ -1,776 +1,678 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Rifat Hassan · Full Stack Developer, AI Automation Engineer &amp; Bot Specialist</title>
-
-<!-- SEO & Metadata -->
-<meta name="description" content="Rifat Hassan — Senior Full Stack Developer, AI Automation Specialist, Telegram Bot Developer &amp; Three.js Creative Engineer from Tongi, Bangladesh. Building high-performance web applications and custom automation systems."/>
-<meta name="keywords" content="Rifat Hassan, Full Stack Web Developer, AI Developer, AI Automation, Telegram Bot Developer, n8n Automation, Three.js Developer, Custom Software Development, Chatbot Developer, Website Developer Bangladesh, React Developer, Vite, Firebase"/>
-<meta name="author" content="Rifat Hassan (Omar Faruk Miah)"/>
-<meta name="robots" content="index, follow"/>
-<link rel="canonical" href="https://omarfaruk.eu.cc/"/>
-
-<!-- Open Graph / Facebook -->
-<meta property="og:type" content="website"/>
-<meta property="og:title" content="Rifat Hassan · Full Stack Developer &amp; AI Automation Specialist"/>
-<meta property="og:description" content="High-performance web applications, custom AI automation workflows, Telegram bots, and Three.js 3D web experiences."/>
-<meta property="og:url" content="https://omarfaruk.eu.cc/"/>
-<meta property="og:image" content="https://omarfaruk.eu.cc/me.jpg"/>
-
-<!-- Twitter Cards -->
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="Rifat Hassan · Full Stack Developer &amp; AI Specialist"/>
-<meta name="twitter:description" content="High-performance web apps, AI automation, and Telegram bots from Bangladesh."/>
-<meta name="twitter:image" content="https://omarfaruk.eu.cc/me.jpg"/>
-
-<!-- Theme & Icons -->
-<meta name="theme-color" content="#030712"/>
-<link rel="manifest" href="manifest.json"/>
-<link rel="icon" type="image/jpeg" href="ico.png"/>
-
-<!-- Preconnect Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
-
-<!-- Stylesheet -->
-<link rel="stylesheet" href="style.css"/>
-
-<!-- JSON-LD Structured Data -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": "https://omarfaruk.eu.cc/#person",
-      "name": "Omar Faruk Miah",
-      "alternateName": ["Rifat Hassan", "NotMrRifat"],
-      "jobTitle": "Full Stack Developer & AI Automation Engineer",
-      "url": "https://omarfaruk.eu.cc/",
-      "image": "https://omarfaruk.eu.cc/me.jpg",
-      "email": "md.rifat@myself.com",
-      "telephone": "+8801814892163",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Tongi",
-        "addressRegion": "Gazipur",
-        "addressCountry": "BD"
-      },
-      "sameAs": [
-        "https://github.com/NotMrRifat",
-        "https://www.linkedin.com/in/NotMrRifat",
-        "https://www.facebook.com/NotMrRifat",
-        "https://www.instagram.com/NotMrRifat"
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://omarfaruk.eu.cc/#organization",
-      "name": "Elite ProGen",
-      "url": "https://omarfaruk.eu.cc/business.html",
-      "founder": { "@id": "https://omarfaruk.eu.cc/#person" }
-    }
-  ]
-}
-</script>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#050911"/>
+  <meta name="color-scheme" content="dark"/>
+  <title>Omar Faruk (Rifat Hassan) — Full-Stack Developer &amp; AI Automation Engineer</title>
+  <meta name="description" content="Omar Faruk Miah, known as Rifat Hassan, builds web applications, interactive 3D experiences, Telegram bots, free browser tools, and AI automation pipelines in Bangladesh."/>
+  <meta name="author" content="Omar Faruk Miah (Rifat Hassan)"/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="canonical" href="https://omarfaruk.dev.bd/"/>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="icon" type="image/png" href="ico.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
 </head>
-<body>
+<body id="top">
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div class="bg-stars" aria-hidden="true"></div>
 
-<a href="#hero" class="skip-link">Skip to main content</a>
-
-<!-- Ambient Layering -->
-<div class="aurora-bg">
-  <div class="aurora-blob aurora-blob-1"></div>
-  <div class="aurora-blob aurora-blob-2"></div>
-</div>
-<div class="digital-grid"></div>
-
-<!-- Page Transition Overlay -->
-<div class="page-transition"></div>
-
-<!-- Loading Screen -->
-<div id="loader" aria-label="Loading Website">
-  <div class="loader-grid"></div>
-  <div class="loader-lines"><div class="loader-scanline"></div></div>
-  <div class="loader-inner">
-    <div class="loader-logo">RIFAT</div>
-    <div class="loader-pct">0%</div>
-    <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
-    <div class="loader-text">Initializing neural network...</div>
-  </div>
-</div>
-
-<!-- Custom Cursor -->
-<div id="cur"></div>
-<div id="curR"></div>
-
-<!-- Canvas Layer -->
-<canvas id="bg-canvas"></canvas>
-<canvas id="ptcl"></canvas>
-
-<!-- Mobile Sidebar Backdrop Overlay -->
-<div class="mmenu-overlay" id="mm-overlay" onclick="cMM()"></div>
-
-<!-- Mobile Sidebar Drawer with explicit "X" Close Button -->
-<aside class="mmenu" id="mm" aria-label="Mobile Navigation Sidebar">
-  <div class="mmenu-header">
-    <div class="mmenu-title">NAVIGATION</div>
-    <button class="mmenu-close" onclick="cMM()" aria-label="Close Mobile Menu">
-      <svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-    </button>
-  </div>
-  <nav class="mmenu-links">
-    <a href="index.html" onclick="cMM()"><svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Home</a>
-    <a href="#about" onclick="cMM()"><svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg> About</a>
-    <a href="#skills" onclick="cMM()"><svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> Skills</a>
-    <a href="#education" onclick="cMM()"><svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> Education</a>
-    <a href="#tools" onclick="cMM()"><svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg> Free Tools</a>
-    <a href="projects.html" onclick="cMM()"><svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg> Projects</a>
-    <a href="bots.html" onclick="cMM()"><svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Bots</a>
-    <a href="business.html" onclick="cMM()"><svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg> Business</a>
-    <a href="#contact" onclick="cMM()"><svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> Contact</a>
-    <a href="cv.html" class="btnP" style="margin-top:16px;text-align:center" onclick="cMM()">
-      <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-      View Resume
-    </a>
-  </nav>
-</aside>
-
-<!-- Main Navigation Bar -->
-<nav id="nb" role="navigation" aria-label="Main navigation">
-  <a href="index.html" class="nlogo" aria-label="Rifat Hassan Home">
-    <svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-    RIFAT
-  </a>
-  <ul class="nlinks" role="list">
-    <li><a href="index.html" class="act">Home</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#tools">Tools</a></li>
-    <li><a href="projects.html">Projects</a></li>
-    <li><a href="bots.html">Bots</a></li>
-    <li><a href="business.html" class="hl">Business</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <div class="nbtns">
-    <a href="cv.html" class="ncv">
-      <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-      Resume
-    </a>
-    <a href="#contact" class="nhire">
-      <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-      Hire Me
-    </a>
-  </div>
-  <!-- 3-Line Hamburger Button for Mobile -->
-  <div class="ham" id="hm" onclick="tMM()" aria-label="Toggle mobile menu" role="button">
-    <span></span><span></span><span></span>
-  </div>
-</nav>
-
-<!-- HERO SECTION -->
-<section id="hero" role="banner">
-  <div class="ctr">
-    <div class="hi">
-      <div>
-        <div class="hbadge"><span class="dot"></span>Available for Projects &amp; Hiring</div>
-        <h1 class="hname">
-          <span>RIFAT</span><br/>
-          <span style="color:var(--cyan)">HASSAN</span>
-        </h1>
-        <p class="hsub">&gt; <span id="tw" class="tw"></span></p>
-        <p class="hdesc">
-          Self-taught <strong>Full Stack Web Developer</strong> and <strong>AI Automation Engineer</strong> from Bangladesh. Building high-performance web applications, intelligent <strong>Telegram bots</strong>, <strong>n8n workflows</strong>, and <strong>Three.js</strong> 3D web experiences.
-        </p>
-
-        <div class="hctas">
-          <a href="#contact" class="btnP">
-            <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-            Start a Project
-          </a>
-          <a href="projects.html" class="btnG">
-            <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            View Projects
-          </a>
-          <a href="bots.html" class="btnS">
-            <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            Explore Bots
-          </a>
-          <a href="business.html" class="btnS">
-            <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-            Ventures
-          </a>
-        </div>
-
-        <!-- Full Social Media Links Row with SVG Icons -->
-        <div class="socrow">
-          <a href="https://github.com/NotMrRifat" target="_blank" rel="noopener" class="sbtn" aria-label="GitHub">
-            <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-            GitHub
-          </a>
-          <a href="https://www.linkedin.com/in/NotMrRifat" target="_blank" rel="noopener" class="sbtn" aria-label="LinkedIn">
-            <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 23.227.792 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            LinkedIn
-          </a>
-          <!-- <a href="https://www.facebook.com/NotMrRifat" target="_blank" rel="noopener" class="sbtn" aria-label="Facebook">
-            <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            Facebook
-          </a> -->
-          <a href="https://www.instagram.com/NotMrRifat" target="_blank" rel="noopener" class="sbtn" aria-label="Instagram">
-            <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            Instagram
-          </a>
-          <!-- <a href="https://www.youtube.com/@NonTechRifat" class="sbtn" aria-label="YouTube">
-            <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-            YouTube
-          </a> -->
-          <!-- <a href="https://t.me/NotMrRifat" target="_blank" rel="noopener" class="sbtn" aria-label="Telegram">
-            <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-            Telegram
-          </a> -->
-        </div>
-
-        <div class="hstats">
-          <div><div class="sn" id="c1">0</div><div class="sl">Projects Built</div></div>
-          <div><div class="sn" id="c2">0+</div><div class="sl">Core Skills</div></div>
-          <div><div class="sn" id="c3">0</div><div class="sl">Ventures</div></div>
-          <div><div class="sn" id="c4">0.0</div><div class="sl">Best GPA</div></div>
-        </div>
-      </div>
-
-      <!-- Refined Hero Profile Image Showcase (Clean, Balanced & Cyber-Framed) -->
-      <div class="hero-avatar-wrap">
-        <div class="hero-avatar-glow"></div>
-        <div class="hero-avatar-frame">
-          <img src="me.jpg" alt="Rifat Hassan — Full Stack Developer &amp; AI Engineer" loading="eager" class="hero-avatar-img" onerror="this.style.display='none';this.parentElement.querySelector('.fallback').style.display='flex'"/>
-          <div class="fallback">RH</div>
-        </div>
-        <!-- Floating Cyber Telemetry Badges -->
-        <div class="hero-tag hero-tag-1">
-          <span class="live-dot"></span> Full Stack &amp; AI
-        </div>
-        <div class="hero-tag hero-tag-2">
-          <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-          Vibe Coder
-        </div>
-        <div class="hero-tag hero-tag-3">
-          <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          Bot Specialist
-        </div>
-      </div>
+  <!-- Mobile Sidebar Overlay & Drawer -->
+  <div class="mmenu-overlay" id="mm-overlay" onclick="cMM()"></div>
+  <aside class="mmenu" id="mm" aria-label="Mobile Navigation">
+    <div class="mmenu-header">
+      <div class="mmenu-title">MENU // OMAR</div>
+      <button class="mmenu-close" onclick="cMM()" aria-label="Close Menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
     </div>
-  </div>
+    <nav class="mmenu-links">
+      <a href="#top" onclick="cMM()">Home</a>
+      <a href="#about" onclick="cMM()">About</a>
+      <a href="#proof" onclick="cMM()">Skills Proof</a>
+      <a href="#work" onclick="cMM()">Selected Work</a>
+      <a href="#terminal" onclick="cMM()">CLI &amp; Tools</a>
+      <a href="#toolkit" onclick="cMM()">Toolkit</a>
+      <a href="projects.html" onclick="cMM()">All Projects</a>
+      <a href="bots.html" onclick="cMM()">Bots &amp; AI</a>
+      <a href="business.html" onclick="cMM()">Ventures</a>
+      <a href="cv.html" onclick="cMM()">Resume (A4 PDF)</a>
+      <a href="contact.html" onclick="cMM()">Contact Page</a>
+    </nav>
+  </aside>
 
-  <div class="scroll-ind" aria-hidden="true">
-    <span>Scroll Down</span>
-    <div class="scroll-mouse"><div class="scroll-dot"></div></div>
-  </div>
-  <div class="hline"></div>
-</section>
+  <!-- Floating Pill Global Header -->
+  <header class="site-header" id="site-header">
+    <a href="#top" class="brand" aria-label="Omar Faruk (Rifat Hassan)"><span class="brand-dot"></span>Omar <span>Faruk</span></a>
 
-<!-- EXPANDED ABOUT ME SECTION -->
-<section id="about" aria-label="About Rifat Hassan">
-  <div class="ctr">
-    <div class="stag">
-      <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-      01 / Background &amp; Vision
+    <nav aria-label="Primary Navigation">
+      <ul class="nav-links">
+        <li><a href="#top" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#proof">Proof</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="bots.html">Bots</a></li>
+        <li><a href="business.html">Business</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a href="cv.html" class="nav-resume-btn">Resume</a>
+      <button type="button" class="icon-btn" id="motion-toggle" aria-label="Pause background motion" title="Pause / Resume motion">
+        <svg id="motion-icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        <svg id="motion-icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none"><polygon points="6,4 20,12 6,20"/></svg>
+      </button>
+      <a href="contact.html" class="pill-cta header-cta-hide">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Let's talk
+      </a>
+      <button type="button" class="menu-toggle" onclick="tMM()" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-    <h2 class="stitle">ABOUT <span>RIFAT HASSAN</span></h2>
+  </header>
 
-    <div class="agrid">
-      <div>
-        <div class="icard glass-card">
-          <div class="irow"><span class="ilbl">Full Name</span><span class="ival">Omar Faruk Miah</span></div>
-          <div class="irow"><span class="ilbl">Known As</span><span class="ival">Rifat Hassan</span></div>
-          <div class="irow"><span class="ilbl">Location</span><span class="ival">Tongi, Gazipur, Bangladesh</span></div>
-          <div class="irow"><span class="ilbl">Email</span><span class="ival"><a href="mailto:md.rifat@myself.com">md.rifat@myself.com</a></span></div>
-          <div class="irow"><span class="ilbl">Phone / WhatsApp</span><span class="ival">+880 1814-892163</span></div>
-          <div class="irow"><span class="ilbl">Education</span><span class="ival">HSC Science (Batch 2026)</span></div>
-          <div class="irow"><span class="ilbl">Academic Peak</span><span class="ival" style="color:var(--gold)"> (GPA 5.00)</span></div>
-          <div class="irow"><span class="ilbl">Specialization</span><span class="ival">Full Stack &amp; AI Automation</span></div>
-          <div class="irow"><span class="ilbl">Status</span><span class="ival" style="color:var(--grn)">● Available for Hiring</span></div>
+  <main id="main">
+    <!-- ── 1. HERO SECTION ────────────────────────────────────── -->
+    <section class="hero" id="hero-section" aria-label="Introduction">
+      <canvas id="hero-swirl-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero-wordmark-wrap" aria-hidden="true">
+        <div class="hero-nickname-top">Rifat Hassan &middot; Powered by Vibe Coding</div>
+        <div class="hero-wordmark">OMAR FARUK</div>
+      </div>
+
+      <!-- Mouse-reactive orbiting mini cards -->
+      <div class="hero-orbit" id="hero-orbit" aria-hidden="true">
+        <div class="orbit-card oc-1" data-depth="18">
+          <div class="oc-tag">AI Study App</div>
+          <div class="oc-title">Studious AI</div>
+          <div class="oc-bars"><i style="height:40%"></i><i style="height:75%"></i><i style="height:55%"></i><i style="height:100%"></i></div>
+        </div>
+        <div class="orbit-card oc-2" data-depth="24">
+          <div class="oc-tag">Automation</div>
+          <div class="oc-title">n8n + Telegram</div>
+          <div class="oc-bars"><i style="height:50%"></i><i style="height:85%"></i><i style="height:68%"></i><i style="height:92%"></i></div>
+        </div>
+        <div class="orbit-card oc-3" data-depth="14">
+          <div class="oc-tag">E-Commerce</div>
+          <div class="oc-title">StyMetics</div>
+          <div class="oc-bars"><i style="height:35%"></i><i style="height:65%"></i><i style="height:90%"></i><i style="height:70%"></i></div>
+        </div>
+        <div class="orbit-card oc-4" data-depth="20">
+          <div class="oc-tag">300 DPI Tool</div>
+          <div class="oc-title">StyResizer</div>
+          <div class="oc-bars"><i style="height:60%"></i><i style="height:95%"></i><i style="height:50%"></i><i style="height:82%"></i></div>
         </div>
       </div>
 
-      <div>
-        <p style="font-size:1.02rem;color:var(--txt);line-height:1.8;margin-bottom:18px">
-          Welcome! I am <strong>Omar Faruk Miah (Rifat Hassan)</strong>, a self-taught <strong>Full Stack Web Developer</strong>, <strong>AI Automation Engineer</strong>, and <strong>Telegram Bot Specialist</strong> based in Tongi, Gazipur, Bangladesh.
-        </p>
-
-        <p style="font-size:0.95rem;color:var(--txtd);line-height:1.8;margin-bottom:18px">
-          My journey in programming started with a deep curiosity for how software shapes the modern world. Over the years, I have mastered front-end engineering with React, Vite, Three.js, and GSAP, as well as back-end cloud development using Python, Node.js, and Firebase.
-        </p>
-
-        <div class="objc">
-          <strong>My Philosophy &amp; Approach:</strong> I embrace <strong>"Vibe Coding"</strong> — combining high design taste, intuitive UX, and rapid execution using modern AI developer tools. I focus on solving real-world problems through clean architecture, automated workflows, and high-performance software.
+      <!-- Portrait overlaps lower edge of OMAR FARUK on desktop; sits cleanly above text on mobile -->
+      <div class="hero-portrait-wrap">
+        <img
+          src="header.png"
+          alt="Omar Faruk Miah (Rifat Hassan) portrait"
+          class="hero-portrait"
+          id="hero-portrait-img"
+          onerror="this.style.display='none';document.getElementById('hero-portrait-fallback').classList.add('visible');"
+        />
+        <div class="hero-portrait-fallback" id="hero-portrait-fallback" aria-label="Portrait placeholder for header.png">
+          <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="60" cy="40" r="22"/>
+            <path d="M22 108c4-24 20-38 38-38s34 14 38 38"/>
+          </svg>
+          <div class="hero-fallback-badge">Drop cutout image as header.png</div>
         </div>
+      </div>
 
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px">
-          <div class="glass-card" style="padding:18px">
-            <h4 style="font-family:var(--ff);color:var(--cyan);font-size:13px;margin-bottom:8px">MISSION</h4>
-            <p style="font-size:12px;color:var(--txtd)">To deliver world-class digital software, custom AI bots, and high-converting web applications that solve real business bottlenecks.</p>
+      <div class="hero-bottom">
+        <div class="hero-intro">
+          <h1>I build software that solves real problems.</h1>
+          <p>I'm <strong>Omar Faruk Miah</strong> (known online as <strong>Rifat Hassan</strong>) from Tongi, Bangladesh — crafting web apps, interactive 3D interfaces, Telegram bots, and AI automation pipelines.</p>
+        </div>
+        <div class="hero-right">
+          <div class="live-clock" aria-live="polite">
+            <span class="dot"></span>
+            <span id="live-bd-clock">--:-- in Bangladesh</span>
           </div>
-          <div class="glass-card" style="padding:18px">
-            <h4 style="font-family:var(--ff);color:var(--pur);font-size:13px;margin-bottom:8px">LONG-TERM GOALS</h4>
-            <p style="font-size:12px;color:var(--txtd)">To complete Computer Science &amp; Engineering studies, scale Elite ProGen into a global tech agency, and launch high-impact SaaS tools.</p>
+          <div class="hero-ctas">
+            <a href="#work" class="pill-cta">Explore my work &darr;</a>
+            <a href="#contact" class="btn-outline">Let's work together</a>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-  <div class="hline" style="margin-top:60px"></div>
-</section>
+    </section>
 
-<!-- TECHNICAL SKILLS SECTION -->
-<section id="skills" aria-label="Technical Skills">
-  <div class="ctr">
-    <div class="skills-top">
-      <div>
-        <div class="stag">
-          <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-          02 / Technical Arsenal
+    <!-- ── 2. MANIFESTO, CAPABILITIES & PROCESS ───────────────── -->
+    <section class="section manifesto" id="about">
+      <div class="ctr">
+        <div class="vibe-line"><i></i><span>Full-Stack Developer &middot; Powered by Vibe Coding</span></div>
+        <div class="section-kicker" style="display:block">// About &amp; Philosophy</div>
+        <p class="manifesto-text" id="manifesto-text">
+          Most portfolios just list skills. I prefer to prove them live — pairing clean engineering, responsive design systems, and practical AI automation to turn raw ideas into fast, usable software.
+        </p>
+
+        <div class="stats-strip">
+          <div class="stat-item"><strong id="stat-projects">6</strong><span>Shipped Projects</span></div>
+          <div class="stat-item"><strong id="stat-skills">17</strong><span>Core Technical Skills</span></div>
+          <div class="stat-item"><strong id="stat-tools">6</strong><span>Live Tools &amp; Utilities</span></div>
+          <div class="stat-item"><strong id="stat-ventures">4</strong><span>Ventures &amp; Brands</span></div>
         </div>
-        <h2 class="stitle" style="margin-bottom:0">SKILL <span>ARSENAL</span></h2>
-      </div>
-      <div class="skills-filter" role="group" aria-label="Filter skills">
-        <button class="sf-btn active" data-filter="all">All Skills</button>
-        <button class="sf-btn" data-filter="code">Programming</button>
-        <button class="sf-btn" data-filter="web">3D &amp; Creative</button>
-        <button class="sf-btn" data-filter="ai">AI &amp; Automation</button>
-        <button class="sf-btn" data-filter="tools">Tools</button>
-      </div>
-    </div>
 
-    <!-- Data-Driven Skills Grid -->
-    <div class="sgrid"></div>
-  </div>
-  <div class="hline" style="margin-top:60px"></div>
-</section>
-
-<!-- ACADEMIC JOURNEY & TIMELINE -->
-<section id="education" aria-label="Academic Journey">
-  <div class="ctr">
-    <div class="stag">
-      <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-      03 / Academic Path
-    </div>
-    <h2 class="stitle">ACADEMIC <span>JOURNEY</span></h2>
-
-    <div class="tl">
-      <div class="tli">
-        <div class="tldot"></div>
-        <div class="tlc glass-card">
-          <div class="tlper">2024 – 2026 (Ongoing)</div>
-          <div class="tldeg">Higher Secondary Certificate (HSC) — Science</div>
-          <div class="tlsch">Tongi Government College, Gazipur · Board: Dhaka</div>
-          <p style="font-size:12px;color:var(--txtd);margin-bottom:12px">Focusing on Physics, Chemistry, and Higher Mathematics. Simultaneously preparing for university engineering entrance examinations.</p>
-          <div class="tltags"><span class="tlt c">Physics &amp; Math</span><span class="tlt c">Batch 2026</span><span class="tlt g">Ongoing</span></div>
+        <div class="cap-grid">
+          <article class="cap-card">
+            <div class="cap-tag">01 // Engineering</div>
+            <h3>Full-Stack Web Apps</h3>
+            <p>Fast, responsive web applications and landing pages built from concept to deployment with clean state and zero bloat.</p>
+            <ul>
+              <li>React, Vite &amp; Vanilla JS</li>
+              <li>Firebase &amp; Local Storage</li>
+              <li>3D Canvas &amp; Motion UI</li>
+            </ul>
+          </article>
+          <article class="cap-card">
+            <div class="cap-tag">02 // Automation</div>
+            <h3>AI Pipelines &amp; Agents</h3>
+            <p>Custom n8n workflows, LLM prompt systems, and automated lead/support pipelines that eliminate repetitive manual tasks.</p>
+            <ul>
+              <li>n8n Webhook Orchestration</li>
+              <li>OpenAI &amp; Gemini APIs</li>
+              <li>Memory-Enabled Assistants</li>
+            </ul>
+          </article>
+          <article class="cap-card">
+            <div class="cap-tag">03 // Messaging</div>
+            <h3>Telegram &amp; Web Bots</h3>
+            <p>Interactive Telegram bots with inline menus, real-time notifications, database sync, and custom admin controls.</p>
+            <ul>
+              <li>Python &amp; Telegram Bot API</li>
+              <li>Alert &amp; Broadcast Engines</li>
+              <li>Website AI Chat Widgets</li>
+            </ul>
+          </article>
+          <article class="cap-card">
+            <div class="cap-tag">04 // Product</div>
+            <h3>Tools &amp; E-Commerce</h3>
+            <p>Privacy-first client-side utilities and conversion-ready online storefronts built around speed and mobile usability.</p>
+            <ul>
+              <li>300 DPI Image Processing</li>
+              <li>Variant Storefronts</li>
+              <li>PDF &amp; Ledger Generators</li>
+            </ul>
+          </article>
         </div>
-      </div>
 
-      <div class="tli">
-        <div class="tldot p"></div>
-        <div class="tlc glass-card">
-          <div class="tlper p">2022 – 2024</div>
-          <div class="tldeg">Dakhil — Science</div>
-          <div class="tlsch">Tamirul Millat Kamil Madrasah, Tongi · Board: Madrasah</div>
-          <p style="font-size:12px;color:var(--txtd);margin-bottom:12px">Achieved top distinction with strong academic problem-solving foundation in mathematics and science.</p>
-          <div class="tltags"><span class="tlt p">Batch 2024</span><span class="tlt g">GPA 5.00 / 5.00</span><span class="tlt c">Golden A+</span></div>
-        </div>
-      </div>
-
-      <div class="tli">
-        <div class="tldot"></div>
-        <div class="tlc glass-card">
-          <div class="tlper">2019 – Present</div>
-          <div class="tldeg">Self-Taught Full-Stack &amp; AI Engineering</div>
-          <div class="tlsch">Online courses, documentation, open-source projects &amp; practical building</div>
-          <p style="font-size:12px;color:var(--txtd);margin-bottom:12px">Mastering React, Python, Three.js, Telegram Bot API, OpenAI integration, and n8n workflow automation through real-world deployment.</p>
-          <div class="tltags"><span class="tlt c">React · Vite</span><span class="tlt p">Python Bots</span><span class="tlt g">n8n Workflows</span><span class="tlt c">Three.js</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="hline" style="margin-top:60px"></div>
-</section>
-
-<!-- FREE AI & DEVELOPER TOOLS SECTION -->
-<section id="tools" class="tools-section" aria-label="Free AI and Developer Tools">
-  <div class="ctr">
-    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:32px;flex-wrap:wrap;gap:16px">
-      <div>
-        <div class="stag">
-          <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-          04 / Interactive Utilities
-        </div>
-        <h2 class="stitle" style="margin-bottom:0">FREE AI &amp; <span>DEVELOPER TOOLS</span></h2>
-        <p style="color:var(--txtd);font-size:13px;margin-top:6px;font-family:var(--fmono)">// Instant-access web utilities, AI tools, and Telegram bots</p>
-      </div>
-
-      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-        <input type="text" id="tool-search" class="finp" placeholder="Search tools..." style="width:200px;padding:8px 14px;font-size:12px"/>
-        <div class="filter-row">
-          <button class="flt-btn active" data-tool-filter="all">All</button>
-          <button class="flt-btn" data-tool-filter="custom">Custom Tools</button>
-          <button class="flt-btn" data-tool-filter="productivity">Productivity</button>
-          <button class="flt-btn" data-tool-filter="media">Media &amp; Photo</button>
-          <button class="flt-btn" data-tool-filter="ai">AI Utilities</button>
-          <button class="flt-btn" data-tool-filter="devtools">Developer</button>
+        <div class="process-grid">
+          <article class="process-card">
+            <div class="process-num">01 // SCOPE</div>
+            <h3>Map the real problem</h3>
+            <p>Break down goals, edge cases, and user flows before writing a single line of code or wiring automation nodes.</p>
+          </article>
+          <article class="process-card">
+            <div class="process-num">02 // BUILD</div>
+            <h3>Engineer &amp; automate</h3>
+            <p>Craft responsive UIs, client-side tools, Telegram bots, and n8n pipelines built for speed and reliability.</p>
+          </article>
+          <article class="process-card">
+            <div class="process-num">03 // SHIP</div>
+            <h3>Polish &amp; iterate</h3>
+            <p>Test across mobile and desktop, remove bloat, optimize performance, and deploy cleanly ready for real users.</p>
+          </article>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Data-Driven Free Tools Grid -->
-    <div class="tools-grid" id="tools-container"></div>
-  </div>
-  <div class="hline" style="margin-top:60px"></div>
-</section>
+    <!-- ── 3. SHOW, DON'T TELL (WITH FULL IN-BUILT AI ASSISTANT) ── -->
+    <section class="section" id="proof">
+      <div class="ctr">
+        <div class="section-kicker">// Show, Don't Tell</div>
+        <h2 class="section-title">Every skill proves itself.</h2>
+        <p class="section-sub">Interact directly with live demos — real 3D geometry, toggleable HTML/CSS code, a contrasting light UI card, zero-scroll n8n flow, and an in-built AI assistant that knows my full profile.</p>
 
-<!-- FEATURED PROJECTS PREVIEW SECTION -->
-<section id="pprev" aria-label="Featured Projects">
-  <div class="ctr">
-    <div class="stag">
-      <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-      05 / Portfolio Work
-    </div>
-    <h2 class="stitle">FEATURED <span>PROJECTS</span></h2>
-
-    <div class="ppgrid" id="projects-container"></div>
-
-    <div style="text-align:center;margin-top:36px">
-      <a href="projects.html" class="btnP">Explore All Projects</a>
-    </div>
-  </div>
-  <div class="hline" style="margin-top:60px"></div>
-</section>
-
-<!-- BOTS PREVIEW SECTION -->
-<section id="bots" aria-label="Bots and Automation">
-  <div class="ctr">
-    <div class="stag">
-      <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-      06 / Intelligent Bots
-    </div>
-    <h2 class="stitle">BOTS &amp; <span>AUTOMATION</span></h2>
-
-    <div class="bots-grid" id="bots-container"></div>
-
-    <div style="text-align:center;margin-top:36px">
-      <a href="bots.html" class="btnG">Explore All Bots</a>
-    </div>
-  </div>
-  <div class="hline" style="margin-top:60px"></div>
-</section>
-
-<!-- BUSINESS & VENTURES SECTION (EQUAL CARD SIZES FOR ALL VENTURES) -->
-<section id="business" aria-label="Business Ventures">
-  <div class="ctr">
-    <div class="stag">
-      <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-      07 / Business Ventures
-    </div>
-    <h2 class="stitle">MY <span>VENTURES</span></h2>
-
-    <div class="bgrid">
-      <!-- Elite ProGen (Same Card Size as Others) -->
-      <div class="biz-card elite-card glass-card" data-expandable>
-        <div class="elite-badge">⭐ Flagship Agency</div>
-        <div class="blog">
-          <svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        </div>
-        <div class="biz-category">AI Automation Agency</div>
-        <h3 class="biz-title">Elite ProGen</h3>
-        <p class="p-text">Rifat Hassan's primary agency providing custom AI solutions, high-converting web experiences, automated Telegram bots, and n8n workflows.</p>
-        <div style="margin-top:16px">
-          <a href="business.html" class="btnP" style="width:100%;justify-center:center">Explore Profile</a>
-        </div>
-      </div>
-
-      <!-- RS Software Solutions -->
-      <div class="biz-card glass-card" data-expandable>
-        <span class="bot-status active">Active Agency</span>
-        <div class="blog">
-          <svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-        </div>
-        <div class="biz-category">Tech &amp; Software Dev</div>
-        <h3 class="biz-title">RS Software Solutions</h3>
-        <p class="p-text">Providing custom web and mobile application engineering services, specializing in React and Firebase platforms.</p>
-        <div class="biz-stats">
-          <div class="stat-item"><span class="stat-val">12+</span><span class="stat-lbl">Clients</span></div>
-          <div class="stat-item"><span class="stat-val">20+</span><span class="stat-lbl">Projects</span></div>
-          <div class="stat-item"><span class="stat-val">99%</span><span class="stat-lbl">Success</span></div>
-        </div>
-      </div>
-
-      <!-- CyberVision Media -->
-      <div class="biz-card glass-card" data-expandable>
-        <span class="bot-status soon">Growing Brand</span>
-        <div class="blog">
-          <svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
-        </div>
-        <div class="biz-category">Media Production</div>
-        <h3 class="biz-title">CyberVision Media</h3>
-        <p class="p-text">Producing educational content, AI tool breakdown guides, and programming tutorials for developers.</p>
-        <div class="biz-stats">
-          <div class="stat-item"><span class="stat-val">5K+</span><span class="stat-lbl">Followers</span></div>
-          <div class="stat-item"><span class="stat-val">100k+</span><span class="stat-lbl">Views</span></div>
-          <div class="stat-item"><span class="stat-val">Tech</span><span class="stat-lbl">Ed</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="hline" style="margin-top:60px"></div>
-</section>
-
-<!-- ACHIEVEMENTS SECTION (100% SVG ICONS - ZERO EMOJIS) -->
-<section id="certs" aria-label="Achievements and Certifications">
-  <div class="ctr">
-    <div class="stag">
-      <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8 21 12 17 16 21"/><line x1="12" y1="15" x2="12" y2="17"/></svg>
-      08 / Honors &amp; Achievements
-    </div>
-    <h2 class="stitle">HONORS &amp; <span>ACHIEVEMENTS</span></h2>
-
-    <div class="cgrid">
-      <div class="ccard glass-card">
-        <div class="cbdg">
-          <svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>
-        </div>
-        <div>
-          <div class="cname">Bangladesh Math Olympiad</div>
-          <div class="ciss">PARTICIPANT · National Level</div>
-        </div>
-      </div>
-
-      <div class="ccard glass-card">
-        <div class="cbdg">
-          <svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2 2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M4 11a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8z"/></svg>
-        </div>
-        <div>
-          <div class="cname">National Quiz Competition</div>
-          <div class="ciss">PARTICIPANT · Bangladesh</div>
-        </div>
-      </div>
-
-      <div class="ccard glass-card">
-        <div class="cbdg">
-          <svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-        </div>
-        <div>
-          <div class="cname">Dakhil — GPA 5.00 (Golden A+)</div>
-          <div class="ciss">ACADEMIC EXCELLENCE · Madrasah Board</div>
-        </div>
-      </div>
-
-      <div class="ccard glass-card">
-        <div class="cbdg">
-          <svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        </div>
-        <div>
-          <div class="cname">AI &amp; Prompt Engineering</div>
-          <div class="ciss">PRACTICAL CERTIFIED · Self-Taught</div>
-        </div>
-      </div>
-
-      <div class="ccard glass-card">
-        <div class="cbdg">
-          <svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        </div>
-        <div>
-          <div class="cname">n8n Workflow Automation</div>
-          <div class="ciss">PRACTICAL SPECIALIST · Cloud Pipelines</div>
-        </div>
-      </div>
-
-      <div class="ccard glass-card">
-        <div class="cbdg">
-          <svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        </div>
-        <div>
-          <div class="cname">Engineering Entrance Prep</div>
-          <div class="ciss">ONGOING STUDY · Physics &amp; Math</div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="hline" style="margin-top:60px"></div>
-</section>
-
-<!-- CLIENT CONVERSION BANNER -->
-<section style="padding:40px 0">
-  <div class="ctr">
-    <div class="client-banner">
-      <h3>READY TO ELEVATE YOUR DIGITAL PRESENCE?</h3>
-      <p>Whether you need a custom high-performance web application, a Telegram bot, or an automated AI workflow — let's build something exceptional together.</p>
-      <div class="client-banner-btns">
-        <a href="#contact" class="btnP">
-          <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-          Start a Project
-        </a>
-        <a href="https://api.whatsapp.com/send?phone=%2B8801814892163" target="_blank" rel="noopener" class="btnG">
-          <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          WhatsApp Consultation
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT SECTION (100% SVG ICONS - ZERO EMOJIS) -->
-<section id="contact" aria-label="Contact Rifat Hassan">
-  <div class="ctr">
-    <div class="stag">
-      <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-      09 / Get In Touch
-    </div>
-    <h2 class="stitle">LET'S BUILD <span>SOMETHING GREAT</span></h2>
-
-    <div class="cogrid">
-      <div>
-        <div class="clist">
-          <a href="mailto:md.rifat@myself.com" class="crow">
-            <div class="cico">
-              <svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <div class="proof-grid">
+          <!-- Card 1: Live 3D Card -->
+          <article class="proof-card span-7">
+            <div>
+              <span class="proof-badge">3D &amp; Canvas</span>
+              <h3 style="margin-top:12px">Interactive 3D built right inside the card.</h3>
+              <p style="margin-top:6px">Drag to rotate this real-time nested 3D wireframe polyhedron rendered directly inside your browser.</p>
             </div>
-            <div><div class="clbl">Email</div><div class="cval">md.rifat@myself.com</div></div>
-          </a>
-          <a href="https://api.whatsapp.com/send?phone=%2B8801814892163" target="_blank" rel="noopener" class="crow">
-            <div class="cico">
-              <svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <div class="three-stage" id="three-proof-stage">
+              <div class="three-hint">Drag to rotate</div>
             </div>
-            <div><div class="clbl">WhatsApp</div><div class="cval">+880 1814-892163</div></div>
-          </a>
-          <a href="https://t.me/NotMrRifat" target="_blank" rel="noopener" class="crow">
-            <div class="cico">
-              <svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-            </div>
-            <div><div class="clbl">Telegram</div><div class="cval">@NotMrRifat</div></div>
-          </a>
-          <a href="#" class="crow">
-            <div class="cico">
-              <svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            </div>
-            <div><div class="clbl">Location</div><div class="cval">Tongi, Gazipur-1712, Bangladesh</div></div>
-          </a>
-        </div>
-        <button class="copy-email-btn" onclick="copyEmail(this)">
-          <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          Copy Email Address
-        </button>
+          </article>
 
-        <!-- Social Media Buttons with SVG Icons -->
-        <div class="socl" style="margin-top:20px">
-          <a href="https://github.com/NotMrRifat" target="_blank" rel="noopener" class="soli">
-            <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-            GitHub
-          </a>
-          <a href="https://www.linkedin.com/in/NotMrRifat" target="_blank" rel="noopener" class="soli">
-            <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 23.227.792 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            LinkedIn
-          </a>
-          <a href="https://www.facebook.com/NotMrRifat" target="_blank" rel="noopener" class="soli">
-            <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            Facebook
-          </a>
-          <a href="https://www.instagram.com/NotMrRifat" target="_blank" rel="noopener" class="soli">
-            <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            Instagram
-          </a>
-          <a href="https://www.youtube.com/@NonTechRifat" class="soli">
-            <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-            YouTube
-          </a>
-          <a href="cv.html" class="soli" style="color:var(--cyan);border-color:rgba(0,245,255,.3)">
-            <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 1 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            View Resume
-          </a>
+          <!-- Card 2: Animated Multi-Tab Complex Code-to-UI Lab -->
+          <article class="proof-card span-5">
+            <div>
+              <div class="code-demo-head">
+                <span class="proof-badge">Code &rarr; Live UI</span>
+                <div class="toggle-pills" role="tablist" aria-label="Switch code or live animated UI">
+                  <button type="button" class="active" data-demo-tab="react">React</button>
+                  <button type="button" data-demo-tab="css">Motion</button>
+                  <button type="button" data-demo-tab="webhook">Bot API</button>
+                  <button type="button" data-demo-tab="preview">Live UI</button>
+                </div>
+              </div>
+              <h3 style="margin-top:12px">Clean markup, crisp interfaces.</h3>
+            </div>
+            <div class="code-demo-body">
+              <pre class="code-view" id="demo-code-view"><span class="c">// Real-time AI telemetry card · React + Hooks</span>
+<span class="k">export function</span> <span class="t">TelemetryCard</span>({ pipeline }) {
+  <span class="k">const</span> [mode, setMode] = useState(<span class="s">'turbo'</span>);
+  <span class="k">const</span> stats = useStreamMetrics(pipeline, mode);
+
+  <span class="k">return</span> (
+    <span class="t">&lt;div</span> <span class="k">className</span>=<span class="s">"glass-shimmer"</span><span class="t">&gt;</span>
+      <span class="t">&lt;PulseBadge</span> live={stats.healthy} <span class="t">/&gt;</span>
+      <span class="t">&lt;MetricGrid</span> data={stats.snapshot} <span class="t">/&gt;</span>
+      <span class="t">&lt;WaveBars</span> active={mode === <span class="s">'turbo'</span>} <span class="t">/&gt;</span>
+    <span class="t">&lt;/div&gt;</span>
+  );
+}</pre>
+              <div class="live-preview-view" id="demo-preview-view">
+                <div class="live-complex-card">
+                  <div class="lc-head">
+                    <div class="lc-status"><i></i><span id="lc-status-text">LIVE · STREAMING</span></div>
+                    <button type="button" class="lc-mode-btn" id="lc-mode-btn">Turbo: ON</button>
+                  </div>
+                  <div class="lc-metrics">
+                    <div class="lc-metric"><small>Latency</small><strong id="lc-latency">18ms</strong></div>
+                    <div class="lc-metric"><small>Events</small><strong id="lc-throughput">1.4k/s</strong></div>
+                    <div class="lc-metric"><small>Uptime</small><strong>99.9%</strong></div>
+                  </div>
+                  <div class="lc-wave-bars"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Interactive UI/UX Design Theme Lab -->
+          <article class="proof-card ux-lab span-4" id="ux-theme-lab">
+            <div>
+              <span class="proof-badge">UI / UX Lab</span>
+              <h3 style="margin-top:12px">Beyond one dark theme.</h3>
+              <p style="margin-top:6px">Test live palettes, switch Light/Dark, change corner styles, or apply any accent to the whole site.</p>
+            </div>
+            <div class="ux-controls">
+              <div class="ux-swatches" aria-label="Color theme swatches">
+                <button type="button" class="ux-swatch active" data-lab-accent="sapphire" style="background:#38bdf8" title="Sapphire + Amber"></button>
+                <button type="button" class="ux-swatch" data-lab-accent="violet" style="background:#a78bfa" title="Violet + Ice"></button>
+                <button type="button" class="ux-swatch" data-lab-accent="emerald" style="background:#34d399" title="Emerald + Gold"></button>
+                <button type="button" class="ux-swatch" data-lab-accent="sunset" style="background:#fb7185" title="Coral + Ice"></button>
+              </div>
+              <div class="ux-mode-row">
+                <button type="button" class="ux-pill-btn active" data-lab-mode="light">Light</button>
+                <button type="button" class="ux-pill-btn" data-lab-mode="dark">Dark</button>
+              </div>
+            </div>
+            <div class="ux-poster">
+              <div>
+                <strong style="font-family:var(--fdisplay);font-size:0.92rem;display:block;line-height:1.2">Design System</strong>
+                <div class="ux-mode-row" style="margin-top:6px">
+                  <button type="button" class="ux-pill-btn active" data-lab-radius="soft">Soft</button>
+                  <button type="button" class="ux-pill-btn" data-lab-radius="sharp">Sharp</button>
+                </div>
+              </div>
+              <button type="button" class="ux-cta-chip" id="ux-apply-site">Apply</button>
+            </div>
+            <div class="ux-sync-note" id="ux-sync-note">Active preview: Sapphire + Amber</div>
+          </article>
+
+          <!-- Card 4: n8n Automation Flow Nodes (No horizontal scroll) -->
+          <article class="proof-card span-4">
+            <div>
+              <span class="proof-badge">n8n Automation</span>
+              <h3 style="margin-top:12px">Pipelines that run automatically.</h3>
+              <p style="margin-top:6px">Connecting webhooks, AI nodes, and Telegram notifications with retry logic.</p>
+            </div>
+            <div class="flow-canvas" aria-label="Automated workflow diagram">
+              <div class="flow-node"><span>01</span>Webhook</div>
+              <div class="flow-arrow"></div>
+              <div class="flow-node"><span>02</span>AI Agent</div>
+              <div class="flow-arrow"></div>
+              <div class="flow-node"><span>03</span>Telegram</div>
+            </div>
+          </article>
+
+          <!-- Card 5: FULL In-Built Mini AI Assistant -->
+          <article class="proof-card span-4">
+            <div>
+              <span class="proof-badge">In-Built AI Assistant</span>
+              <h3 style="margin-top:10px">Ask anything about Omar.</h3>
+            </div>
+            <div class="mini-chat-shell" id="mini-chat-shell">
+              <div class="chat-head">
+                <div class="chat-head-left"><span class="online-dot"></span><span>Omar AI · Offline KB</span></div>
+                <button type="button" class="chat-clear-btn" id="chat-clear-btn">Clear</button>
+              </div>
+              <div class="chat-messages" id="chat-messages">
+                <div class="chat-bubble bot">Hi! I'm Omar's built-in assistant. Ask me about Rifat Hassan, skills, projects, bots, ventures, education, or how to contact him.</div>
+              </div>
+              <div class="chat-quick" id="chat-quick">
+                <button type="button" data-q="Who is Omar Faruk?">Who?</button>
+                <button type="button" data-q="What projects did he build?">Projects</button>
+                <button type="button" data-q="What bots does he make?">Bots</button>
+                <button type="button" data-q="How can I hire him?">Hire</button>
+              </div>
+              <form class="chat-form" id="chat-form">
+                <input type="text" id="chat-input" autocomplete="off" placeholder="Type a question..." aria-label="Ask Omar assistant"/>
+                <button type="submit" aria-label="Send message">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+              </form>
+            </div>
+          </article>
         </div>
       </div>
+    </section>
 
-      <div class="fcard glass-card">
-        <div class="fgrp">
-          <label class="flbl" for="fn">Your Name</label>
-          <input class="finp" type="text" id="fn" placeholder="Name" autocomplete="name"/>
+    <!-- ── 4. ORIGINAL FILTERABLE SELECTED WORK ───────────────── -->
+    <section class="section" id="work">
+      <div class="ctr">
+        <div class="section-kicker">// Selected Work</div>
+        <h2 class="section-title">Built to ship &amp; use.</h2>
+        <p class="section-sub">Filter through live web apps, AI trackers, e-commerce platforms, and zero-upload browser utilities.</p>
+
+        <div class="work-toolbar">
+          <div class="filter-row" id="work-filters">
+            <button type="button" class="flt-btn active" data-work-filter="all">All Projects</button>
+            <button type="button" class="flt-btn" data-work-filter="ai">AI &amp; Apps</button>
+            <button type="button" class="flt-btn" data-work-filter="ecommerce">E-Commerce</button>
+            <button type="button" class="flt-btn" data-work-filter="tools">Web Tools</button>
+            <button type="button" class="flt-btn" data-work-filter="web">Productivity</button>
+          </div>
+          <a href="projects.html" class="btn-outline">All projects &rarr;</a>
         </div>
-        <div class="fgrp">
-          <label class="flbl" for="fe">Your Email</label>
-          <input class="finp" type="email" id="fe" placeholder="email@example.com" autocomplete="email"/>
+
+        <div class="work-grid" id="work-showcase-grid"></div>
+      </div>
+    </section>
+
+    <!-- ── 5. CODE WAVE CANVAS ────────────────────────────────── -->
+    <section class="wave-section" aria-label="Code wave visual">
+      <canvas id="code-wave-canvas"></canvas>
+      <div class="ctr" style="display:flex;justify-content:flex-end">
+        <div class="wave-copy">
+          <h2>This wave is real code.</h2>
+          <p>Live JavaScript, Canvas math, and automation snippets flowing directly from my actual utilities and Telegram bots.</p>
         </div>
-        <div class="fgrp">
-          <label class="flbl" for="fs">Subject / Service Needed</label>
-          <input class="finp" type="text" id="fs" placeholder="Web Development / AI Automation / Bot"/>
+      </div>
+    </section>
+
+    <!-- ── 6. ENRICHED INTERACTIVE DUAL-TAB TERMINAL ──────────── -->
+    <section class="section" id="terminal">
+      <div class="ctr">
+        <div class="terminal-grid">
+          <div>
+            <div class="section-kicker">// Open Utilities &amp; CLI</div>
+            <h2 class="section-title">When the tool doesn't exist, I write it.</h2>
+            <p class="section-sub">A passport photo needing an exact KB cap. A study timer that refuses to drift. Telegram alerts wired to n8n webhooks. Click any pill below to inspect its stack or run commands in the live CLI.</p>
+
+            <div class="tool-pills" id="terminal-tool-pills"></div>
+
+            <div class="tool-detail-card" id="tool-detail-card">
+              <h4 id="td-title">StyResizer</h4>
+              <p id="td-desc">100% private in-browser photo tool to crop, resize to exact pixels/cm/inches, compress to a target KB, and export at 300 DPI.</p>
+              <div class="tool-detail-meta" id="td-meta">HTML5 Canvas · Vanilla JS · Privacy-First</div>
+            </div>
+
+            <a href="StyResizer.html" id="terminal-tool-link" class="tool-full-link">Open StyResizer in full &rarr;</a>
+
+            <div class="term-highlights">
+              <div class="term-hl"><strong>100% Local</strong>Client-side privacy</div>
+              <div class="term-hl"><strong>Zero Track</strong>No ads or bloat</div>
+              <div class="term-hl"><strong>Instant Run</strong>Loads in milliseconds</div>
+            </div>
+          </div>
+
+          <div class="term-window" aria-label="Interactive portfolio terminal">
+            <div class="term-bar">
+              <div class="term-dots"><i></i><i></i><i></i></div>
+              <button type="button" class="term-tab active" data-term-tab="omar">omar</button>
+              <button type="button" class="term-tab" data-term-tab="zsh">zsh</button>
+            </div>
+
+            <div class="term-body" id="term-body">
+              <div class="term-banner">
+                <div>
+                  <div style="font-size:0.74rem;color:var(--ink-dim);margin-bottom:4px">Welcome to</div>
+                  <div class="term-ascii">OMAR</div>
+                  <div style="font-size:0.72rem;color:var(--ink-dim);margin-top:4px">Command-line portfolio · Rifat Hassan</div>
+                </div>
+                <svg class="term-mascot" viewBox="0 0 16 16" aria-hidden="true">
+                  <rect x="4" y="1" width="8" height="2" fill="#e0f2fe"/>
+                  <rect x="3" y="3" width="10" height="7" fill="#7dd3fc"/>
+                  <rect x="5" y="5" width="2" height="2" fill="#050911"/>
+                  <rect x="9" y="5" width="2" height="2" fill="#050911"/>
+                  <rect x="3" y="8" width="2" height="1" fill="#e2e8b0"/>
+                  <rect x="11" y="8" width="2" height="1" fill="#e2e8b0"/>
+                  <rect x="5" y="10" width="6" height="4" fill="#0369a1"/>
+                  <rect x="2" y="9" width="2" height="3" fill="#7dd3fc"/>
+                  <rect x="12" y="9" width="2" height="3" fill="#7dd3fc"/>
+                </svg>
+              </div>
+
+              <div class="term-meta">
+                <div>Ask about projects, bots, ventures, resume, or current Bangladesh time. Looked up locally — zero API lag.</div>
+                <div style="margin-top:6px"><span class="ok">&bull;</span> <span id="term-count-label">6 projects &amp; 6 tools loaded</span></div>
+              </div>
+
+              <div class="term-suggestions" id="term-suggestions">
+                <button type="button" class="term-prompt-chip" data-cmd="What does StyResizer do?">&gt; What does StyResizer do?</button>
+                <button type="button" class="term-prompt-chip" data-cmd="/bots">&gt; /bots — List Telegram &amp; AI bots</button>
+                <button type="button" class="term-prompt-chip" data-cmd="/ventures">&gt; /ventures — View agencies &amp; brands</button>
+                <button type="button" class="term-prompt-chip" data-cmd="/help">&gt; /help — Show all commands</button>
+              </div>
+
+              <div class="term-output" id="term-output"></div>
+
+              <form class="term-input-row" id="term-form">
+                <span id="term-prompt-prefix">&gt;</span>
+                <input type="text" id="term-input" autocomplete="off" placeholder="Try /about, /projects, /time, or /help" aria-label="Terminal command input"/>
+              </form>
+            </div>
+          </div>
         </div>
-        <div class="fgrp">
-          <label class="flbl" for="fm">Message</label>
-          <textarea class="farea" id="fm" placeholder="Tell me about your project goals..."></textarea>
+      </div>
+    </section>
+
+    <!-- ── 7. BIGGER 3D PARTICLE GLOBE TOOLKIT ────────────────── -->
+    <section class="section" id="toolkit">
+      <div class="ctr">
+        <div class="globe-section">
+          <div class="globe-copy">
+            <div class="section-kicker">// Stack &amp; Ecosystem</div>
+            <h2 class="section-title">My<br/>toolkit</h2>
+            <p class="section-sub">Drag the sphere to spin it. Dual-tone particle shell with orbital rings and every core technology mapped in 3D Fibonacci coordinates.</p>
+          </div>
+          <div class="globe-stage" id="globe-stage" aria-label="Interactive 3D skills globe">
+            <canvas id="globe-canvas"></canvas>
+            <div class="globe-labels" id="globe-labels"></div>
+          </div>
         </div>
-        <button class="fsub" onclick="sendMsg()">
-          <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-          Send Message
-        </button>
+      </div>
+    </section>
+
+    <!-- ── 8. VENTURES & EDUCATION ────────────────────────────── -->
+    <section class="section" id="ventures">
+      <div class="ctr">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px">
+          <div>
+            <div class="section-kicker">// Ventures &amp; Brands</div>
+            <h2 class="section-title">Ideas turned active.</h2>
+          </div>
+          <a href="business.html" class="btn-outline">Explore business &rarr;</a>
+        </div>
+
+        <div class="ventures-grid" id="home-ventures-grid"></div>
+
+        <div style="margin-top:52px">
+          <div class="section-kicker">// Education</div>
+          <div class="edu-grid">
+            <div class="edu-card">
+              <div class="yr">Batch 2026 &middot; Ongoing</div>
+              <h3>HSC — Science</h3>
+              <p>Tongi Government College, Gazipur, Bangladesh</p>
+            </div>
+            <div class="edu-card">
+              <div class="yr">2022–2024 &middot; Secondary</div>
+              <h3>Dakhil — Science</h3>
+              <p>Tamirul Millat Kamil Madrasah, Tongi, Gazipur</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 9. QUICK CONTACT SECTION (With Brand SVG Icons) ────── -->
+    <section class="section" id="contact">
+      <div class="ctr">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px">
+          <div>
+            <div class="section-kicker">// Let's Talk</div>
+            <h2 class="section-title">Start a project or say hi.</h2>
+            <p class="section-sub">Send a quick message here or open the dedicated contact page for full channels &amp; FAQs.</p>
+          </div>
+          <a href="contact.html" class="btn-outline">Open contact page &rarr;</a>
+        </div>
+
+        <div class="contact-grid">
+          <div>
+            <div class="contact-rows">
+              <a href="mailto:md.rifat@myself.com" class="crow" id="copy-email-btn">
+                <div class="crow-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div><small>Email (click to copy)</small><strong>md.rifat@myself.com</strong></div>
+              </a>
+
+              <a href="https://api.whatsapp.com/send?phone=%2B8801814892163" target="_blank" rel="noopener" class="crow">
+                <div class="crow-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div><small>Phone / WhatsApp</small><strong>+880 1814-892163</strong></div>
+              </a>
+
+              <div class="crow">
+                <div class="crow-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div><small>Location</small><strong>Tongi, Gazipur-1712, Bangladesh</strong></div>
+              </div>
+            </div>
+
+            <div class="social-row">
+              <a href="https://github.com/NotMrRifat" target="_blank" rel="noopener" class="social-chip">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.69-3.87-1.54-3.87-1.54-.52-1.32-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.73.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                GitHub
+              </a>
+              <a href="https://www.linkedin.com/in/NotMrRifat" target="_blank" rel="noopener" class="social-chip">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+                LinkedIn
+              </a>
+              <a href="https://t.me/NotMrRifat" target="_blank" rel="noopener" class="social-chip">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.6 18.8 19.3c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.3-.1-.5-.6-.2l-11.2 7-4.8-1.5c-1-.3-1.1-1 .2-1.5l18.8-7.2c.9-.3 1.7.2 1.4 1.9z"/></svg>
+                Telegram
+              </a>
+              <a href="https://www.facebook.com/NotMrRifat" target="_blank" rel="noopener" class="social-chip">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07c0 6.02 4.39 11.02 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.88v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.09 24 12.07z"/></svg>
+                Facebook
+              </a>
+              <a href="https://www.instagram.com/NotMrRifat" target="_blank" rel="noopener" class="social-chip">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.3-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-3.3 1.7-4.8 4.9-4.9 1.2-.1 1.6-.1 4.8-.1zm0-2.2C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>
+                Instagram
+              </a>
+              <a href="https://www.youtube.com/@NonTechRifat" target="_blank" rel="noopener" class="social-chip">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.5 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                YouTube
+              </a>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form">
+            <div class="form-row-2">
+              <div>
+                <label class="form-label" for="cf-name">Your Name</label>
+                <input type="text" id="cf-name" class="finp" name="name" placeholder="e.g. Rahim Ahmed" required/>
+              </div>
+              <div>
+                <label class="form-label" for="cf-email">Email Address</label>
+                <input type="email" id="cf-email" class="finp" name="email" placeholder="you@example.com" required/>
+              </div>
+            </div>
+            <div>
+              <label class="form-label" for="cf-subject">Subject</label>
+              <select id="cf-subject" class="finp" name="subject" required>
+                <option value="Web Application Development">Web Application Development</option>
+                <option value="AI Automation & n8n Pipeline">AI Automation &amp; n8n Pipeline</option>
+                <option value="Telegram Bot / Chatbot">Telegram Bot / AI Chatbot</option>
+                <option value="UI/UX Design & Landing Page">UI/UX Design &amp; Landing Page</option>
+                <option value="E-Commerce Storefront">E-Commerce Storefront</option>
+                <option value="General Inquiry / Collaboration">General Inquiry / Collaboration</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="cf-message">Project Details</label>
+              <textarea id="cf-message" class="finp" name="message" rows="4" placeholder="Describe your goal, timeline, or idea..." required></textarea>
+            </div>
+            <button type="submit" class="pill-cta" style="width:100%;padding:13px 20px">Send message &rarr;</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <div class="ctr">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="brand"><span class="brand-dot"></span>Omar <span>Faruk</span></a>
+          <p>Also known as Rifat Hassan. Building modern web applications, custom Telegram bots, free browser utilities, and AI automation pipelines from Tongi, Bangladesh.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#top">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#proof">Skills Proof</a></li>
+            <li><a href="#terminal">CLI &amp; Tools</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="bots.html">Bots &amp; AI</a></li>
+            <li><a href="business.html">Business</a></li>
+            <li><a href="cv.html">Resume</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="https://github.com/NotMrRifat" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/NotMrRifat" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://t.me/NotMrRifat" target="_blank" rel="noopener">Telegram</a></li>
+            <li><a href="https://www.youtube.com/@NonTechRifat" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="fcopy">&copy; <span id="footer-year">2026</span> <span>Omar Faruk Miah (Rifat Hassan)</span> &nbsp;·&nbsp; Tongi, Gazipur, Bangladesh</p>
+        <div class="footer-tech"><span>Learn</span><span>Build</span><span>Automate</span></div>
       </div>
     </div>
-  </div>
-</section>
+  </footer>
 
-<!-- FOOTER -->
-<footer role="contentinfo">
-  <div class="ctr">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a href="index.html" class="nlogo">RIFAT</a>
-        <p>Dedicated to accelerating business growth and building smart digital solutions through web development, custom Telegram bots, and AI automation. Let's build the next groundbreaking digital product together.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Navigation</h4>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#tools">Free Tools</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Pages</h4>
-        <ul>
-          <li><a href="projects.html">Projects</a></li>
-          <li><a href="bots.html">Bots &amp; AI</a></li>
-          <li><a href="business.html">Business</a></li>
-          <li><a href="cv.html">Resume</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Connect</h4>
-        <ul>
-          <li><a href="https://github.com/NotMrRifat" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/NotMrRifat" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://www.facebook.com/NotMrRifat" target="_blank" rel="noopener">Facebook</a></li>
-          <li><a href="https://www.instagram.com/NotMrRifat" target="_blank" rel="noopener">Instagram</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p class="fcopy">&copy; 2026 <span>Rifat Hassan</span> &nbsp;·&nbsp; Tongi, Gazipur, Bangladesh</p>
-      <div class="footer-tech">
-        <span>Learn</span>
-        <span>Build</span>
-        <span>Grow</span>
-      </div>
-    </div>
-  </div>
-</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- CDN Libraries -->
-<script src="https://unpkg.com/three@0.158.0/build/three.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
-
-<!-- Data Module & Engine -->
-<script src="portfolio-data.js"></script>
-<script src="script.js"></script>
+  <script src="portfolio-data.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
@@ -7,7 +7,7 @@
 <meta name="description" content="Discover the journey, engineering philosophy, and technical mastery of Omar Faruk Miah — Full Stack Developer, Three.js Creative Engineer, and AI Automation Specialist."/>
 <meta name="keywords" content="Omar Faruk Miah, Full Stack Developer, AI Automation Engineer, Three.js Developer, Bangladesh, About"/>
 <meta name="robots" content="index, follow"/>
-<link rel="canonical" href="https://omarfaruk.eu.cc/about.html"/>
+<link rel="canonical" href="https://omarfaruk.dev.bd/about.html"/>
 <link rel="icon" type="image/png" href="ico.png"/>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -58,32 +58,57 @@
 <canvas id="bg-canvas"></canvas>
 <canvas id="ptcl"></canvas>
 
-<!-- Mobile Sidebar Backdrop Overlay -->
-<div class="mmenu-overlay" id="mm-overlay" onclick="cMM()"></div>
-
-<!-- Mobile Sidebar Drawer -->
-<div class="mmenu-overlay" id="mm-overlay" onclick="cMM()"></div>
-<aside class="mmenu" id="mm" aria-label="Mobile Navigation Sidebar">
-  <div class="mmenu-header">
-    <div class="mmenu-title">
-      <span class="logo-mark-sm">RH</span>
-      <span>RIFAT HASSAN</span>
+  <!-- Mobile Sidebar Overlay & Drawer -->
+  <div class="mmenu-overlay" id="mm-overlay" onclick="cMM()"></div>
+  <aside class="mmenu" id="mm" aria-label="Mobile Navigation">
+    <div class="mmenu-header">
+      <div class="mmenu-title">MENU // OMAR</div>
+      <button class="mmenu-close" onclick="cMM()" aria-label="Close Menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
     </div>
-    <button class="mmenu-close" onclick="cMM()" aria-label="Close Mobile Menu">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-    </button>
-  </div>
-  <nav class="mmenu-links">
-    <a href="index.html" onclick="cMM()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Home</a>
-    <a href="about.html" class="act" onclick="cMM()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg> About</a>
-    <a href="index.html#skills" onclick="cMM()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> Skills</a>
-    <a href="index.html#education" onclick="cMM()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> Education</a>
-    <a href="index.html#tools" onclick="cMM()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg> Free Tools</a>
-    <a href="projects.html" class="" onclick="cMM()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg> Projects</a>
-    <a href="bots.html" class="" onclick="cMM()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> AI Bots</a>
-    <a href="business.html" class="" onclick="cMM()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg> Business</a>
-    <a href="contact.html" class="" onclick="cMM()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> Contact</a>
-  </nav>
+    <nav class="mmenu-links">
+      <a href="index.html" onclick="cMM()">Home</a>
+      <a href="index.html#about" class="act" onclick="cMM()">About</a>
+      <a href="index.html#proof" onclick="cMM()">Skills Proof</a>
+      <a href="index.html#work" onclick="cMM()">Selected Work</a>
+      <a href="projects.html" onclick="cMM()">All Projects</a>
+      <a href="bots.html" onclick="cMM()">Bots &amp; AI</a>
+      <a href="business.html" onclick="cMM()">Ventures</a>
+      <a href="cv.html" onclick="cMM()">Resume (A4 PDF)</a>
+      <a href="contact.html" onclick="cMM()">Contact Page</a>
+    </nav>
+  </aside>
+
+  <!-- Unified Full-Width Architectural Header -->
+  <header class="site-header" id="site-header">
+    <a href="index.html" class="brand" aria-label="Omar Faruk (Rifat Hassan)"><span class="brand-dot"></span>Omar <span>Faruk</span></a>
+    <nav aria-label="Primary Navigation">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about" class="active">About</a></li>
+        <li><a href="index.html#proof">Proof</a></li>
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="bots.html">Bots</a></li>
+        <li><a href="business.html">Business</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a href="cv.html" class="nav-resume-btn">Resume</a>
+      <button type="button" class="icon-btn" id="motion-toggle" aria-label="Pause background motion" title="Pause / Resume motion">
+        <svg id="motion-icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        <svg id="motion-icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none"><polygon points="6,4 20,12 6,20"/></svg>
+      </button>
+      <a href="contact.html" class="pill-cta header-cta-hide">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Let's talk
+      </a>
+      <button type="button" class="menu-toggle" onclick="tMM()" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
   <div class="mmenu-actions">
     <a href="cv.html" class="ncv" style="justify-content:center" onclick="cMM()">View Resume</a>
     <a href="contact.html" class="nhire" style="justify-content:center" onclick="cMM()">Hire Me</a>

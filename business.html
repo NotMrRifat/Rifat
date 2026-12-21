@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
@@ -6,13 +6,13 @@
 <title>Business Ventures &amp; Agencies · Rifat Hassan</title>
 <meta name="description" content="Business profiles for Elite ProGen, RS Software Solutions, StyMetics Shop, CyberVision Media, StyTronics, EdTech Apps, and Non Tech Rifat."/>
 <meta name="robots" content="index, follow"/>
-<link rel="canonical" href="https://omarfaruk.eu.cc/business.html"/>
+<link rel="canonical" href="https://omarfaruk.dev.bd/business.html"/>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="style.css"/>
-<link rel="icon" type="image/jpeg" href="ico.png"/>
+<link rel="icon" type="image/png" href="ico.png"/>
 
 </head>
 <body>
@@ -32,48 +32,58 @@
 <canvas id="bg-canvas"></canvas>
 <canvas id="ptcl"></canvas>
 
-<!-- Mobile Sidebar Backdrop Overlay -->
-<div class="mmenu-overlay" id="mm-overlay" onclick="cMM()"></div>
+  <!-- Mobile Sidebar Overlay & Drawer -->
+  <div class="mmenu-overlay" id="mm-overlay" onclick="cMM()"></div>
+  <aside class="mmenu" id="mm" aria-label="Mobile Navigation">
+    <div class="mmenu-header">
+      <div class="mmenu-title">MENU // OMAR</div>
+      <button class="mmenu-close" onclick="cMM()" aria-label="Close Menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <nav class="mmenu-links">
+      <a href="index.html" onclick="cMM()">Home</a>
+      <a href="index.html#about" onclick="cMM()">About</a>
+      <a href="index.html#proof" onclick="cMM()">Skills Proof</a>
+      <a href="index.html#work" onclick="cMM()">Selected Work</a>
+      <a href="projects.html" onclick="cMM()">All Projects</a>
+      <a href="bots.html" onclick="cMM()">Bots &amp; AI</a>
+      <a href="business.html" class="act" onclick="cMM()">Ventures</a>
+      <a href="cv.html" onclick="cMM()">Resume (A4 PDF)</a>
+      <a href="contact.html" onclick="cMM()">Contact Page</a>
+    </nav>
+  </aside>
 
-<!-- Mobile Sidebar Drawer with explicit "X" Close Button -->
-<aside class="mmenu" id="mm" aria-label="Mobile Navigation Sidebar">
-  <div class="mmenu-header">
-    <div class="mmenu-title">NAVIGATION</div>
-    <button class="mmenu-close" onclick="cMM()" aria-label="Close Mobile Menu">
-      <svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-    </button>
-  </div>
-  <nav class="mmenu-links">
-    <a href="index.html" onclick="cMM()"><svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Home</a>
-    <a href="index.html#about" onclick="cMM()"><svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg> About</a>
-    <a href="index.html#skills" onclick="cMM()"><svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> Skills</a>
-    <a href="index.html#tools" onclick="cMM()"><svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg> Free Tools</a>
-    <a href="projects.html" onclick="cMM()"><svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg> Projects</a>
-    <a href="bots.html" onclick="cMM()"><svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Bots</a>
-    <a href="business.html" onclick="cMM()"><svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg> Business</a>
-    <a href="index.html#contact" onclick="cMM()"><svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> Contact</a>
-  </nav>
+  <!-- Unified Full-Width Architectural Header -->
+  <header class="site-header" id="site-header">
+    <a href="index.html" class="brand" aria-label="Omar Faruk (Rifat Hassan)"><span class="brand-dot"></span>Omar <span>Faruk</span></a>
+    <nav aria-label="Primary Navigation">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#proof">Proof</a></li>
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="bots.html">Bots</a></li>
+        <li><a href="business.html" class="active">Business</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a href="cv.html" class="nav-resume-btn">Resume</a>
+      <button type="button" class="icon-btn" id="motion-toggle" aria-label="Pause background motion" title="Pause / Resume motion">
+        <svg id="motion-icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        <svg id="motion-icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none"><polygon points="6,4 20,12 6,20"/></svg>
+      </button>
+      <a href="contact.html" class="pill-cta header-cta-hide">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Let's talk
+      </a>
+      <button type="button" class="menu-toggle" onclick="tMM()" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
 </aside>
-
-<nav id="nb" role="navigation">
-  <a href="index.html" class="nlogo">
-    <svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-    RIFAT
-  </a>
-  <ul class="nlinks">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="index.html#about">About</a></li>
-    <li><a href="index.html#skills">Skills</a></li>
-    <li><a href="index.html#tools">Tools</a></li>
-    <li><a href="projects.html">Projects</a></li>
-    <li><a href="bots.html">Bots</a></li>
-    <li><a href="business.html" class="hl act">Business</a></li>
-    <li><a href="index.html#contact">Contact</a></li>
-  </ul>
-  <div class="nbtns"><a href="cv.html" class="ncv">Resume</a></div>
-  <!-- 3-Line Mobile Button -->
-  <div class="ham" id="hm" onclick="tMM()"><span></span><span></span><span></span></div>
-</nav>
 
 <section id="main" style="padding-top:130px">
   <div class="ctr">
@@ -89,7 +99,82 @@
     <!-- Business Cards Grid with EQUAL Card Sizing for All (including Elite ProGen) -->
     <div class="biz-grid">
 
-      <!-- 1. Elite ProGen (Flagship - Equal Sized Card) -->
+      <!-- 0. Rifat Industry (Parent Group / Mother Company) -->
+      <div class="biz-card elite-card glass-card" data-expandable>
+        <div class="elite-badge">Mother Company</div>
+        <div class="blog">
+          <svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+        </div>
+        <div class="biz-category">Parent Group &amp; Holdings</div>
+        <h2 class="biz-title">Rifat Industry</h2>
+        <p class="p-text">The umbrella mother company uniting all ventures across IT &amp; software solutions, AI automation, e-commerce, fragrance &amp; Sunnah lifestyle, gadgets, and digital media.</p>
+        <div class="biz-stats">
+          <div class="stat-item"><span class="stat-val">Parent</span><span class="stat-lbl">Group</span></div>
+          <div class="stat-item"><span class="stat-val">6+</span><span class="stat-lbl">Ventures</span></div>
+          <div class="stat-item"><span class="stat-val">Tongi</span><span class="stat-lbl">HQ</span></div>
+        </div>
+        <div class="biz-detail">
+          <div class="stag" style="margin-bottom:6px">Subsidiary Brands</div>
+          <div class="biz-services">
+            <span class="biz-service-tag">TechyTuki</span>
+            <span class="biz-service-tag">Ruh-e-Khushbu</span>
+            <span class="biz-service-tag">Elite ProGen</span>
+            <span class="biz-service-tag">StyMetics</span>
+            <span class="biz-service-tag">StyTronics</span>
+          </div>
+          <a href="contact.html" class="btnP" style="margin-top:10px">Partner With Us &rarr;</a>
+        </div>
+      </div>
+
+      <!-- 0B. TechyTuki (All-in-One IT & Tech Company) -->
+      <div class="biz-card glass-card" data-expandable>
+        <span class="bot-status active">IT &amp; SaaS Company</span>
+        <div class="blog">
+          <svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <div class="biz-category">All-in-One Tech Solution</div>
+        <h2 class="biz-title">TechyTuki</h2>
+        <p class="p-text">All-in-one IT &amp; software company offering commercial and free apps, websites, SaaS platforms, AI automation tools, and custom developer solutions.</p>
+        <div class="biz-stats">
+          <div class="stat-item"><span class="stat-val">IT/SaaS</span><span class="stat-lbl">Focus</span></div>
+          <div class="stat-item"><span class="stat-val">Free+Pro</span><span class="stat-lbl">Products</span></div>
+          <div class="stat-item"><span class="stat-val">Live</span><span class="stat-lbl">Status</span></div>
+        </div>
+        <div class="biz-detail">
+          <div class="biz-services">
+            <span class="biz-service-tag">Web Apps &amp; SaaS</span>
+            <span class="biz-service-tag">Commercial Software</span>
+            <span class="biz-service-tag">Free Tools</span>
+          </div>
+          <a href="https://techytuki.com/" target="_blank" rel="noopener" class="btnP" style="margin-top:10px">Visit techytuki.com &rarr;</a>
+        </div>
+      </div>
+
+      <!-- 0C. Ruh-e-Khushbu (Attar, Perfume & Sunnah Lifestyle Brand) -->
+      <div class="biz-card glass-card" data-expandable>
+        <span class="bot-status active">Lifestyle Brand</span>
+        <div class="blog">
+          <svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+        </div>
+        <div class="biz-category">Attar &amp; Sunnah Lifestyle</div>
+        <h2 class="biz-title">Ruh-e-Khushbu</h2>
+        <p class="p-text">Dedicated fragrance and lifestyle brand offering pure attar, luxury perfume oils, and authentic Sunnah lifestyle essentials across Bangladesh.</p>
+        <div class="biz-stats">
+          <div class="stat-item"><span class="stat-val">Attar</span><span class="stat-lbl">Core</span></div>
+          <div class="stat-item"><span class="stat-val">Sunnah</span><span class="stat-lbl">Lifestyle</span></div>
+          <div class="stat-item"><span class="stat-val">Live</span><span class="stat-lbl">Store</span></div>
+        </div>
+        <div class="biz-detail">
+          <div class="biz-services">
+            <span class="biz-service-tag">Pure Attar</span>
+            <span class="biz-service-tag">Perfume Oils</span>
+            <span class="biz-service-tag">Gift Sets</span>
+          </div>
+          <a href="https://ruhekhushbu.com/" target="_blank" rel="noopener" class="btnP" style="margin-top:10px">Visit ruhekhushbu.com &rarr;</a>
+        </div>
+      </div>
+
+      <!-- 1. Elite ProGen -->
       <div class="biz-card elite-card glass-card" data-expandable>
         <div class="elite-badge">⭐ Flagship Agency</div>
         <div class="blog">

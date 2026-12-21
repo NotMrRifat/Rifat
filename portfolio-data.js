@@ -1,43 +1,71 @@
 /* ============================================================
-   RIFAT HASSAN PORTFOLIO — RICH DATA MODULE v4.5
-   100% Comprehensive Content for Skills, Tools, Projects, Bots, Businesses
+   OMAR FARUK MIAH (RIFAT HASSAN) PORTFOLIO — DATA MODULE v5.0
+   Comprehensive Content for Skills, Tools, Projects, Bots, Ventures & CLI
    ============================================================ */
 
-var PORTFOLIO_DATA = (typeof window !== 'undefined' ? window.PORTFOLIO_DATA = {} : {});
-PORTFOLIO_DATA = (typeof window !== 'undefined' ? window.PORTFOLIO_DATA : PORTFOLIO_DATA);
-Object.assign(PORTFOLIO_DATA, {
+var PORTFOLIO_DATA = (typeof window !== 'undefined' ? (window.PORTFOLIO_DATA = window.PORTFOLIO_DATA || {}) : {});
 
-  /* ── 1. COMPREHENSIVE SKILLS DATA ────────────────────────── */
+Object.assign(PORTFOLIO_DATA, {
+  profile: {
+    name: "Omar Faruk Miah",
+    displayName: "OMAR FARUK",
+    alternateName: "Rifat Hassan",
+    handle: "@NotMrRifat",
+    role: "Full-Stack Developer & AI Automation Engineer",
+    location: "Tongi, Gazipur, Bangladesh",
+    cityShort: "Bangladesh",
+    timezone: "Asia/Dhaka",
+    email: "md.rifat@myself.com",
+    phone: "+880 1814-892163",
+    whatsapp: "https://api.whatsapp.com/send?phone=%2B8801814892163",
+    github: "https://github.com/NotMrRifat",
+    linkedin: "https://www.linkedin.com/in/NotMrRifat",
+    facebook: "https://www.facebook.com/NotMrRifat",
+    instagram: "https://www.instagram.com/NotMrRifat",
+    telegram: "https://t.me/NotMrRifat",
+    youtube: "https://www.youtube.com/@NonTechRifat",
+    heroImage: "header.png"
+  },
+
+  /* ── 1. COMPREHENSIVE SKILLS DATA (17 Verified Skills) ────── */
   skills: [
     /* Programming & Core */
-    { id: "sk-html", name: "HTML5 & Semantic Markup", cat: "code", pct: 95, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>`, desc: "Accessible HTML5 semantic layout, WAI-ARIA standards, and clean DOM architecture." },
-    { id: "sk-css", name: "CSS3 & Modern Layouts", cat: "code", pct: 90, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>`, desc: "Flexbox, CSS Grid, Glassmorphism, CSS Custom Properties, and keyframe animations." },
-    { id: "sk-js", name: "JavaScript (ES2026+)", cat: "code", pct: 88, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`, desc: "Asynchronous JS, Promises, ES Modules, DOM Engine optimization, and Event Loops." },
-    { id: "sk-py", name: "Python Development", cat: "code", pct: 80, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>`, desc: "Automation scripts, Telegram bot development, API integration, and web scraping." },
-    { id: "sk-cpp", name: "C++ Programming", cat: "code", pct: 65, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`, desc: "Object-oriented programming, data structures, algorithms, and logic building." },
-    { id: "sk-react", name: "React & Vite Ecosystem", cat: "code", pct: 75, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>`, desc: "Component architecture, state management, hooks, and fast Vite bundling." },
+    { id: "sk-html", name: "HTML5", cat: "code", pct: 95, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>`, desc: "Accessible HTML5 semantic layout, WAI-ARIA standards, and clean DOM architecture." },
+    { id: "sk-css", name: "CSS3 & Grid", cat: "code", pct: 90, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>`, desc: "Flexbox, CSS Grid, Fluid Typography, Custom Properties, and keyframe animations." },
+    { id: "sk-js", name: "JavaScript", cat: "code", pct: 88, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`, desc: "Asynchronous JS, Promises, ES Modules, Canvas API, and Event Loop optimization." },
+    { id: "sk-py", name: "Python", cat: "code", pct: 80, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>`, desc: "Automation scripts, Telegram bot development, API integration, and web scraping." },
+    { id: "sk-cpp", name: "C++", cat: "code", pct: 65, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`, desc: "Object-oriented programming, data structures, algorithms, and logic building." },
+    { id: "sk-react", name: "React & Vite", cat: "code", pct: 75, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>`, desc: "Component architecture, state management, hooks, and fast Vite bundling." },
 
     /* Web, 3D & Creative */
-    { id: "sk-three", name: "Three.js & WebGL", cat: "web", pct: 78, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`, desc: "3D particle systems, custom shaders, camera parallax, and mesh animations." },
-    { id: "sk-gsap", name: "GSAP Animation Suite", cat: "web", pct: 85, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`, desc: "ScrollTrigger timeline sequences, stagger effects, and smooth UI reveals." },
-    { id: "sk-lenis", name: "Lenis Smooth Scroll", cat: "web", pct: 88, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>`, desc: "60 FPS smooth scrolling integration synced directly with GSAP render ticker." },
-    { id: "sk-ui", name: "UI/UX & Glassmorphism Design", cat: "web", pct: 90, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>`, desc: "Modern cyber dark glass aesthetics, visual hierarchy, typography, and contrast." },
-    { id: "sk-vibe", name: "Vibe Coding & Creative Dev", cat: "web", pct: 94, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`, desc: "Intuitive rapid prototype development combining high design taste with modern AI coding workflows." },
+    { id: "sk-three", name: "Three.js", cat: "web", pct: 78, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`, desc: "3D particle systems, custom shaders, camera parallax, and mesh animations." },
+    { id: "sk-gsap", name: "GSAP", cat: "web", pct: 85, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`, desc: "ScrollTrigger timeline sequences, stagger effects, and smooth UI reveals." },
+    { id: "sk-lenis", name: "Lenis Scroll", cat: "web", pct: 88, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>`, desc: "60 FPS smooth scrolling integration synced directly with GSAP render ticker." },
+    { id: "sk-ui", name: "UI/UX Design", cat: "web", pct: 90, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>`, desc: "Editorial typography, visual hierarchy, color systems, and responsive layouts." },
+    { id: "sk-vibe", name: "Vibe Coding", cat: "web", pct: 94, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`, desc: "Rapid prototyping combining strong design taste with modern AI engineering workflows." },
 
     /* AI, Bots & Automation */
-    { id: "sk-prompt", name: "Prompt Engineering & LLMs", cat: "ai", pct: 94, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`, desc: "System prompt tuning, OpenAI GPT-4 function calling, structured JSON output, and context handling." },
-    { id: "sk-tgbot", name: "Telegram Bot Development", cat: "ai", pct: 90, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`, desc: "Building feature-rich automated Telegram bots with custom inline menus, broadcasts, and database sync." },
-    { id: "sk-n8n", name: "n8n Workflow Automation", cat: "ai", pct: 82, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`, desc: "Multi-service API orchestration, webhook listeners, automated database triggers, and AI nodes." },
-    { id: "sk-botai", name: "AI Agent & Chatbot Dev", cat: "ai", pct: 86, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2 2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M4 11a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8z"/></svg>`, desc: "Website AI chatbots, customer support bots, memory-enabled agents, and automated lead capture." },
+    { id: "sk-prompt", name: "LLMs & Prompting", cat: "ai", pct: 94, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`, desc: "System prompt tuning, structured JSON output, function calling, and context engineering." },
+    { id: "sk-tgbot", name: "Telegram Bots", cat: "ai", pct: 90, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`, desc: "Automated Telegram bots with inline menus, broadcasts, webhooks, and database sync." },
+    { id: "sk-n8n", name: "n8n Automation", cat: "ai", pct: 82, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`, desc: "Multi-service API orchestration, webhook listeners, and automated AI pipelines." },
+    { id: "sk-botai", name: "AI Agents", cat: "ai", pct: 86, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2 2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M4 11a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8z"/></svg>`, desc: "Customer support bots, memory-enabled agents, and automated lead capture systems." },
 
     /* Tools & Infrastructure */
-    { id: "sk-git", name: "Git & GitHub Version Control", cat: "tools", pct: 86, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 9v12"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>`, desc: "Branch management, pull requests, automated GitHub Actions CI/CD workflows, and repositories." },
-    { id: "sk-firebase", name: "Firebase & Cloud Backend", cat: "tools", pct: 78, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`, desc: "Firestore Database, Authentication, Cloud Storage, Hosting, and Realtime Database rules." }
+    { id: "sk-git", name: "Git & GitHub", cat: "tools", pct: 86, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 9v12"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>`, desc: "Branch management, pull requests, automated CI/CD workflows, and repositories." },
+    { id: "sk-firebase", name: "Firebase", cat: "tools", pct: 78, icon: `<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`, desc: "Firestore, Authentication, Cloud Storage, Hosting, and Realtime Database rules." }
   ],
 
-  /* ── 2. FREE AI & DEVELOPER TOOLS (CUSTOM BUILT + UTILITIES) ── */
+  /* ── 2. TOOLKIT GLOBE BADGES ──────────────────────────────── */
+  globeSkills: [
+    "HTML5", "CSS3", "JavaScript", "React", "Vite", "Tailwind CSS",
+    "Three.js", "GSAP", "Lenis", "Python", "Node.js", "C++",
+    "Telegram API", "n8n", "OpenAI API", "Gemini API", "AI Agents",
+    "Firebase", "SQLite", "PDF.js", "Canvas API", "Git & GitHub",
+    "Vercel", "REST APIs", "Webhooks", "UI/UX Design", "Figma", "Vibe Coding"
+  ],
+
+  /* ── 3. FREE AI & DEVELOPER TOOLS (FIXED StyResizer.html!) ── */
   tools: [
-    /* ── A. CUSTOM-BUILT UTILITIES (DIRECT DEPLOYMENTS) ────── */
     {
       id: "tool-styphoto-resizer",
       title: "StyPhoto Resizer",
@@ -46,12 +74,12 @@ Object.assign(PORTFOLIO_DATA, {
       isCustom: true,
       status: "live",
       statusLabel: "● Live Utility",
-      badgeText: "Built by Rifat",
+      badgeText: "Built by Omar",
       icon: `<svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`,
       description: "100% private in-browser photo tool to crop, resize to exact pixels/cm/inches, compress to a target KB, and export at 300 DPI for passports and applications.",
       techStack: ["Canvas API", "300 DPI Engine", "Client-Side", "Privacy-First"],
-      openUrl: "StyPhotoResizer.html",
-      btnText: "Launch StyPhoto →"
+      openUrl: "StyResizer.html",
+      btnText: "Launch StyResizer →"
     },
     {
       id: "tool-result-countdown",
@@ -61,9 +89,9 @@ Object.assign(PORTFOLIO_DATA, {
       isCustom: true,
       status: "live",
       statusLabel: "● Live Utility",
-      badgeText: "Built by Rifat",
+      badgeText: "Built by Omar",
       icon: `<svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
-      description: "High-precision live countdown timer and multi-interval study focus clock featuring audio alerts, Arabic calligraphy motifs, and glassmorphic telemetry.",
+      description: "High-precision live countdown timer and multi-interval study focus clock featuring audio alerts, calligraphy motifs, and persistent storage.",
       techStack: ["Tailwind CSS", "Web Audio API", "Local Storage", "Vanilla JS"],
       openUrl: "timer.html",
       btnText: "Launch Timer →"
@@ -76,15 +104,13 @@ Object.assign(PORTFOLIO_DATA, {
       isCustom: true,
       status: "live",
       statusLabel: "● Live Utility",
-      badgeText: "Built by Rifat",
+      badgeText: "Built by Omar",
       icon: `<svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
-      description: "Comprehensive master life routine and academic preparation syllabus hub. Features structured time blocks, prayer schedules, syllabus checklists, and print view.",
+      description: "Master life routine and academic preparation syllabus hub with structured time blocks, prayer schedules, checklists, and clean print layout.",
       techStack: ["Interactive Table", "Tailwind CSS", "Print Engine", "Bilingual"],
       openUrl: "pilodetailsnode.html",
       btnText: "Open Syllabus →"
     },
-
-    /* ── B. INTEGRATED AI & DEVELOPER UTILITIES ───────────── */
     {
       id: "tool-studious-ai",
       title: "Studious AI Study Tracker",
@@ -100,20 +126,6 @@ Object.assign(PORTFOLIO_DATA, {
       btnText: "View Details →"
     },
     {
-      id: "tool-focussphere",
-      title: "FocusSphere Research Hub",
-      category: "Productivity",
-      catKey: "productivity",
-      isCustom: false,
-      status: "live",
-      statusLabel: "● Live Tool",
-      icon: `<svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>`,
-      description: "Distraction-free educational research browser tool that blocks digital noise and structures focus sessions.",
-      techStack: ["JavaScript", "HTML5", "CSS3", "Web Storage"],
-      openUrl: "projects.html",
-      btnText: "View Details →"
-    },
-    {
       id: "tool-billing-gen",
       title: "Tenant Billing Generator",
       category: "Developer Tools",
@@ -122,24 +134,10 @@ Object.assign(PORTFOLIO_DATA, {
       status: "live",
       statusLabel: "● Live Utility",
       icon: `<svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>`,
-      description: "Automated utility billing & electricity distribution manager with instant PDF generation and multi-tenant tracking.",
+      description: "Automated utility billing & electricity distribution manager with instant client-side PDF generation and multi-tenant tracking.",
       techStack: ["JavaScript", "PDF.js", "Local Storage"],
       openUrl: "projects.html",
       btnText: "View Details →"
-    },
-    {
-      id: "tool-omr-portal",
-      title: "Digital OMR Evaluation Portal",
-      category: "Educational Apps",
-      catKey: "devtools",
-      isCustom: false,
-      status: "beta",
-      statusLabel: "◐ Beta",
-      icon: `<svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
-      description: "Fast MCQ exam scanner and grade calculator system designed for competitive exams and practice sets.",
-      techStack: ["HTML5", "CSS3", "JavaScript"],
-      openUrl: "projects.html",
-      btnText: "Explore Portal →"
     },
     {
       id: "tool-tg-notifier",
@@ -150,116 +148,126 @@ Object.assign(PORTFOLIO_DATA, {
       status: "live",
       statusLabel: "● Live Bot",
       icon: `<svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`,
-      description: "Instant web-to-Telegram event notification system for server status, website forms, and cron updates.",
+      description: "Instant web-to-Telegram event notification system for server status, website forms, and scheduled automation updates.",
       techStack: ["Python", "Telegram API", "n8n Webhooks"],
       openUrl: "bots.html",
       btnText: "Open Bots →"
-    },
-    {
-      id: "tool-json-schema",
-      title: "AI Prompt & Schema Builder",
-      category: "Developer Tools",
-      catKey: "devtools",
-      isCustom: false,
-      status: "live",
-      statusLabel: "● Live Tool",
-      icon: `<svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
-      description: "Interactive helper to draft structured JSON schemas, OpenAI function call parameters, and prompt templates.",
-      techStack: ["JavaScript", "OpenAI Format"],
-      openUrl: "projects.html",
-      btnText: "Use Tool →"
     }
   ],
 
-  /* ── 3. FEATURED PROJECTS DATA ──────────────────────────── */
+  /* ── 4. FEATURED PROJECTS DATA (With Pastel Sticky Card Tones) ─ */
   projects: [
     {
       id: "proj-studious",
-      title: "Studious AI Study Tracker",
-      category: "ai",
+      title: "Studious AI",
+      category: "Web apps",
+      catKey: "ai",
+      tone: "tone-sage",
+      badge: "AI · Study Tracker",
       icon: `<svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><polyline points="12 6 12 12 16 14"/></svg>`,
-      description: "Full-stack AI-driven study tracking web application featuring automated routine generation, focus timers, and cloud analytics.",
-      challenges: "Managing real-time sync with Firebase while parsing AI API response streams cleanly without UI freezing.",
-      solutions: "Implemented web workers and decoupled state listeners, rendering updates asynchronously with optimistic state UI.",
+      description: "Full-stack AI-driven study tracking web app with automated routine generation, focus timer analytics, Firebase cloud sync, and instant JSON progress backups.",
+      challenges: "Real-time Firebase sync alongside streaming AI responses without blocking the UI thread.",
+      solutions: "Decoupled state listeners with optimistic updates so study logs feel instantaneous.",
       features: ["AI Routine Generator", "Focus Timer Analytics", "Firebase Cloud Sync", "JSON Backup Export"],
       tags: ["React", "Firebase", "OpenAI API", "Tailwind"],
-      liveUrl: "#",
+      previewType: "dashboard",
+      liveUrl: "projects.html",
       codeUrl: "https://github.com/NotMrRifat",
       caseStudyUrl: "#"
     },
     {
       id: "proj-stymetics",
-      title: "StyMetics Fashion E-Commerce",
-      category: "ecommerce",
+      title: "StyMetics",
+      category: "E-Commerce",
+      catKey: "ecommerce",
+      tone: "tone-lilac",
+      badge: "Fashion Storefront",
       icon: `<svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
-      description: "High-performance fashion storefront engineered with React, Vite, and Firebase with variant selector and admin dashboard.",
-      challenges: "Handling complex apparel variants (sizes, colors, stock limits) in real-time.",
-      solutions: "Created a centralized multi-dimensional product variant matrix using Firebase Realtime listeners.",
-      features: ["Variant Selection Matrix", "Wishlist & Cart Management", "Admin Product Manager", "Order History Panel"],
+      description: "High-speed fashion storefront built with React, Vite, and Firebase featuring a real-time variant selector (size, color, stock), wishlist, and full admin dashboard.",
+      challenges: "Handling multi-dimensional apparel variants (sizes, colors, stock limits) in real time.",
+      solutions: "Engineered a centralized product variant matrix synced via Firebase Realtime listeners.",
+      features: ["Variant Selection Matrix", "Wishlist & Cart", "Admin Manager", "Order History"],
       tags: ["React", "Vite", "Firebase", "Tailwind"],
-      liveUrl: "#",
+      previewType: "store",
+      liveUrl: "business.html",
+      codeUrl: "https://github.com/NotMrRifat",
+      caseStudyUrl: "#"
+    },
+    {
+      id: "proj-styresizer",
+      title: "StyResizer",
+      category: "Web tools",
+      catKey: "tools",
+      tone: "tone-sand",
+      badge: "Live Utility",
+      icon: `<svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`,
+      description: "Privacy-first browser image studio. Crop, resize to exact pixels/cm/inches, compress to an exact target KB, and export print-ready 300 DPI files with zero server uploads.",
+      challenges: "Hitting exact target KB sizes while preserving crisp visual quality purely in-browser.",
+      solutions: "Binary-search JPEG quality compression loop powered by HTML5 Canvas API.",
+      features: ["Target KB Compression", "300 DPI Export", "Exact cm/in/px Crop", "100% Client-Side"],
+      tags: ["HTML5 Canvas", "Vanilla JS", "Privacy-First"],
+      previewType: "resizer",
+      liveUrl: "StyResizer.html",
       codeUrl: "https://github.com/NotMrRifat",
       caseStudyUrl: "#"
     },
     {
       id: "proj-billing",
-      title: "Automated Electricity Billing",
-      category: "tools",
+      title: "Tenant Billing",
+      category: "Software",
+      catKey: "tools",
+      tone: "tone-blue",
+      badge: "Billing Engine",
       icon: `<svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
-      description: "Multi-tenant electricity distribution & billing system with automated client PDF generation and local data persistence.",
-      challenges: "Generating print-accurate PDF invoices directly inside browser clients without server-side rendering.",
-      solutions: "Integrated PDF.js with custom HTML canvas templates for pixel-perfect client-side PDF export.",
-      features: ["Multi-Tenant Ledger", "Instant PDF Invoice Export", "Local Storage Auto-Save", "Monthly Meter Calculator"],
-      tags: ["JavaScript", "Local Storage", "PDF.js"],
-      liveUrl: "#",
+      description: "Multi-tenant electricity distribution and billing manager with automated client-side PDF invoice generation, meter calculations, and persistent local ledgers.",
+      challenges: "Exporting pixel-accurate print invoices directly from the browser without backend servers.",
+      solutions: "Paired structured HTML canvas templates with PDF.js for instant one-click billing slips.",
+      features: ["Multi-Tenant Ledger", "Instant PDF Export", "Auto-Save Storage", "Meter Calculator"],
+      tags: ["JavaScript", "PDF.js", "Local Storage"],
+      previewType: "invoice",
+      liveUrl: "projects.html",
       codeUrl: "https://github.com/NotMrRifat",
       caseStudyUrl: "#"
     },
     {
       id: "proj-routine",
-      title: "Responsive Routine System",
-      category: "web",
+      title: "PLO Routine Hub",
+      category: "Web apps",
+      catKey: "web",
+      tone: "tone-sage",
+      badge: "Live Utility",
       icon: `<svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
-      description: "Mobile-first routine management interface for students with smooth anchor navigation and customizable time slots.",
-      challenges: "Providing responsive cross-device layout compatibility down to small screen sizes.",
-      solutions: "Utilized fluid CSS clamp typography and mobile-first CSS Grid layouts.",
-      features: ["Mobile-First Design", "Anchor Section Navigation", "Dynamic Slot Highlighting"],
+      description: "Mobile-first master routine and academic syllabus tracker with bilingual navigation, prayer time blocks, interactive checklists, and clean print-ready layout.",
+      challenges: "Keeping complex multi-day schedules readable on narrow mobile screens.",
+      solutions: "Fluid CSS clamp typography paired with mobile-first responsive grids.",
+      features: ["Mobile-First Grid", "Anchor Navigation", "Dynamic Slot Highlight", "Print Ready"],
       tags: ["HTML5", "CSS3", "JavaScript"],
+      previewType: "routine",
       liveUrl: "pilodetailsnode.html",
       codeUrl: "https://github.com/NotMrRifat",
       caseStudyUrl: "#"
     },
     {
       id: "proj-focus",
-      title: "FocusSphere Research Hub",
-      category: "tools",
+      title: "Focus Clock",
+      category: "Web tools",
+      catKey: "tools",
+      tone: "tone-sand",
+      badge: "Live Utility",
       icon: `<svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>`,
-      description: "Distraction-free educational web tool designed to streamline academic research by eliminating digital clutter.",
-      challenges: "Enforcing deep work focus environment through pure frontend controls.",
-      solutions: "Created full-screen minimalist research mode with built-in time block tracking.",
-      features: ["Distraction-Free Workspace", "Research Note Saver", "Pomodoro Interval Timer"],
-      tags: ["HTML5", "CSS3", "JavaScript"],
+      description: "High-precision countdown timer and distraction-free focus clock built for deep study blocks, featuring synthesized audio cues and persistent local settings.",
+      challenges: "Maintaining drift-free countdown accuracy across background browser tabs.",
+      solutions: "Timestamp-delta ticking synced with Web Audio API completion chimes.",
+      features: ["Zero-Drift Timer", "Web Audio Alerts", "Pomodoro Blocks", "Persistent State"],
+      tags: ["Vanilla JS", "Web Audio API", "Tailwind"],
+      previewType: "timer",
       liveUrl: "timer.html",
-      codeUrl: "https://github.com/NotMrRifat",
-      caseStudyUrl: "#"
-    },
-    {
-      id: "proj-portfolio-v3",
-      title: "Portfolio v4.5 (Three.js)",
-      category: "web",
-      icon: `<svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
-      description: "This portfolio featuring Three.js 3D graphics, GSAP animation sequences, Lenis smooth scroll, and dark cyber glass UI.",
-      challenges: "Balancing rich 3D graphics with 60 FPS scrolling performance across low-end mobile devices.",
-      solutions: "Integrated Lenis into GSAP's rendering ticker, throttled event listeners, and implemented auto-pausing when tab is hidden.",
-      features: ["Three.js Particle Canvas", "GSAP ScrollTrigger Reveals", "Lenis Smooth Scroll Engine", "Data-Driven UI Architecture"],
-      tags: ["Three.js", "GSAP", "Lenis", "HTML5/CSS3"],
-      liveUrl: "index.html",
       codeUrl: "https://github.com/NotMrRifat",
       caseStudyUrl: "#"
     }
   ],
 
-  /* ── 4. BOTS & AUTOMATION DATA ──────────────────────────── */
+  /* ── 5. BOTS & AUTOMATION DATA ──────────────────────────── */
   bots: [
     {
       id: "bot-support",
@@ -269,10 +277,10 @@ Object.assign(PORTFOLIO_DATA, {
       statusClass: "active",
       statusText: "● Active",
       icon: `<svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
-      description: "24/7 intelligent website assistant capable of answering user inquiries, fetching product information, and capturing leads.",
-      features: ["Natural language understanding", "Multi-language support (Bangla/English)", "CRM lead capture ready", "Real-time query analytics"],
+      description: "24/7 intelligent website assistant capable of answering user inquiries, fetching product info, and capturing leads.",
+      features: ["Natural language understanding", "Bangla & English support", "CRM lead capture ready", "Real-time query logs"],
       tech: ["OpenAI GPT-4", "JavaScript", "Node.js"],
-      roadmap: "Integrating automated speech-to-text and multi-tenant portal management.",
+      roadmap: "Adding speech-to-text and multi-tenant portal management.",
       demoUrl: "index.html#contact",
       codeUrl: "https://github.com/NotMrRifat",
       telegramUrl: "https://t.me/NotMrRifat"
@@ -285,10 +293,10 @@ Object.assign(PORTFOLIO_DATA, {
       statusClass: "active",
       statusText: "● Active",
       icon: `<svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`,
-      description: "Automated community manager for Telegram channels & groups. Handles scheduled broadcasts, member verification, and anti-spam.",
-      features: ["Scheduled channel broadcasts", "Inline menu button navigation", "Anti-spam captcha verification", "Custom command triggers"],
+      description: "Automated community manager for Telegram channels and groups with scheduled broadcasts, inline menus, and anti-spam.",
+      features: ["Scheduled broadcasts", "Inline menu navigation", "Anti-spam verification", "Custom commands"],
       tech: ["Python", "python-telegram-bot", "SQLite"],
-      roadmap: "Adding multi-group analytics dashboard and payment gateway integrations.",
+      roadmap: "Multi-group analytics dashboard and payment webhook triggers.",
       demoUrl: "https://t.me/NotMrRifat",
       codeUrl: "https://github.com/NotMrRifat",
       telegramUrl: "https://t.me/NotMrRifat"
@@ -301,42 +309,42 @@ Object.assign(PORTFOLIO_DATA, {
       statusClass: "active",
       statusText: "● Active",
       icon: `<svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`,
-      description: "Monitors cryptocurrency price movements continuously and dispatches automated alerts to Telegram channels in real time.",
-      features: ["500+ cryptocurrency tracking", "User price threshold alerts", "Telegram channel notifications", "Daily market summary reports"],
+      description: "Continuously tracks cryptocurrency price movements and dispatches instant threshold alerts to Telegram.",
+      features: ["500+ coins tracked", "Threshold alerts", "Channel notifications", "Daily summary reports"],
       tech: ["Python", "CoinGecko API", "Telegram API"],
-      roadmap: "Adding automated technical indicator alerts (RSI, MACD, Moving Averages).",
+      roadmap: "Automated RSI and moving average alerts.",
       demoUrl: "https://t.me/NotMrRifat",
       codeUrl: "https://github.com/NotMrRifat",
       telegramUrl: "https://t.me/NotMrRifat"
     },
     {
       id: "bot-n8n-workflow",
-      name: "n8n Workflow Automation Pipeline",
+      name: "n8n Automation Pipeline",
       catKey: "automation",
       category: "Automation Pipeline",
       statusClass: "active",
       statusText: "● Active",
       icon: `<svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`,
-      description: "Visual automation workflow linking webhooks, database records, email alerts, and OpenAI processing nodes.",
-      features: ["Multi-app API integration", "AI data transformation nodes", "Automatic error retry handling", "Webhook trigger listeners"],
+      description: "Visual automation workflow linking webhooks, database records, email alerts, and LLM processing nodes.",
+      features: ["Multi-app API orchestration", "AI transformation nodes", "Auto retry handling", "Webhook listeners"],
       tech: ["n8n", "OpenAI API", "REST APIs"],
-      roadmap: "Expanding to full self-hosted workflow cluster with webhook security monitoring.",
+      roadmap: "Self-hosted workflow cluster with webhook security monitoring.",
       demoUrl: "index.html#contact",
       codeUrl: "https://github.com/NotMrRifat",
       telegramUrl: "https://t.me/NotMrRifat"
     },
     {
       id: "bot-ai-assistant",
-      name: "Custom Knowledge AI Assistant",
+      name: "Custom Knowledge AI Agent",
       catKey: "ai",
       category: "AI Agent",
       statusClass: "soon",
       statusText: "◐ Growing",
       icon: `<svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2 2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M4 11a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8z"/></svg>`,
-      description: "Tailored AI agent trained on document knowledge bases with persistent conversation memory and brand tone.",
-      features: ["Document PDF/URL ingestion", "Persistent conversation memory", "Brand voice customization", "Web & Telegram deployment"],
+      description: "Tailored AI agent trained on custom docs with persistent conversation memory and brand voice.",
+      features: ["PDF/URL ingestion", "Persistent memory", "Brand voice control", "Web & Telegram ready"],
       tech: ["OpenAI GPT-4", "Python", "Vector DB"],
-      roadmap: "Adding voice response capability and vector database auto-sync.",
+      roadmap: "Voice response mode and automatic vector sync.",
       demoUrl: "index.html#contact",
       codeUrl: "https://github.com/NotMrRifat",
       telegramUrl: "https://t.me/NotMrRifat"
@@ -350,59 +358,81 @@ Object.assign(PORTFOLIO_DATA, {
       statusText: "● Active",
       icon: `<svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`,
       description: "Automates article drafting, social post copy, product descriptions, and hashtags on demand.",
-      features: ["Multi-platform social copy", "SEO keyword integration", "Bulk content generation", "Hashtag recommendations"],
+      features: ["Multi-platform copy", "SEO keywords", "Bulk generation", "Hashtag sets"],
       tech: ["GPT-4 API", "Python", "Telegram API"],
-      roadmap: "Integrating AI image prompt generation for automatic visual pair creation.",
+      roadmap: "Automated visual prompt pairing.",
       demoUrl: "index.html#contact",
       codeUrl: "https://github.com/NotMrRifat",
       telegramUrl: "https://t.me/NotMrRifat"
     }
   ],
 
-  /* ── 5. BUSINESS VENTURES DATA ───────────────────────────── */
+  /* ── 6. BUSINESS VENTURES DATA (Mother Company + Brands) ── */
   businesses: [
     {
-      id: "biz-rs-software",
-      name: "RS Software Solutions",
-      category: "Tech & Software Development",
-      status: "Active Agency",
+      id: "biz-rifat-industry",
+      name: "Rifat Industry",
+      category: "Parent Group · Mother Company",
+      status: "Mother Company",
+      statusClass: "new",
+      isElite: true,
+      icon: `<svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>`,
+      overview: "The parent umbrella group uniting all ventures across IT & software solutions, AI automation, e-commerce, fragrance & lifestyle, and digital media.",
+      stats: [
+        { label: "Role", val: "Parent Group" },
+        { label: "Ventures", val: "6+" },
+        { label: "HQ", val: "Tongi, BD" }
+      ],
+      services: ["TechyTuki", "Ruh-e-Khushbu", "Elite ProGen", "StyMetics"],
+      contactUrl: "contact.html"
+    },
+    {
+      id: "biz-techytuki",
+      name: "TechyTuki",
+      category: "All-in-One IT & Tech Company",
+      status: "Active Company",
       statusClass: "active",
       icon: `<svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
-      overview: "RS Software Solutions delivers high-performance custom web applications, React platforms, and Firebase cloud integrations for business clients.",
-      mission: "To empower enterprises with high-speed, reliable, and scalable digital software solutions.",
-      vision: "To become a leading software agency recognized for clean code architecture and modern web design.",
+      overview: "All-in-one IT & software solution company hosting commercial and free apps, websites, SaaS platforms, automation tools, and developer utilities.",
       stats: [
-        { label: "Clients Served", val: "12+" },
-        { label: "Projects Completed", val: "20+" },
-        { label: "Client Satisfaction", val: "99%" }
+        { label: "Type", val: "IT & SaaS" },
+        { label: "Website", val: "techytuki.com" },
+        { label: "Model", val: "Free + Pro" }
       ],
-      services: ["Custom Web Application Dev", "React & Vite Frontend Engineering", "Firebase Cloud Backend Integration", "API & Database Architecture"],
-      tech: ["React", "Vite", "Firebase", "JavaScript", "CSS3/HTML5"],
-      workflow: "Requirement Discovery → Wireframing → Component Architecture → API Integration → Testing → Production Deployment",
-      roadmap: "Expanding service portfolio to offer specialized white-label SaaS development packages for global clients.",
-      contactUrl: "mailto:md.rifat@myself.com?subject=RS Software Inquiry"
+      services: ["Web Apps & SaaS", "Software Solutions", "Free Utilities", "AI Automation"],
+      contactUrl: "https://techytuki.com/"
+    },
+    {
+      id: "biz-ruh-e-khushbu",
+      name: "Ruh-e-Khushbu",
+      category: "Attar & Sunnah Lifestyle",
+      status: "Active Brand",
+      statusClass: "active",
+      icon: `<svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`,
+      overview: "A curated fragrance and lifestyle brand specializing in pure attar, luxury perfume oils, and authentic Sunnah lifestyle essentials.",
+      stats: [
+        { label: "Focus", val: "Attar & Perfume" },
+        { label: "Website", val: "ruhekhushbu.com" },
+        { label: "Line", val: "Sunnah Care" }
+      ],
+      services: ["Pure Attar", "Perfume Oils", "Sunnah Essentials", "Gift Boxes"],
+      contactUrl: "https://ruhekhushbu.com/"
     },
     {
       id: "biz-elite-progen",
       name: "Elite ProGen",
-      category: "Digital Products & AI Automation Agency",
+      category: "AI Automation Agency",
       status: "Flagship Agency",
       statusClass: "new",
-      isElite: true,
       icon: `<svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
-      overview: "Elite ProGen is Rifat Hassan's primary agency providing custom AI solutions, high-converting web experiences, automated Telegram bots, and n8n workflows.",
-      mission: "To bridge modern artificial intelligence with exceptional web design to elevate client conversion and operational efficiency.",
-      vision: "To build world-class digital products and automation tools that scale business productivity globally.",
+      overview: "Primary agency under Rifat Industry delivering custom AI solutions, high-converting web apps, automated Telegram bots, and n8n workflows.",
       stats: [
-        { label: "Specialization", val: "AI & Full-Stack" },
-        { label: "Quality Level", val: "Awwwards Standard" },
+        { label: "Focus", val: "AI & Full-Stack" },
+        { label: "Quality", val: "Editorial" },
         { label: "Founded", val: "2026" }
       ],
-      services: ["Awwwards-Level 3D & Cyber Portfolios", "Custom Telegram & Website AI Chatbots", "n8n Workflow Automation Systems", "Custom Full-Stack Web Applications", "Prompt Engineering & LLM Tuning"],
-      tech: ["Three.js", "GSAP", "React", "Python", "OpenAI GPT-4", "n8n"],
-      workflow: "Consultation & Scope → Architectural Design → Prototyping → AI Node Setup → Deployment & Analytics Monitoring",
-      roadmap: "Launching proprietary SaaS automation tools and expanding AI agency operations worldwide.",
-      contactUrl: "mailto:md.rifat@myself.com?subject=Elite ProGen Project Inquiry"
+      services: ["Interactive Web Apps", "Telegram & AI Bots", "n8n Automation", "UI/UX Design"],
+      contactUrl: "mailto:md.rifat@myself.com?subject=Elite ProGen Inquiry"
     },
     {
       id: "biz-stymetics",
@@ -411,40 +441,85 @@ Object.assign(PORTFOLIO_DATA, {
       status: "Active Brand",
       statusClass: "active",
       icon: `<svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
-      overview: "StyMetics Shop is a modern fashion e-commerce storefront engineered with React, Vite, and Firebase for apparel shopping.",
-      mission: "To deliver high-quality futuristic fashion apparel through an intuitive online shopping platform.",
-      vision: "To establish StyMetics as a premier fashion brand with nationwide delivery in Bangladesh.",
+      overview: "Modern fashion e-commerce storefront engineered with React, Vite, and Firebase with real-time variant selection and Facebook presence.",
       stats: [
-        { label: "Catalog Size", val: "50+ Items" },
-        { label: "Platform Tech", val: "React/Vite" },
-        { label: "Customer Rating", val: "4.8 / 5" }
+        { label: "Catalog", val: "50+" },
+        { label: "Stack", val: "React/Vite" },
+        { label: "Page", val: "@StyMetics" }
       ],
-      services: ["Fashion E-Commerce Retail", "Product Catalog Management", "Order Tracking Panel"],
-      tech: ["React", "Vite", "Firebase", "Tailwind CSS"],
-      workflow: "Product Design → Inventory Management → Digital Listing → Order Processing → Dispatch",
-      roadmap: "Integrating automated SMS order notifications and multi-payment gateway options.",
-      contactUrl: "index.html#contact"
+      services: ["Fashion Retail", "Variant Matrix", "Order Tracking"],
+      contactUrl: "contact.html"
+    },
+    {
+      id: "biz-stytronics",
+      name: "StyTronics",
+      category: "Electronics & Gadgets",
+      status: "Facebook Brand",
+      statusClass: "growing",
+      icon: `<svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>`,
+      overview: "Tech gadgets and smart electronics venture operating via social commerce (@StyTronics on Facebook).",
+      stats: [
+        { label: "Channel", val: "Facebook" },
+        { label: "Niche", val: "Gadgets" },
+        { label: "Group", val: "Rifat Ind." }
+      ],
+      services: ["Smart Gadgets", "Tech Accessories", "Social Commerce"],
+      contactUrl: "contact.html"
     },
     {
       id: "biz-cybervision",
       name: "CyberVision Media",
-      category: "EdTech & Technical Media",
+      category: "EdTech & Media",
       status: "Growing Channel",
       statusClass: "growing",
       icon: `<svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>`,
-      overview: "CyberVision Media produces technical content, web development guides, AI tool breakdowns, and programming tutorials.",
-      mission: "To make programming, AI automation, and web development understandable and actionable for aspiring developers.",
-      vision: "To build a thriving tech community empowering thousands of learners across Bangladesh.",
+      overview: "Educational content, AI tool breakdowns, and programming tutorials for developers across Bangladesh.",
       stats: [
-        { label: "Follower Base", val: "5K+ Audience" },
-        { label: "Content Focus", val: "Web & AI" },
-        { label: "Channel Focus", val: "Tech Education" }
+        { label: "Followers", val: "5K+" },
+        { label: "Views", val: "100K+" },
+        { label: "Niche", val: "Tech Ed" }
       ],
-      services: ["Video Tutorials & Guides", "AI Tool Review Breakdowns", "Coding Career Guidance"],
-      tech: ["YouTube", "Facebook Media", "Screen Studio", "Canva Pro"],
-      workflow: "Topic Research → Scripting → Video Production → Editing → Community Engagement",
-      roadmap: "Launching dedicated structured video courses on full-stack web development and AI automation.",
-      contactUrl: "index.html#contact"
+      services: ["Video Tutorials", "AI Breakdowns", "Dev Guidance"],
+      contactUrl: "contact.html"
+    }
+  ],
+
+  /* ── 7. INTERACTIVE TERMINAL KNOWLEDGE BASE ──────────────── */
+  terminalTools: [
+    {
+      id: "styresizer",
+      name: "StyResizer",
+      summary: "100% private in-browser photo tool that crops, resizes to exact pixels/cm/inches, compresses to a target KB, and exports 300 DPI images for passports and applications.",
+      stack: "HTML5 Canvas · Vanilla JS · Privacy-First",
+      url: "StyResizer.html"
+    },
+    {
+      id: "timer",
+      name: "Focus Clock",
+      summary: "Zero-drift study focus clock and countdown timer with synthesized Web Audio API alerts and persistent local settings.",
+      stack: "Tailwind CSS · Web Audio API · Local Storage",
+      url: "timer.html"
+    },
+    {
+      id: "routine",
+      name: "PLO Routine",
+      summary: "Master daily routine and exam syllabus hub featuring prayer time blocks, interactive checklists, and clean print view.",
+      stack: "Interactive Grid · Print Engine · Bilingual",
+      url: "pilodetailsnode.html"
+    },
+    {
+      id: "telegram",
+      name: "Telegram Bots",
+      summary: "Custom Python Telegram bots for channel automation, crypto price alerts, anti-spam verification, and instant web-to-Telegram notifications.",
+      stack: "Python · python-telegram-bot · n8n · SQLite",
+      url: "bots.html"
+    },
+    {
+      id: "n8n",
+      name: "n8n Pipelines",
+      summary: "Automated multi-service workflows connecting webhooks, databases, email alerts, and LLM nodes with error retry logic.",
+      stack: "n8n · OpenAI / Gemini API · REST Webhooks",
+      url: "bots.html"
     }
   ]
 });
