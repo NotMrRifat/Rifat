@@ -180,32 +180,47 @@ export default async function handler(req, res) {
   const langInfo = cleanText(meta.language || '', 30);
   const tzInfo = cleanText(meta.timezone || '', 50);
 
-  const messageHtml = [
-    `<b>📌 NEW PORTFOLIO INQUIRY</b>`,
-    `━━━━━━━━━━━━━━━━━━`,
-    `<b>👤 Name:</b> ${escapeHtml(name)}`,
-    `<b>📧 Email:</b> ${escapeHtml(email)}`,
-    phone ? `<b>📱 Phone/WA:</b> ${escapeHtml(phone)}` : '',
-    `<b>🗂 Subject:</b> ${escapeHtml(subject)}`,
-    budget ? `<b>💰 Budget:</b> ${escapeHtml(budget)}` : '',
-    timeline ? `<b>🗓 Timeline:</b> ${escapeHtml(timeline)}` : '',
-    `<b>🕒 Time:</b> ${escapeHtml(timeStr)}`,
-    source ? `<b>🔗 Page:</b> ${escapeHtml(source)}` : '',
-    `━━━━━━━━━━━━━━━━━━`,
-    `<b>💬 Message:</b>`,
-    escapeHtml(message),
-    `━━━━━━━━━━━━━━━━━━`,
-    `<b>🛡 Sender &amp; Session Info</b>`,
-    `<b>🌐 IP:</b> <code>${escapeHtml(clientIp)}</code>${geoLabel ? ` (${escapeHtml(geoLabel)})` : ''}`,
-    sessionDuration ? `<b>⏱ Total time:</b> ${escapeHtml(sessionDuration)}` : '',
-    pageTimes ? `<b>📊 Time per page:</b> ${escapeHtml(pageTimes)}` : '',
-    pagesVisited ? `<b>🧭 Pages:</b> ${escapeHtml(pagesVisited)}` : '',
-    sectionsViewed ? `<b>👀 Sections seen:</b> ${escapeHtml(sectionsViewed)}` : '',
-    itemsChecked ? `<b>🖱 Checked:</b> ${escapeHtml(itemsChecked)}` : '',
-    (deviceInfo || screenInfo) ? `<b>💻 Device:</b> ${escapeHtml([deviceInfo, screenInfo].filter(Boolean).join(' · '))}` : '',
-    (langInfo || tzInfo) ? `<b>🌍 Locale:</b> ${escapeHtml([langInfo, tzInfo].filter(Boolean).join(' · '))}` : '',
-    referer ? `<b>↩️ Referrer:</b> ${escapeHtml(referer)}` : '',
-    `<b>🔎 UA:</b> <code>${escapeHtml(userAgent)}</code>`
+  const contactHtml = [
+    `<b>👤 CONTACT DETAILS</b>`,
+    ``,
+    `<b>Name:</b> ${escapeHtml(name)}`,
+    `<b>Email:</b> ${escapeHtml(email)}`,
+    phone ? `<b>Phone / WA:</b> ${escapeHtml(phone)}` : '',
+    ``,
+    `<b>Subject:</b> ${escapeHtml(subject)}`,
+    budget ? `<b>Budget:</b> ${escapeHtml(budget)}` : '',
+    timeline ? `<b>Timeline:</b> ${escapeHtml(timeline)}` : '',
+    ``,
+    `<b>Time:</b> ${escapeHtml(timeStr)}`,
+    source ? `<b>Submitted From:</b> ${escapeHtml(source)}` : ''
+  ].filter((line, idx, arr) => {
+    if (line !== '') return true;
+    return idx > 0 && idx < arr.length - 1 && arr[idx - 1] !== '';
+  }).join('\n');
+
+  const bodyHtml = [
+    `<b>💬 MESSAGE</b>`,
+    ``,
+    escapeHtml(message)
+  ].join('\n');
+
+  const pageTimesLines = Array.isArray(meta.pageTimes)
+    ? meta.pageTimes.slice(-10).map((pt) => cleanText(pt, 60)).filter(Boolean).map((pt) => `  • ${escapeHtml(pt)}`).join('\n')
+    : '';
+
+  const sessionHtml = [
+    `<b>🛡 SESSION &amp; TECHNICAL INFO</b>`,
+    ``,
+    `<b>IP:</b> <code>${escapeHtml(clientIp)}</code>${geoLabel ? ` (${escapeHtml(geoLabel)})` : ''}`,
+    sessionDuration ? `<b>Total Time:</b> ${escapeHtml(sessionDuration)}` : '',
+    pageTimesLines ? `\n<b>Time Per Page:</b>\n${pageTimesLines}` : '',
+    pagesVisited ? `\n<b>Pages Visited:</b>\n${escapeHtml(pagesVisited)}` : '',
+    sectionsViewed ? `\n<b>Sections Viewed:</b>\n${escapeHtml(sectionsViewed)}` : '',
+    itemsChecked ? `\n<b>Interactions:</b>\n${escapeHtml(itemsChecked)}` : '',
+    (deviceInfo || screenInfo) ? `\n<b>Device:</b> ${escapeHtml([deviceInfo, screenInfo].filter(Boolean).join(' · '))}` : '',
+    (langInfo || tzInfo) ? `<b>Locale:</b> ${escapeHtml([langInfo, tzInfo].filter(Boolean).join(' · '))}` : '',
+    referer ? `<b>Referrer:</b> ${escapeHtml(referer)}` : '',
+    `\n<b>User Agent:</b>\n<code>${escapeHtml(userAgent)}</code>`
   ].filter(Boolean).join('\n');
 
   try {
@@ -222,41 +237,48 @@ export default async function handler(req, res) {
       topicCreated = true;
     }
 
-    // 2. Send the initial formatted inquiry card inside the topic (or group fallback)
-    const sendPayload = {
-      chat_id: groupId,
-      text: messageHtml,
-      parse_mode: 'HTML',
-      disable_web_page_preview: true
+    const sendPart = async (text) => {
+      const payload = {
+        chat_id: groupId,
+        text,
+        parse_mode: 'HTML',
+        disable_web_page_preview: true
+      };
+      if (threadId) payload.message_thread_id = threadId;
+      return telegramCall(botToken, 'sendMessage', payload);
     };
-    if (threadId) {
-      sendPayload.message_thread_id = threadId;
-    }
 
-    const sendRes = await telegramCall(botToken, 'sendMessage', sendPayload);
-    if (!sendRes.ok) {
+    // 2. Send Message 1: Contact Details (and pin it at the top of the topic)
+    const contactRes = await sendPart(contactHtml);
+    if (!contactRes.ok) {
       return res.status(502).json({
         ok: false,
-        error: 'Failed to deliver notification to Telegram.'
+        error: 'Unable to deliver your message right now. Please try again in a moment.'
       });
     }
 
-    // 3. Pin the initial summary message at the top of the topic
     let pinned = false;
-    const sentMsgId = sendRes.data?.result?.message_id;
-    if (sentMsgId && topicCreated) {
+    const contactMsgId = contactRes.data?.result?.message_id;
+    if (contactMsgId && topicCreated) {
       const pinRes = await telegramCall(botToken, 'pinChatMessage', {
         chat_id: groupId,
-        message_id: sentMsgId,
+        message_id: contactMsgId,
         disable_notification: true
       });
       pinned = pinRes.ok;
     }
 
+    // 3. Send Message 2: The Sender's Message (separate, clean)
+    await sendPart(bodyHtml);
+
+    // 4. Send Message 3: Session & Technical Info (separate, clean)
+    await sendPart(sessionHtml);
+
     return res.status(200).json({
       ok: true,
       topicCreated,
-      pinned
+      pinned,
+      messagesSent: 3
     });
   } catch (err) {
     return res.status(500).json({

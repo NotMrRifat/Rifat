@@ -2145,8 +2145,59 @@
       }
     };
 
+    // Inline error banner (always visible, unmistakable failure feedback)
+    let errBanner = form.querySelector('.cf-error-banner');
+    if (!errBanner) {
+      errBanner = document.createElement('div');
+      errBanner.className = 'cf-error-banner';
+      errBanner.setAttribute('role', 'alert');
+      errBanner.setAttribute('aria-live', 'assertive');
+      const submitBtnEl = form.querySelector('button[type="submit"]');
+      if (submitBtnEl && submitBtnEl.parentNode) {
+        submitBtnEl.parentNode.insertBefore(errBanner, submitBtnEl);
+      } else {
+        form.appendChild(errBanner);
+      }
+    }
+
+    const hideFormError = () => {
+      errBanner.classList.remove('is-visible');
+      errBanner.innerHTML = '';
+    };
+    const showFormError = (title, detail) => {
+      form.classList.remove('is-packing', 'is-sent');
+      errBanner.innerHTML = '';
+      const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      icon.setAttribute('width', '18');
+      icon.setAttribute('height', '18');
+      icon.setAttribute('viewBox', '0 0 24 24');
+      icon.setAttribute('fill', 'none');
+      icon.setAttribute('stroke', 'currentColor');
+      icon.setAttribute('stroke-width', '2.2');
+      icon.setAttribute('stroke-linecap', 'round');
+      icon.setAttribute('stroke-linejoin', 'round');
+      icon.innerHTML = '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>';
+      const wrap = document.createElement('div');
+      const st = document.createElement('strong');
+      st.textContent = title || 'Message could not be sent';
+      const sp = document.createElement('span');
+      sp.textContent = detail || 'Please check your details and try again.';
+      wrap.appendChild(st);
+      wrap.appendChild(sp);
+      errBanner.appendChild(icon);
+      errBanner.appendChild(wrap);
+      errBanner.classList.remove('is-visible');
+      void errBanner.offsetWidth;
+      errBanner.classList.add('is-visible');
+      showToast(detail || title || 'Message could not be sent.');
+    };
+
+    form.addEventListener('input', hideFormError);
+    form.addEventListener('change', hideFormError);
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      hideFormError();
       const fd = new FormData(form);
       const name = String(fd.get('name') || '').trim();
       const email = String(fd.get('email') || '').trim();
@@ -2164,8 +2215,25 @@
       const submitBtn = form.querySelector('button[type="submit"]');
       const origLabel = submitBtn ? submitBtn.textContent : '';
 
+      // Instant client-side validation BEFORE running any sending animation
+      if (!name || name.length < 2) {
+        showFormError('Name is required', 'Please enter your name (at least 2 characters).');
+        return;
+      }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showFormError('Invalid email address', 'Please enter a valid email address so I can reply.');
+        return;
+      }
+      if (!phone || phone.length < 7) {
+        showFormError('Phone / WhatsApp required', 'Please enter a valid phone or WhatsApp number (at least 7 digits).');
+        return;
+      }
+      if (!msg || msg.length < 5) {
+        showFormError('Message is too short', 'Please write at least 5 characters explaining your project or inquiry.');
+        return;
+      }
       if (siteKey && !turnstileToken) {
-        showToast('Please complete the human verification check first.');
+        showFormError('Verification required', 'Please complete the human verification check before sending.');
         return;
       }
 
@@ -2210,8 +2278,10 @@
           const [res] = await Promise.all([fetchPromise, minAnimDelay]);
           const data = await res.json().catch(() => ({}));
           if (!res.ok || data.ok === false) {
-            form.classList.remove('is-packing', 'is-sent');
-            showToast(data.error || 'Could not send your message. Please try again.');
+            showFormError(
+              res.status >= 500 ? 'Server error while sending' : 'Could not send message',
+              data.error || `Request failed (status ${res.status}). Please review your inputs and try again.`
+            );
             resetTurnstile();
             return;
           }
@@ -2223,9 +2293,11 @@
           form.reset();
           resetTurnstile();
         } catch (err) {
-          form.classList.remove('is-packing', 'is-sent');
-          showToast('Connection failed — opening email client instead.');
-          setTimeout(() => { window.location.href = `mailto:md.rifat@myself.com?subject=${encodeURIComponent('[' + subject + '] from ' + name)}&body=${encodeURIComponent(fallbackBody)}`; }, 350);
+          showFormError(
+            'Connection error',
+            'Could not reach the server. Please check your internet connection or try again — opening your email app as backup.'
+          );
+          setTimeout(() => { window.location.href = `mailto:md.rifat@myself.com?subject=${encodeURIComponent('[' + subject + '] from ' + name)}&body=${encodeURIComponent(fallbackBody)}`; }, 800);
         } finally {
           if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = origLabel; }
         }
