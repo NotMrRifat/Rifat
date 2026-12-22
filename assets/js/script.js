@@ -559,9 +559,22 @@
       ctx.stroke();
       ctx.restore();
 
-      requestAnimationFrame(draw);
+      if (isVisible) {
+        rafId = requestAnimationFrame(draw);
+      } else {
+        rafId = 0;
+      }
     }
-    requestAnimationFrame(draw);
+    let isVisible = true, rafId = 0;
+    const startLoop = () => { if (!rafId && isVisible) rafId = requestAnimationFrame(draw); };
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        isVisible = Boolean(entries[0] && entries[0].isIntersecting);
+        if (isVisible) startLoop();
+      }, { rootMargin: '120px' });
+      obs.observe(stage);
+    }
+    startLoop();
   }
 
   /* ── 3B. Animated Multi-Tab Code -> Live UI Lab ──────────── */
@@ -822,14 +835,20 @@
       {
         id: 'studious',
         keys: ['studious', 'study tracker', 'ai tracker', 'exam', 'deep work', 'streak'],
-        reply: "Studious AI is an AI-powered study tracker and deep-work companion with live session timers, streak tracking, syllabus planning, and smart focus prompts. Check the Work section or Projects page to open its Case Study!",
-        next: ['StyResizer tool', 'PLO Routine Hub', 'Focus Clock']
+        reply: "Studious AI is live at studiousai.vercel.app — an AI-powered study tracker and deep-work companion with live session timers, streak tracking, syllabus planning, and smart focus prompts.",
+        next: ['Elite QR Generator', 'StyResizer tool', 'Focus Clock']
+      },
+      {
+        id: 'eliteqr',
+        keys: ['qr', 'qr code', 'eliteqr', 'elite qr', 'barcode', 'custom qr', 'কিউআর'],
+        reply: "Elite QR Generator (eliteqrgenerator.vercel.app) creates custom QR codes with multiple design variations and presets — usable both on the web and through a connected Telegram bot.",
+        next: ['Studious AI project', 'StyResizer tool', 'Bots & automation']
       },
       {
         id: 'styresizer',
         keys: ['styresizer', 'styphoto', 'resizer', 'dpi', '300 dpi', 'image', 'photo', 'crop', 'compress', 'tool'],
         reply: "StyResizer (StyPhoto Resizer) is a zero-upload, privacy-first browser utility that resizes and exports photos at print-ready 300 DPI — fast, offline-friendly, and free inside /tools/StyResizer.",
-        next: ['Tenant Billing tool', 'Focus Clock', 'Top projects & tools']
+        next: ['Elite QR Generator', 'Tenant Billing tool', 'Focus Clock']
       },
       {
         id: 'stymetics',
@@ -858,8 +877,8 @@
       {
         id: 'projects',
         keys: ['project', 'work', 'portfolio', 'app', 'apps', 'built', 'shipped', 'live', 'case study', 'demo', 'প্রজেক্ট', 'কাজ'],
-        reply: "Key shipped projects: Studious AI, StyResizer (300 DPI Image Tool), TukiVault, StyMetics Storefront, Tenant Billing Generator, PLO Routine Hub, and Focus Clock. Open any card's 'Case Study' button for full details!",
-        next: ['Studious AI project', 'StyResizer tool', 'TukiVault cloud app']
+        reply: "Key shipped projects: Studious AI (studiousai.vercel.app), Elite QR Generator (eliteqrgenerator.vercel.app), StyResizer (300 DPI Image Tool), TukiVault, StyMetics Storefront, Tenant Billing Generator, PLO Routine Hub, and Focus Clock. Open any card's 'Case Study' button for full details!",
+        next: ['Studious AI project', 'Elite QR Generator', 'StyResizer tool']
       },
       {
         id: 'bots',
@@ -1227,9 +1246,22 @@
         }
       }
       ctx.globalAlpha = 1; drawSurfer(surferX, surferY, surferA);
-      requestAnimationFrame(draw);
+      if (isVisible) {
+        waveRaf = requestAnimationFrame(draw);
+      } else {
+        waveRaf = 0;
+      }
     }
-    resize(); window.addEventListener('resize', resize, { passive: true }); draw();
+    let isVisible = true, waveRaf = 0;
+    const startWave = () => { if (!waveRaf && isVisible) waveRaf = requestAnimationFrame(draw); };
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        isVisible = Boolean(entries[0] && entries[0].isIntersecting);
+        if (isVisible) startWave();
+      }, { rootMargin: '120px' });
+      obs.observe(canvas);
+    }
+    resize(); window.addEventListener('resize', resize, { passive: true }); startWave();
   }
 
   /* ── 6. Dual-Tab Terminal ────────────────────────────────── */
@@ -1823,12 +1855,25 @@
         lp.el.style.opacity = isActive ? '1' : (0.30 + depth * 0.70).toFixed(2);
         lp.el.style.zIndex = isActive ? '180' : String(Math.round(depth * 100));
       }
-      requestAnimationFrame(draw);
+      if (isVisible) {
+        globeRaf = requestAnimationFrame(draw);
+      } else {
+        globeRaf = 0;
+      }
     }
 
+    let isVisible = true, globeRaf = 0;
+    const startGlobe = () => { if (!globeRaf && isVisible) globeRaf = requestAnimationFrame(draw); };
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        isVisible = Boolean(entries[0] && entries[0].isIntersecting);
+        if (isVisible) startGlobe();
+      }, { rootMargin: '120px' });
+      obs.observe(stage || canvas);
+    }
     resize();
     window.addEventListener('resize', resize, { passive: true });
-    draw();
+    startGlobe();
   }
 
   function initHomeVentures() {
@@ -1964,36 +2009,150 @@
     const mount = document.getElementById('cf-turnstile-mount');
     let turnstileWidgetId = null;
 
+    const resetTurnstile = () => {
+      try {
+        if (window.turnstile && turnstileWidgetId !== null) {
+          window.turnstile.reset(turnstileWidgetId);
+        }
+      } catch (err) { /* ignore transient reset errors */ }
+    };
+
     if (mount) {
       if (siteKey) {
         const renderWidget = () => {
           if (!window.turnstile || turnstileWidgetId !== null) return;
           const mode = document.documentElement.getAttribute('data-mode') === 'light' ? 'light' : 'dark';
-          turnstileWidgetId = window.turnstile.render(mount, {
-            sitekey: siteKey,
-            theme: mode
-          });
+          try {
+            turnstileWidgetId = window.turnstile.render(mount, {
+              sitekey: siteKey,
+              theme: mode,
+              retry: 'auto',
+              'retry-interval': 2500,
+              'refresh-expired': 'auto',
+              'refresh-timeout': 'auto',
+              'error-callback': () => {
+                // Allow Turnstile auto-retry without blocking the user with a hard failure
+                setTimeout(() => {
+                  try {
+                    if (window.turnstile && turnstileWidgetId !== null && !window.turnstile.getResponse(turnstileWidgetId)) {
+                      window.turnstile.reset(turnstileWidgetId);
+                    }
+                  } catch (e) { /* ignore */ }
+                }, 2800);
+                return true;
+              },
+              'expired-callback': () => {
+                resetTurnstile();
+              },
+              'timeout-callback': () => {
+                resetTurnstile();
+              }
+            });
+          } catch (e) { /* ignore render race */ }
         };
         if (window.turnstile) {
           renderWidget();
         } else {
-          const s = document.createElement('script');
-          s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-          s.async = true;
-          s.defer = true;
-          s.onload = renderWidget;
-          document.head.appendChild(s);
+          const existing = document.querySelector('script[src*="challenges.cloudflare.com/turnstile"]');
+          if (existing) {
+            existing.addEventListener('load', renderWidget, { once: true });
+          } else {
+            const s = document.createElement('script');
+            s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+            s.async = true;
+            s.defer = true;
+            s.onload = renderWidget;
+            document.head.appendChild(s);
+          }
         }
       } else {
         mount.innerHTML = `<span class="cf-shield-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg><span>Protected by Cloudflare Turnstile</span></span>`;
       }
     }
 
+    // Inject interactive Pack-to-Letter → Plane → Inbox dispatch stage (NO mention of internal routing)
+    let dispatchStage = form.querySelector('.cf-dispatch-stage');
+    if (!dispatchStage) {
+      dispatchStage = document.createElement('div');
+      dispatchStage.className = 'cf-dispatch-stage';
+      dispatchStage.setAttribute('aria-live', 'polite');
+      dispatchStage.innerHTML = `
+        <div class="cf-flight-scene" aria-hidden="true">
+          <svg class="cf-flight-arc" viewBox="0 0 240 92" fill="none">
+            <path d="M 38 48 Q 120 -6 202 48" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.6" stroke-dasharray="5 5"/>
+          </svg>
+          <div class="cf-envelope-node">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </div>
+          <div class="cf-plane-runner">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </div>
+          <div class="cf-inbox-node">
+            <svg class="cf-inbox-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+          </div>
+        </div>
+        <h3 class="cf-dispatch-title">Packing your message...</h3>
+        <p class="cf-dispatch-sub">Sending directly to Omar's inbox</p>
+        <button type="button" class="cf-dispatch-reset">Send another message</button>
+      `;
+      form.appendChild(dispatchStage);
+      const resetBtn = dispatchStage.querySelector('.cf-dispatch-reset');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          form.classList.remove('is-packing', 'is-sent');
+          form.reset();
+          resetTurnstile();
+        });
+      }
+    }
+
+    const dTitle = dispatchStage.querySelector('.cf-dispatch-title');
+    const dSub = dispatchStage.querySelector('.cf-dispatch-sub');
+
+    const formatDur = (totalSec) => {
+      const s = Math.max(0, Math.round(Number(totalSec || 0)));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return m > 0 ? `${m}m ${r}s` : `${r}s`;
+    };
+
+    const getSessionMeta = () => {
+      try {
+        if (typeof window.__omarFlushPageDwell === 'function') window.__omarFlushPageDwell();
+        const store = JSON.parse(sessionStorage.getItem('omar_session_meta') || '{}');
+        const startedAt = Number(store.startedAt || Date.now());
+        const elapsedSec = Math.max(0, Math.round((Date.now() - startedAt) / 1000));
+        const duration = formatDur(elapsedSec);
+        const pageDwell = (store.pageDwell && typeof store.pageDwell === 'object') ? store.pageDwell : {};
+        const pageTimes = Object.keys(pageDwell).map((k) => `${k} (${formatDur(pageDwell[k])})`);
+        const ua = navigator.userAgent || '';
+        const isMobile = /Mobi|Android|iPhone|iPad/i.test(ua);
+        const os = /Windows/i.test(ua) ? 'Windows' : /Mac OS/i.test(ua) ? 'macOS' : /Android/i.test(ua) ? 'Android' : /iPhone|iPad/i.test(ua) ? 'iOS' : /Linux/i.test(ua) ? 'Linux' : 'Unknown OS';
+        const browser = /Edg\//i.test(ua) ? 'Edge' : /Chrome\//i.test(ua) ? 'Chrome' : /Firefox\//i.test(ua) ? 'Firefox' : /Safari\//i.test(ua) ? 'Safari' : 'Browser';
+        return {
+          duration,
+          pages: Array.isArray(store.pages) ? store.pages : [],
+          pageTimes,
+          sections: Array.isArray(store.sections) ? store.sections : [],
+          interactions: Array.isArray(store.interactions) ? store.interactions : [],
+          device: `${isMobile ? 'Mobile' : 'Desktop'} (${os} · ${browser})`,
+          screen: `${window.screen ? `${window.screen.width}×${window.screen.height}` : ''}`,
+          language: navigator.language || '',
+          timezone: (Intl && Intl.DateTimeFormat && Intl.DateTimeFormat().resolvedOptions().timeZone) || ''
+        };
+      } catch (e) {
+        return {};
+      }
+    };
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const fd = new FormData(form);
       const name = String(fd.get('name') || '').trim();
       const email = String(fd.get('email') || '').trim();
+      const phone = String(fd.get('phone') || '').trim();
+      const budget = String(fd.get('budget') || '').trim();
+      const timeline = String(fd.get('timeline') || '').trim();
       const subject = String(fd.get('subject') || 'Portfolio Inquiry').trim();
       const msg = String(fd.get('message') || '').trim();
       const website = String(fd.get('website') || '').trim();
@@ -2010,46 +2169,162 @@
         return;
       }
 
+      const fallbackBody = [
+        `Name: ${name}`,
+        `Reply-To: ${email}`,
+        phone ? `Phone/WhatsApp: ${phone}` : '',
+        budget ? `Budget: ${budget}` : '',
+        timeline ? `Timeline: ${timeline}` : '',
+        `Topic: ${subject}`,
+        '',
+        msg
+      ].filter((line, idx) => line || idx === 6).join('\n');
+
       if (webhook && window.location.protocol !== 'file:') {
         try {
           if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending...'; }
-          const res = await fetch(webhook, {
+          form.classList.remove('is-sent');
+          form.classList.add('is-packing');
+          if (dTitle) dTitle.textContent = 'Sending your message...';
+          if (dSub) dSub.textContent = `Packing inquiry for ${subject}`;
+
+          const minAnimDelay = new Promise((resolve) => setTimeout(resolve, 1050));
+          const fetchPromise = fetch(webhook, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify({
               name,
               email,
+              phone,
+              budget,
+              timeline,
               subject,
               message: msg,
               website,
               turnstileToken,
-              source: window.location.pathname || window.location.href
+              source: window.location.pathname || window.location.href,
+              meta: getSessionMeta()
             })
           });
+
+          const [res] = await Promise.all([fetchPromise, minAnimDelay]);
           const data = await res.json().catch(() => ({}));
           if (!res.ok || data.ok === false) {
-            showToast(data.error || 'Could not send message. Please try again or use Telegram.');
-            if (window.turnstile && turnstileWidgetId !== null) window.turnstile.reset(turnstileWidgetId);
+            form.classList.remove('is-packing', 'is-sent');
+            showToast(data.error || 'Could not send your message. Please try again.');
+            resetTurnstile();
             return;
           }
-          showToast('Message delivered to Omar on Telegram! I will reply soon.');
+          form.classList.remove('is-packing');
+          form.classList.add('is-sent');
+          if (dTitle) dTitle.textContent = 'Message sent!';
+          if (dSub) dSub.textContent = 'I received your message and will contact you very soon.';
+          showToast('Message received! I will get back to you very soon.');
           form.reset();
-          if (window.turnstile && turnstileWidgetId !== null) window.turnstile.reset(turnstileWidgetId);
+          resetTurnstile();
         } catch (err) {
+          form.classList.remove('is-packing', 'is-sent');
           showToast('Connection failed — opening email client instead.');
-          const body = `Name: ${name}\nReply-To: ${email}\nTopic: ${subject}\n\n${msg}`;
-          setTimeout(() => { window.location.href = `mailto:md.rifat@myself.com?subject=${encodeURIComponent('[' + subject + '] from ' + name)}&body=${encodeURIComponent(body)}`; }, 350);
+          setTimeout(() => { window.location.href = `mailto:md.rifat@myself.com?subject=${encodeURIComponent('[' + subject + '] from ' + name)}&body=${encodeURIComponent(fallbackBody)}`; }, 350);
         } finally {
           if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = origLabel; }
         }
         return;
       }
 
-      const body = `Name: ${name}\nReply-To: ${email}\nTopic: ${subject}\n\n${msg}`;
-      showToast(`Opening email: ${subject}`);
-      setTimeout(() => { window.location.href = `mailto:md.rifat@myself.com?subject=${encodeURIComponent('[' + subject + '] from ' + name)}&body=${encodeURIComponent(body)}`; }, 380);
-      form.reset();
+      form.classList.add('is-packing');
+      if (dTitle) dTitle.textContent = 'Packing your letter...';
+      if (dSub) dSub.textContent = 'Opening email client in a moment';
+      setTimeout(() => {
+        window.location.href = `mailto:md.rifat@myself.com?subject=${encodeURIComponent('[' + subject + '] from ' + name)}&body=${encodeURIComponent(fallbackBody)}`;
+        form.classList.remove('is-packing');
+        form.reset();
+      }, 900);
     });
+  }
+
+  function initSessionTelemetry() {
+    const KEY = 'omar_session_meta';
+    const read = () => {
+      try {
+        const s = JSON.parse(sessionStorage.getItem(KEY) || '{}');
+        return {
+          startedAt: Number(s.startedAt || Date.now()),
+          pages: Array.isArray(s.pages) ? s.pages : [],
+          pageDwell: (s.pageDwell && typeof s.pageDwell === 'object') ? s.pageDwell : {},
+          sections: Array.isArray(s.sections) ? s.sections : [],
+          interactions: Array.isArray(s.interactions) ? s.interactions : []
+        };
+      } catch (e) {
+        return { startedAt: Date.now(), pages: [], pageDwell: {}, sections: [], interactions: [] };
+      }
+    };
+    const save = (s) => {
+      try { sessionStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* ignore */ }
+    };
+    const pushUnique = (arr, val, max) => {
+      const v = String(val || '').trim();
+      if (!v) return;
+      if (!arr.includes(v)) {
+        arr.push(v);
+        if (arr.length > max) arr.shift();
+      }
+    };
+
+    const pageName = (window.location.pathname || '/').split('/').pop() || 'home';
+    const st = read();
+    pushUnique(st.pages, pageName, 12);
+    if (typeof st.pageDwell[pageName] !== 'number') st.pageDwell[pageName] = 0;
+    save(st);
+
+    let activeStart = document.hidden ? 0 : Date.now();
+    const flushDwell = () => {
+      if (!activeStart) return;
+      const delta = Math.max(0, (Date.now() - activeStart) / 1000);
+      activeStart = document.hidden ? 0 : Date.now();
+      if (delta < 0.2) return;
+      const cur = read();
+      cur.pageDwell[pageName] = Number(((cur.pageDwell[pageName] || 0) + delta).toFixed(1));
+      save(cur);
+    };
+    window.__omarFlushPageDwell = flushDwell;
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        flushDwell();
+        activeStart = 0;
+      } else {
+        activeStart = Date.now();
+      }
+    });
+    window.addEventListener('pagehide', flushDwell);
+    window.addEventListener('beforeunload', flushDwell);
+
+    if ('IntersectionObserver' in window) {
+      const secObs = new IntersectionObserver((entries) => {
+        let changed = false;
+        const cur = read();
+        entries.forEach((en) => {
+          if (en.isIntersecting && en.target.id) {
+            const before = cur.sections.length;
+            pushUnique(cur.sections, '#' + en.target.id, 14);
+            if (cur.sections.length !== before) changed = true;
+          }
+        });
+        if (changed) save(cur);
+      }, { threshold: 0.35 });
+      document.querySelectorAll('section[id]').forEach((sec) => secObs.observe(sec));
+    }
+
+    document.addEventListener('click', (e) => {
+      const el = e.target.closest('a[href], button[data-work-filter], button[data-bot-filter], button[data-tool-filter], .case-study-btn, .globe-pill');
+      if (!el) return;
+      const label = (el.dataset.caseStudy || el.textContent || el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+      if (!label) return;
+      const cur = read();
+      pushUnique(cur.interactions, label, 12);
+      save(cur);
+    }, { passive: true });
   }
 
   function formatRelativeTime(iso) {
@@ -2221,12 +2496,8 @@
       if (e.key === 'Escape' && overlay.classList.contains('open')) close();
     });
 
-    document.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-case-study]');
-      if (!btn) return;
-      const p = projects.find((x) => x.id === btn.dataset.caseStudy);
+    const openCaseStudy = (p) => {
       if (!p) return;
-
       const feats = (p.features || []).map((f) => `<li>${f}</li>`).join('');
       const tags = (p.tags || []).map((t) => `<span>${t}</span>`).join('');
       const hasLive = p.liveUrl && p.liveUrl !== '#';
@@ -2243,7 +2514,7 @@
           ${p.screenshot ? `<img src="${p.screenshot}" alt="${p.title} screenshot" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.classList.add('visible');">` : ''}
           <div class="cs-preview-fallback${p.screenshot ? '' : ' visible'}">
             <strong>${p.title}</strong>
-            <span>Preview slot ready ? ${p.screenshot || 'Add screenshot in assets/images/projects/'}</span>
+            <span>Preview slot ready · ${p.screenshot || 'Add screenshot in assets/images/projects/'}</span>
           </div>
         </div>
         <div class="cs-grid">
@@ -2255,10 +2526,240 @@
         <div class="cs-actions">
           ${hasLive ? `<a href="${p.liveUrl}" class="pill-cta">Open Project &rarr;</a>` : ''}
           ${hasCode ? `<a href="${p.codeUrl}" target="_blank" rel="noopener" class="btn-outline">View GitHub</a>` : ''}
+          <button type="button" class="btn-outline" id="cs-copy-link-btn">Copy Share Link</button>
         </div>
       `;
+      const copyBtn = body.querySelector('#cs-copy-link-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          const shareUrl = `${window.location.origin}${window.location.pathname}?project=${encodeURIComponent(p.id)}`;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).then(() => showToast('Project share link copied!')).catch(() => showToast(shareUrl));
+          } else {
+            showToast(shareUrl);
+          }
+        });
+      }
       overlay.classList.add('open');
       document.body.style.overflow = 'hidden';
+    };
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-case-study]');
+      if (!btn) return;
+      const p = projects.find((x) => x.id === btn.dataset.caseStudy);
+      if (p) openCaseStudy(p);
+    });
+
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const deepId = params.get('project');
+      if (deepId) {
+        const match = projects.find((x) => x.id === deepId);
+        if (match) setTimeout(() => openCaseStudy(match), 180);
+      }
+    } catch (e) { /* ignore */ }
+  }
+
+  /* ── Global Command Palette (Ctrl + K / Cmd + K) ── */
+  function initCommandPalette() {
+    let overlay = document.getElementById('cmdk-overlay');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.id = 'cmdk-overlay';
+      overlay.className = 'cmdk-overlay';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', 'Command palette');
+      overlay.innerHTML = `
+        <div class="cmdk-modal">
+          <div class="cmdk-head">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" class="cmdk-input" id="cmdk-input" placeholder="Search pages, projects, bots, or actions..." autocomplete="off" />
+            <span class="cmdk-esc">ESC</span>
+          </div>
+          <div class="cmdk-list" id="cmdk-list"></div>
+          <div class="cmdk-foot">
+            <span>↑↓ Navigate &nbsp;·&nbsp; Enter Open</span>
+            <span>Ctrl + K</span>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(overlay);
+    }
+
+    const input = overlay.querySelector('#cmdk-input');
+    const list = overlay.querySelector('#cmdk-list');
+    let activeIdx = 0;
+    let filtered = [];
+
+    const setThemeAttr = (attr, val, key) => {
+      document.documentElement.setAttribute(attr, val);
+      try { localStorage.setItem(key, val); } catch (e) { /* ignore */ }
+    };
+
+    const buildItems = () => {
+      const data = window.PORTFOLIO_DATA || {};
+      const items = [
+        { label: 'Home', meta: 'Page', run: () => { window.location.href = 'index.html'; } },
+        { label: 'About Me', meta: 'Page', run: () => { window.location.href = 'about.html'; } },
+        { label: 'Projects Showcase', meta: 'Page', run: () => { window.location.href = 'projects.html'; } },
+        { label: 'Bots & GitHub Live', meta: 'Page', run: () => { window.location.href = 'bots.html'; } },
+        { label: 'Business Ventures', meta: 'Page', run: () => { window.location.href = 'business.html'; } },
+        { label: 'Resume / CV', meta: 'Page', run: () => { window.location.href = 'cv.html'; } },
+        { label: 'Contact & Inquiry', meta: 'Page', run: () => { window.location.href = 'contact.html'; } },
+        {
+          label: 'Toggle Light / Dark Mode',
+          meta: 'Action',
+          run: () => {
+            const cur = document.documentElement.getAttribute('data-mode') === 'light' ? 'dark' : 'light';
+            setThemeAttr('data-mode', cur, 'omar_mode');
+            showToast(`Switched to ${cur} mode`);
+          }
+        },
+        { label: 'Accent: Sapphire', meta: 'Theme', run: () => { setThemeAttr('data-accent', 'sapphire', 'omar_accent'); showToast('Accent: Sapphire'); } },
+        { label: 'Accent: Sage Lime', meta: 'Theme', run: () => { setThemeAttr('data-accent', 'lime', 'omar_accent'); showToast('Accent: Sage Lime'); } },
+        { label: 'Accent: Violet', meta: 'Theme', run: () => { setThemeAttr('data-accent', 'violet', 'omar_accent'); showToast('Accent: Violet'); } },
+        { label: 'Accent: Emerald', meta: 'Theme', run: () => { setThemeAttr('data-accent', 'emerald', 'omar_accent'); showToast('Accent: Emerald'); } },
+        { label: 'Accent: Coral', meta: 'Theme', run: () => { setThemeAttr('data-accent', 'coral', 'omar_accent'); showToast('Accent: Coral'); } },
+        {
+          label: 'Toggle Soft / Sharp Corners',
+          meta: 'Theme',
+          run: () => {
+            const cur = document.documentElement.getAttribute('data-radius') === 'sharp' ? 'soft' : 'sharp';
+            setThemeAttr('data-radius', cur, 'omar_radius');
+            showToast(`Corners: ${cur}`);
+          }
+        },
+        {
+          label: 'Copy Email (md.rifat@myself.com)',
+          meta: 'Action',
+          run: () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText('md.rifat@myself.com').then(() => showToast('Email copied!')).catch(() => showToast('md.rifat@myself.com'));
+            } else {
+              showToast('md.rifat@myself.com');
+            }
+          }
+        }
+      ];
+
+      (data.projects || []).forEach((p) => {
+        const deepUrl = `projects.html?project=${encodeURIComponent(p.id)}`;
+        items.push({
+          label: p.title,
+          meta: 'Project',
+          keywords: [p.id, deepUrl, p.category, p.badge, p.liveUrl, ...(p.tags || [])].filter(Boolean).join(' ').toLowerCase(),
+          run: () => { window.location.href = deepUrl; }
+        });
+      });
+      (data.bots || []).forEach((b) => {
+        items.push({
+          label: b.name,
+          meta: 'Bot',
+          keywords: [b.id, b.category, b.demoUrl, b.telegramUrl, ...(b.tech || [])].filter(Boolean).join(' ').toLowerCase(),
+          run: () => { window.location.href = b.demoUrl && b.demoUrl !== '#' ? b.demoUrl : 'bots.html'; }
+        });
+      });
+      (data.tools || []).forEach((t) => {
+        items.push({
+          label: t.title,
+          meta: 'Tool',
+          keywords: [t.id, t.category, t.openUrl, ...(t.techStack || [])].filter(Boolean).join(' ').toLowerCase(),
+          run: () => { window.location.href = t.openUrl && t.openUrl !== '#' ? t.openUrl : 'projects.html'; }
+        });
+      });
+      return items;
+    };
+
+    const allItems = buildItems();
+
+    const renderList = (q = '') => {
+      const term = q.trim().toLowerCase();
+      filtered = term
+        ? allItems.filter((it) => {
+            const hay = `${it.label} ${it.meta} ${it.keywords || ''}`.toLowerCase();
+            return hay.includes(term);
+          })
+        : allItems;
+      if (activeIdx >= filtered.length) activeIdx = 0;
+
+      if (!filtered.length) {
+        list.innerHTML = '<div class="cmdk-empty">No matching commands found.</div>';
+        return;
+      }
+
+      list.innerHTML = '';
+      filtered.slice(0, 18).forEach((it, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cmdk-item' + (idx === activeIdx ? ' is-active' : '');
+        const st = document.createElement('strong');
+        st.textContent = it.label;
+        const sp = document.createElement('span');
+        sp.textContent = it.meta;
+        btn.appendChild(st);
+        btn.appendChild(sp);
+        btn.addEventListener('mouseenter', () => {
+          activeIdx = idx;
+          list.querySelectorAll('.cmdk-item').forEach((el, i) => el.classList.toggle('is-active', i === activeIdx));
+        });
+        btn.addEventListener('click', () => {
+          close();
+          it.run();
+        });
+        list.appendChild(btn);
+      });
+    };
+
+    const open = () => {
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      input.value = '';
+      activeIdx = 0;
+      renderList('');
+      setTimeout(() => input.focus(), 40);
+    };
+    const close = () => {
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    };
+
+    input.addEventListener('input', () => {
+      activeIdx = 0;
+      renderList(input.value);
+    });
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) close();
+    });
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-open-cmdk]')) open();
+    });
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (overlay.classList.contains('open')) close();
+        else open();
+        return;
+      }
+      if (!overlay.classList.contains('open')) return;
+      const visibleCount = Math.min(filtered.length, 18);
+      if (e.key === 'Escape') {
+        close();
+      } else if (e.key === 'ArrowDown' && visibleCount > 0) {
+        e.preventDefault();
+        activeIdx = (activeIdx + 1) % visibleCount;
+        list.querySelectorAll('.cmdk-item').forEach((el, i) => el.classList.toggle('is-active', i === activeIdx));
+      } else if (e.key === 'ArrowUp' && visibleCount > 0) {
+        e.preventDefault();
+        activeIdx = (activeIdx - 1 + visibleCount) % visibleCount;
+        list.querySelectorAll('.cmdk-item').forEach((el, i) => el.classList.toggle('is-active', i === activeIdx));
+      } else if (e.key === 'Enter' && visibleCount > 0) {
+        e.preventDefault();
+        const chosen = filtered[activeIdx];
+        close();
+        if (chosen) chosen.run();
+      }
     });
   }
 
@@ -2471,8 +2972,10 @@
     safeInit(initSubPages, 'initSubPages');
     safeInit(initHero3DParallax, 'initHero3DParallax');
     safeInit(initCaseStudyModal, 'initCaseStudyModal');
+    safeInit(initCommandPalette, 'initCommandPalette');
     safeInit(initBusinessPage, 'initBusinessPage');
     safeInit(initScrollChoreography, 'initScrollChoreography');
     safeInit(initGitHubLive, 'initGitHubLive');
+    safeInit(initSessionTelemetry, 'initSessionTelemetry');
   });
 })();

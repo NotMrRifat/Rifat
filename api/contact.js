@@ -111,6 +111,9 @@ export default async function handler(req, res) {
 
   const name = cleanText(body.name, MAX_LEN.name);
   const email = cleanText(body.email, MAX_LEN.email);
+  const phone = cleanText(body.phone || '', 40);
+  const budget = cleanText(body.budget || '', 60);
+  const timeline = cleanText(body.timeline || '', 60);
   const subject = cleanText(body.subject || 'Portfolio Inquiry', MAX_LEN.subject);
   const message = cleanMultiline(body.message, MAX_LEN.message);
   const source = cleanText(body.source || '', MAX_LEN.source);
@@ -121,6 +124,9 @@ export default async function handler(req, res) {
   }
   if (!email || !isValidEmail(email)) {
     return res.status(400).json({ ok: false, error: 'Please enter a valid email address.' });
+  }
+  if (!phone || phone.length < 7) {
+    return res.status(400).json({ ok: false, error: 'Please enter a valid phone or WhatsApp number.' });
   }
   if (!message || message.length < 5) {
     return res.status(400).json({ ok: false, error: 'Please write a short project message.' });
@@ -141,17 +147,65 @@ export default async function handler(req, res) {
   const timeStr = formatDhakaTime();
   const topicTitle = `${name} — ${subject}`.slice(0, 128);
 
+  // Capture anti-spam & context metadata (IP, Geo, UA, Per-Page Dwell & Session Telemetry)
+  const clientIp = cleanText(
+    (req.headers['x-forwarded-for'] || '').split(',')[0] ||
+    req.headers['x-real-ip'] ||
+    (req.socket && req.socket.remoteAddress) ||
+    'Unknown',
+    64
+  );
+  const geoCity = cleanText(req.headers['x-vercel-ip-city'] || '', 60);
+  const geoCountry = cleanText(req.headers['x-vercel-ip-country'] || '', 16);
+  const geoLabel = [geoCity ? decodeURIComponent(geoCity) : '', geoCountry].filter(Boolean).join(', ');
+  const userAgent = cleanText(req.headers['user-agent'] || 'Unknown', 180);
+  const referer = cleanText(req.headers['referer'] || '', 220);
+
+  const meta = (body.meta && typeof body.meta === 'object') ? body.meta : {};
+  const sessionDuration = cleanText(meta.duration || '', 40);
+  const pagesVisited = Array.isArray(meta.pages)
+    ? meta.pages.slice(-10).map((p) => cleanText(p, 48)).filter(Boolean).join(' → ')
+    : '';
+  const pageTimes = Array.isArray(meta.pageTimes)
+    ? meta.pageTimes.slice(-10).map((pt) => cleanText(pt, 60)).filter(Boolean).join(', ')
+    : '';
+  const sectionsViewed = Array.isArray(meta.sections)
+    ? meta.sections.slice(-12).map((s) => cleanText(s, 40)).filter(Boolean).join(', ')
+    : '';
+  const itemsChecked = Array.isArray(meta.interactions)
+    ? meta.interactions.slice(-12).map((i) => cleanText(i, 60)).filter(Boolean).join(', ')
+    : '';
+  const deviceInfo = cleanText(meta.device || '', 80);
+  const screenInfo = cleanText(meta.screen || '', 40);
+  const langInfo = cleanText(meta.language || '', 30);
+  const tzInfo = cleanText(meta.timezone || '', 50);
+
   const messageHtml = [
     `<b>📌 NEW PORTFOLIO INQUIRY</b>`,
     `━━━━━━━━━━━━━━━━━━`,
     `<b>👤 Name:</b> ${escapeHtml(name)}`,
     `<b>📧 Email:</b> ${escapeHtml(email)}`,
+    phone ? `<b>📱 Phone/WA:</b> ${escapeHtml(phone)}` : '',
     `<b>🗂 Subject:</b> ${escapeHtml(subject)}`,
+    budget ? `<b>💰 Budget:</b> ${escapeHtml(budget)}` : '',
+    timeline ? `<b>🗓 Timeline:</b> ${escapeHtml(timeline)}` : '',
     `<b>🕒 Time:</b> ${escapeHtml(timeStr)}`,
     source ? `<b>🔗 Page:</b> ${escapeHtml(source)}` : '',
     `━━━━━━━━━━━━━━━━━━`,
     `<b>💬 Message:</b>`,
-    escapeHtml(message)
+    escapeHtml(message),
+    `━━━━━━━━━━━━━━━━━━`,
+    `<b>🛡 Sender &amp; Session Info</b>`,
+    `<b>🌐 IP:</b> <code>${escapeHtml(clientIp)}</code>${geoLabel ? ` (${escapeHtml(geoLabel)})` : ''}`,
+    sessionDuration ? `<b>⏱ Total time:</b> ${escapeHtml(sessionDuration)}` : '',
+    pageTimes ? `<b>📊 Time per page:</b> ${escapeHtml(pageTimes)}` : '',
+    pagesVisited ? `<b>🧭 Pages:</b> ${escapeHtml(pagesVisited)}` : '',
+    sectionsViewed ? `<b>👀 Sections seen:</b> ${escapeHtml(sectionsViewed)}` : '',
+    itemsChecked ? `<b>🖱 Checked:</b> ${escapeHtml(itemsChecked)}` : '',
+    (deviceInfo || screenInfo) ? `<b>💻 Device:</b> ${escapeHtml([deviceInfo, screenInfo].filter(Boolean).join(' · '))}` : '',
+    (langInfo || tzInfo) ? `<b>🌍 Locale:</b> ${escapeHtml([langInfo, tzInfo].filter(Boolean).join(' · '))}` : '',
+    referer ? `<b>↩️ Referrer:</b> ${escapeHtml(referer)}` : '',
+    `<b>🔎 UA:</b> <code>${escapeHtml(userAgent)}</code>`
   ].filter(Boolean).join('\n');
 
   try {

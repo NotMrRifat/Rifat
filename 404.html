@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="robots" content="noindex, follow"/>
+  <meta name="theme-color" content="#050911"/>
+  <title>404 — Lost in Orbit · Omar Faruk</title>
+  <link rel="icon" type="image/png" href="assets/images/ico.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png"/>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="stylesheet" href="assets/css/style.css?v=14.8"/>
+  <script src="assets/js/layout.js?v=14.4"></script>
+  <style>
+    .err-shell {
+      min-height: calc(100vh - 120px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 20px 72px;
+      position: relative;
+      z-index: 2;
+    }
+    .err-card {
+      width: min(680px, 100%);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      padding: clamp(32px, 5vw, 54px) clamp(20px, 4vw, 44px);
+      border-radius: 30px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      position: relative;
+      overflow: hidden;
+    }
+    html[data-radius="sharp"] .err-card { border-radius: 6px; }
+    .err-card::before {
+      content: "";
+      position: absolute;
+      inset: -40% -20% auto -20%;
+      height: 280px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .err-kicker {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.03);
+      font-family: var(--fmono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .err-kicker .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      animation: errPulse 1.4s ease-in-out infinite;
+    }
+    .err-face-wrap {
+      position: relative;
+      width: min(340px, 86vw);
+      margin: 4px 0 2px;
+      user-select: none;
+    }
+    .err-face-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+      filter: drop-shadow(0 0 18px var(--accent-glow));
+    }
+    .err-digit {
+      stroke: var(--ink);
+      stroke-width: 10;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      transition: stroke 0.25s ease;
+    }
+    .err-nose {
+      stroke: var(--accent);
+      stroke-width: 10;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: var(--accent-soft, rgba(56, 189, 248, 0.12));
+    }
+    .err-eye-pupil {
+      fill: var(--accent);
+      filter: drop-shadow(0 0 8px var(--accent));
+      transition: transform 0.08s ease-out, ry 0.12s ease;
+    }
+    .err-mouth {
+      stroke: var(--ink);
+      stroke-width: 10;
+      stroke-linecap: round;
+      fill: none;
+      transition: d 0.28s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.25s ease;
+    }
+    .err-face-wrap.is-happy .err-mouth {
+      stroke: var(--accent);
+    }
+    .err-title {
+      position: relative;
+      margin: 0;
+      font-family: var(--fdisplay);
+      font-size: clamp(1.5rem, 3.8vw, 2.2rem);
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .err-sub {
+      position: relative;
+      margin: 0;
+      max-width: 440px;
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: var(--ink-dim);
+    }
+    .err-path-pill {
+      position: relative;
+      font-family: var(--fmono);
+      font-size: 0.76rem;
+      color: var(--ink-dim);
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px dashed var(--border-strong);
+      background: rgba(255, 255, 255, 0.02);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .err-actions {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .err-cmd-hint {
+      position: relative;
+      margin-top: 4px;
+      font-family: var(--fmono);
+      font-size: 0.72rem;
+      color: var(--ink-dim);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px 8px;
+    }
+    .err-cmd-hint kbd {
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--ink);
+      font-family: var(--fmono);
+      font-size: 0.7rem;
+    }
+    .err-float {
+      animation: errFloat 3.6s ease-in-out infinite;
+    }
+    @keyframes errPulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    @keyframes errFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @media (max-width: 480px) {
+      .err-shell { padding: 104px 14px 56px; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div class="bg-stars" aria-hidden="true"></div>
+  <div class="mmenu-overlay" id="mm-overlay" onclick="cMM()"></div>
+  <aside class="mmenu" id="mm" aria-label="Mobile Navigation"></aside>
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main" class="err-shell">
+    <section class="err-card" aria-label="404 Page Not Found">
+      <div class="err-kicker"><span class="dot"></span>SIGNAL LOST &middot; ERROR 404</div>
+
+      <div class="err-face-wrap err-float" id="err-face-wrap" aria-label="Animated 404 face looking around">
+        <svg class="err-face-svg" viewBox="0 0 320 220">
+          <path class="err-digit" d="M 96 34 L 56 100 L 122 100"/>
+          <path class="err-digit" d="M 102 68 L 102 122"/>
+          <g id="err-eye-left">
+            <ellipse class="err-eye-pupil" id="err-pupil-left" cx="84" cy="116" rx="10" ry="10"/>
+          </g>
+          <rect class="err-nose" x="142" y="76" width="36" height="82" rx="12"/>
+          <path class="err-digit" d="M 224 34 L 184 100 L 250 100"/>
+          <path class="err-digit" d="M 230 68 L 230 122"/>
+          <g id="err-eye-right">
+            <ellipse class="err-eye-pupil" id="err-pupil-right" cx="212" cy="116" rx="10" ry="10"/>
+          </g>
+          <path class="err-mouth" id="err-mouth" d="M 98 192 Q 160 156 222 192"/>
+        </svg>
+      </div>
+
+      <h1 class="err-title">Wait — this page wandered off.</h1>
+      <p class="err-sub" id="err-quip">Looks like this route doesn't exist (or moved during an upgrade). Hover the button below to cheer the 404 face up!</p>
+      <div class="err-path-pill" id="err-path-pill">Requested: /unknown</div>
+
+      <div class="err-actions">
+        <a href="index.html" class="pill-cta" id="err-home-btn">&larr; Back Home</a>
+        <a href="projects.html" class="btn-outline">Projects</a>
+        <a href="bots.html" class="btn-outline">Bots &amp; AI</a>
+        <a href="contact.html" class="btn-outline">Contact</a>
+      </div>
+
+      <button type="button" class="err-cmd-hint" id="err-cmd-trigger">
+        Or press <kbd>Ctrl</kbd> + <kbd>K</kbd> to jump anywhere
+      </button>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer-mount"></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/portfolio-data.js?v=14.8" defer></script>
+  <script src="assets/js/script.js?v=14.8" defer></script>
+  <script>
+    (function () {
+      const wrap = document.getElementById('err-face-wrap');
+      const pL = document.getElementById('err-pupil-left');
+      const pR = document.getElementById('err-pupil-right');
+      const mouth = document.getElementById('err-mouth');
+      const homeBtn = document.getElementById('err-home-btn');
+      const pathPill = document.getElementById('err-path-pill');
+      const cmdBtn = document.getElementById('err-cmd-trigger');
+
+      if (pathPill) {
+        pathPill.textContent = 'Requested: ' + (window.location.pathname || '/unknown');
+      }
+
+      let isHappy = false;
+      function updateFace(clientX, clientY) {
+        if (!wrap || !pL || !pR || !mouth) return;
+        const rect = wrap.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = Math.max(-1, Math.min(1, (clientX - cx) / (window.innerWidth * 0.42)));
+        const dy = Math.max(-1, Math.min(1, (clientY - cy) / (window.innerHeight * 0.42)));
+
+        const ox = dx * 9;
+        const oy = dy * 6;
+        pL.setAttribute('cx', (84 + ox).toFixed(1));
+        pL.setAttribute('cy', (116 + oy).toFixed(1));
+        pR.setAttribute('cx', (212 + ox).toFixed(1));
+        pR.setAttribute('cy', (116 + oy).toFixed(1));
+
+        if (!isHappy) {
+          const shiftX = dx * 12;
+          const curveY = 154 + dy * 14;
+          mouth.setAttribute('d', `M ${(98 + shiftX * 0.5).toFixed(1)} 190 Q ${(160 + shiftX).toFixed(1)} ${curveY.toFixed(1)} ${(222 + shiftX * 0.5).toFixed(1)} 190`);
+        }
+      }
+
+      window.addEventListener('mousemove', (e) => updateFace(e.clientX, e.clientY), { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches[0]) updateFace(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+
+      setInterval(() => {
+        if (!pL || !pR) return;
+        pL.setAttribute('ry', '1.4');
+        pR.setAttribute('ry', '1.4');
+        setTimeout(() => {
+          pL.setAttribute('ry', '10');
+          pR.setAttribute('ry', '10');
+        }, 140);
+      }, 3600);
+
+      if (homeBtn && wrap && mouth) {
+        homeBtn.addEventListener('mouseenter', () => {
+          isHappy = true;
+          wrap.classList.add('is-happy');
+          mouth.setAttribute('d', 'M 98 176 Q 160 214 222 176');
+        });
+        homeBtn.addEventListener('mouseleave', () => {
+          isHappy = false;
+          wrap.classList.remove('is-happy');
+          mouth.setAttribute('d', 'M 98 192 Q 160 156 222 192');
+        });
+      }
+
+      if (cmdBtn) {
+        cmdBtn.addEventListener('click', () => {
+          window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }));
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

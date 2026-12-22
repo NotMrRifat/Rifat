@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="assets/css/style.css?v=14.5"/>
+  <link rel="stylesheet" href="assets/css/style.css?v=14.8"/>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Omar Faruk · Rifat Hassan">
   <meta property="og:title" content="Contact — Omar Faruk (Rifat Hassan)">
@@ -185,16 +185,44 @@
                 <input type="email" id="cf-email" class="finp" name="email" placeholder="you@example.com" required/>
               </div>
             </div>
-            <div>
-              <label class="form-label" for="cf-subject">Subject</label>
-              <select id="cf-subject" class="finp" name="subject" required>
-                <option value="Web Application Development">Web Application Development</option>
-                <option value="AI Automation & n8n Pipeline">AI Automation &amp; n8n Pipeline</option>
-                <option value="Telegram Bot / Chatbot">Telegram Bot / AI Chatbot</option>
-                <option value="UI/UX Design & Landing Page">UI/UX Design &amp; Landing Page</option>
-                <option value="E-Commerce Storefront">E-Commerce Storefront</option>
-                <option value="General Inquiry / Collaboration">General Inquiry / Collaboration</option>
-              </select>
+            <div class="form-row-2">
+              <div>
+                <label class="form-label" for="cf-phone">Phone / WhatsApp</label>
+                <input type="tel" id="cf-phone" class="finp" name="phone" placeholder="+880 1XXX-XXXXXX" required/>
+              </div>
+              <div>
+                <label class="form-label" for="cf-subject">Subject</label>
+                <select id="cf-subject" class="finp" name="subject" required>
+                  <option value="Web Application Development">Web Application Development</option>
+                  <option value="AI Automation & n8n Pipeline">AI Automation &amp; n8n Pipeline</option>
+                  <option value="Telegram Bot / Chatbot">Telegram Bot / AI Chatbot</option>
+                  <option value="UI/UX Design & Landing Page">UI/UX Design &amp; Landing Page</option>
+                  <option value="E-Commerce Storefront">E-Commerce Storefront</option>
+                  <option value="General Inquiry / Collaboration">General Inquiry / Collaboration</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div>
+                <label class="form-label" for="cf-budget">Estimated Budget <span style="opacity:0.6;font-weight:400">(optional)</span></label>
+                <select id="cf-budget" class="finp" name="budget">
+                  <option value="Not decided yet">Not decided yet</option>
+                  <option value="Under ৳10,000 / $100">Under ৳10,000 / $100</option>
+                  <option value="৳10k–৳30k / $100–$300">৳10k–৳30k / $100–$300</option>
+                  <option value="৳30k–৳75k / $300–$750">৳30k–৳75k / $300–$750</option>
+                  <option value="৳75k+ / $750+">৳75k+ / $750+</option>
+                  <option value="Monthly Retainer">Monthly Retainer</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label" for="cf-timeline">Target Timeline <span style="opacity:0.6;font-weight:400">(optional)</span></label>
+                <select id="cf-timeline" class="finp" name="timeline">
+                  <option value="Flexible">Flexible</option>
+                  <option value="Urgent (within 1 week)">Urgent (within 1 week)</option>
+                  <option value="2–4 weeks">2–4 weeks</option>
+                  <option value="1–2 months">1–2 months</option>
+                </select>
+              </div>
             </div>
             <div>
               <label class="form-label" for="cf-message">Project Details</label>
@@ -330,7 +358,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/portfolio-data.js?v=14.5" defer></script>
-  <script src="assets/js/script.js?v=14.5" defer></script>
+  <script src="assets/js/portfolio-data.js?v=14.8" defer></script>
+  <script src="assets/js/script.js?v=14.8" defer></script>
 </body>
 </html>

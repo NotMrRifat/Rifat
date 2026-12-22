@@ -124,14 +124,29 @@ Object.assign(PORTFOLIO_DATA, {
       title: "Studious AI Study Tracker",
       category: "AI Utilities",
       catKey: "ai",
-      isCustom: false,
+      isCustom: true,
       status: "live",
       statusLabel: "● Web Application",
       icon: `<svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`,
       description: "AI-driven study session manager with auto-generated routines, focus timer, analytics dashboard, and JSON progress backups.",
       techStack: ["React", "Firebase", "OpenAI API", "Tailwind"],
-      openUrl: "projects.html",
-      btnText: "View Details →"
+      openUrl: "https://studiousai.vercel.app/",
+      btnText: "Open Studious AI →"
+    },
+    {
+      id: "tool-elite-qr",
+      title: "Elite QR Generator",
+      category: "Media & Image Utilities",
+      catKey: "media",
+      isCustom: true,
+      status: "live",
+      statusLabel: "● Web + Bot Utility",
+      badgeText: "Built by Omar",
+      icon: `<svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3v2M14 19h2"/></svg>`,
+      description: "Custom QR code studio with multiple design variations, styling presets, and instant generation directly on the web or via Telegram bot.",
+      techStack: ["Web App", "Custom QR Engine", "Telegram Bot", "Multi-Style"],
+      openUrl: "https://eliteqrgenerator.vercel.app/",
+      btnText: "Launch QR Studio →"
     },
     {
       id: "tool-billing-gen",
@@ -167,7 +182,7 @@ Object.assign(PORTFOLIO_DATA, {
   projects: [
     {
       id: "proj-studious",
-      screenshot: "assets/images/projects/studious-ai.jpg",
+      screenshot: "assets/images/projects/studious-ai.webp",
       title: "Studious AI",
       category: "Web apps",
       catKey: "ai",
@@ -180,7 +195,26 @@ Object.assign(PORTFOLIO_DATA, {
       features: ["AI Routine Generator", "Focus Timer Analytics", "Firebase Cloud Sync", "JSON Backup Export"],
       tags: ["React", "Firebase", "OpenAI API", "Tailwind"],
       previewType: "dashboard",
-      liveUrl: "projects.html",
+      liveUrl: "https://studiousai.vercel.app/",
+      codeUrl: "https://github.com/NotMrRifat",
+      caseStudyUrl: "#"
+    },
+    {
+      id: "proj-elite-qr",
+      screenshot: "assets/images/projects/elite-qr.webp",
+      title: "Elite QR Generator",
+      category: "Web tools",
+      catKey: "tools",
+      tone: "tone-blue",
+      badge: "Web + Telegram Bot",
+      icon: `<svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3v2M14 19h2"/></svg>`,
+      description: "Custom QR code studio featuring multiple visual variations, styling presets, and instant export — available both as a fast web app and through an integrated Telegram bot.",
+      challenges: "Keeping custom-styled QR codes crisp and reliably scannable across devices and lighting conditions.",
+      solutions: "Balanced high error-correction rendering with clean style presets and Telegram bot automation.",
+      features: ["Multiple Design Variations", "Custom QR Styling", "Telegram Bot Integration", "Instant Web Export"],
+      tags: ["Web App", "Custom QR", "Telegram Bot", "Automation"],
+      previewType: "qr",
+      liveUrl: "https://eliteqrgenerator.vercel.app/",
       codeUrl: "https://github.com/NotMrRifat",
       caseStudyUrl: "#"
     },
@@ -205,7 +239,7 @@ Object.assign(PORTFOLIO_DATA, {
     },
     {
       id: "proj-styresizer",
-      screenshot: "assets/images/projects/styresizer.jpg",
+      screenshot: "assets/images/projects/styresizer.webp",
       title: "StyResizer",
       category: "Web tools",
       catKey: "tools",
@@ -312,6 +346,22 @@ Object.assign(PORTFOLIO_DATA, {
       tech: ["Python", "python-telegram-bot", "SQLite"],
       roadmap: "Multi-group analytics dashboard and payment webhook triggers.",
       demoUrl: "https://t.me/NotMrRifat",
+      codeUrl: "https://github.com/NotMrRifat",
+      telegramUrl: "https://t.me/NotMrRifat"
+    },
+    {
+      id: "bot-elite-qr",
+      name: "Elite QR Generator Bot",
+      catKey: "telegram",
+      category: "Telegram Bot",
+      statusClass: "active",
+      statusText: "● Active",
+      icon: `<svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3v2M14 19h2"/></svg>`,
+      description: "Companion Telegram bot & web studio for generating custom QR codes with multiple visual variations right inside Telegram or browser.",
+      features: ["Custom QR variations", "Instant Telegram delivery", "Synced web studio", "High-contrast scannable output"],
+      tech: ["Telegram Bot API", "Custom QR Engine", "Web App"],
+      roadmap: "Adding branded logo overlays and batch QR export.",
+      demoUrl: "https://eliteqrgenerator.vercel.app/",
       codeUrl: "https://github.com/NotMrRifat",
       telegramUrl: "https://t.me/NotMrRifat"
     },
@@ -506,6 +556,13 @@ Object.assign(PORTFOLIO_DATA, {
       summary: "100% private in-browser photo tool that crops, resizes to exact pixels/cm/inches, compresses to a target KB, and exports 300 DPI images for passports and applications.",
       stack: "HTML5 Canvas · Vanilla JS · Privacy-First",
       url: "tools/StyResizer.html"
+    },
+    {
+      id: "eliteqr",
+      name: "Elite QR Generator",
+      summary: "Custom QR code studio with multiple style variations — available directly on the web or via a companion Telegram bot.",
+      stack: "Web App · Custom QR Engine · Telegram Bot",
+      url: "https://eliteqrgenerator.vercel.app/"
     },
     {
       id: "timer",

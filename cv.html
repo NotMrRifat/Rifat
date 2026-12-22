@@ -19,7 +19,7 @@
     </script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/style_cv.css?v=14.4">
+    <link rel="stylesheet" href="assets/css/style_cv.css?v=14.7">
     <link rel="icon" type="image/png" href="assets/images/ico.png"/>
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png"/>
   <link rel="manifest" href="manifest.json"/>
@@ -43,8 +43,13 @@
     <a href="index.html" class="back-btn">
         <i class="fas fa-arrow-left"></i> Return to Portfolio
     </a>
-    <button class="print-btn" onclick="window.print()">
-        <i class="fas fa-print"></i> Print / Save as PDF
+    <button type="button" class="print-btn cv-print-inline" id="cv-print-btn" onclick="triggerCvPrint()">
+        <span class="cv-mini-printer" aria-hidden="true">
+            <span class="cv-mp-top"></span>
+            <span class="cv-mp-body"><span class="cv-mp-led"></span><span class="cv-mp-slot"></span></span>
+            <span class="cv-mp-paper"></span>
+        </span>
+        <span class="cv-print-label" id="cv-print-label">Print / Save as PDF</span>
     </button>
 </div>
 
@@ -219,6 +224,43 @@
     if (e.key === 'omar_site_mode' && e.newValue) d.setAttribute('data-mode', e.newValue);
     if (e.key === 'omar_site_radius' && e.newValue) d.setAttribute('data-radius', e.newValue);
   });
+
+  (function () {
+    var printTimer = null;
+    var readyTimer = null;
+    var btn = document.getElementById('cv-print-btn');
+    var label = document.getElementById('cv-print-label');
+
+    function resetBtn() {
+      if (printTimer) { clearTimeout(printTimer); printTimer = null; }
+      if (readyTimer) { clearTimeout(readyTimer); readyTimer = null; }
+      if (btn) {
+        btn.classList.remove('is-printing', 'is-ready');
+        btn.disabled = false;
+      }
+      if (label) label.textContent = 'Print / Save as PDF';
+    }
+
+    window.triggerCvPrint = function () {
+      if (!btn) { window.print(); return; }
+      resetBtn();
+      btn.disabled = true;
+      btn.classList.add('is-printing');
+      if (label) label.textContent = 'Printing...';
+
+      readyTimer = setTimeout(function () {
+        btn.classList.add('is-ready');
+        if (label) label.textContent = 'Opening PDF...';
+      }, 650);
+
+      printTimer = setTimeout(function () {
+        window.print();
+        resetBtn();
+      }, 950);
+    };
+
+    window.addEventListener('afterprint', resetBtn);
+  })();
 </script>
 </body>
 </html>
