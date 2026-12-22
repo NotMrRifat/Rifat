@@ -215,173 +215,174 @@
     update();
   }
 
-  /* ── 3A. Interactive 3D Wireframe Card ───────────────────── */
+  /* ── 3A. Interactive Basketball Mini-Game (Card + Direct Grab Overlay) ── */
   function initThreeProofCard() {
     const stage = document.getElementById('three-proof-stage');
     if (!stage) return;
 
     const canvas = document.createElement('canvas');
-    canvas.setAttribute('aria-label', 'Interactive 3D futuristic human hologram avatar');
+    canvas.setAttribute('aria-label', 'Interactive bouncing basketball mini-game');
     stage.prepend(canvas);
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const modeWrap = document.getElementById('three-mode-toggle');
-    let renderMode = 'mesh'; // 'mesh' | 'code'
-    if (modeWrap) {
-      modeWrap.querySelectorAll('[data-p3d-mode]').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          renderMode = btn.dataset.p3dMode === 'code' ? 'code' : 'mesh';
-          modeWrap.querySelectorAll('[data-p3d-mode]').forEach((b) => {
-            b.classList.toggle('active', b === btn);
-          });
-        });
-      });
+    const scoreEl = document.getElementById('bball-score');
+    const bestEl = document.getElementById('bball-best');
+    let score = 0;
+    let best = 0;
+    try { best = Number(localStorage.getItem('omar_bball_best') || 0); } catch (e) { best = 0; }
+    const syncScore = () => {
+      if (scoreEl) scoreEl.textContent = String(score);
+      if (bestEl) bestEl.textContent = String(best);
+      if (hudScoreEl) hudScoreEl.textContent = String(score);
+      if (hudBestEl) hudBestEl.textContent = String(best);
+    };
+
+    // Build fullscreen light-blur overlay once
+    let overlay = document.getElementById('bball-overlay');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.id = 'bball-overlay';
+      overlay.className = 'bball-overlay';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', 'Basketball shooting game');
+      overlay.innerHTML = `
+        <canvas id="bball-arena-canvas"></canvas>
+        <div class="bball-hud">
+          <span>SCORE <strong id="bball-hud-score">0</strong></span>
+          <span>BEST <strong id="bball-hud-best">0</strong></span>
+        </div>
+        <button type="button" class="bball-close-btn" id="bball-close-btn" aria-label="Close game">&times; Close</button>
+        <div class="bball-banner" id="bball-banner">
+          <strong id="bball-banner-title">Swish!</strong>
+          <span id="bball-banner-sub">+1 point</span>
+        </div>
+        <div class="bball-overlay-tip">Drag the ball freely — drop it in the hoop or flick to throw &middot; ESC to exit</div>
+      `;
+      document.body.appendChild(overlay);
     }
 
-    // Build clean, symmetrical parametric 3D human head + neck + shoulders bust
-    const rows = 20;
-    const cols = 28;
-    const grid = []; // [rows][cols] = [x, y, z, region]
+    const arenaCanvas = overlay.querySelector('#bball-arena-canvas');
+    const actx = arenaCanvas.getContext('2d');
+    const hudScoreEl = overlay.querySelector('#bball-hud-score');
+    const hudBestEl = overlay.querySelector('#bball-hud-best');
+    const closeBtn = overlay.querySelector('#bball-close-btn');
+    const banner = overlay.querySelector('#bball-banner');
+    const bannerTitle = overlay.querySelector('#bball-banner-title');
+    const bannerSub = overlay.querySelector('#bball-banner-sub');
+    syncScore();
 
-    for (let r = 0; r < rows; r++) {
-      const v = r / (rows - 1); // 0 = crown top, 1 = shoulders bottom
-      const row = [];
-      let y = 0, rx = 0, rz = 0, zOff = 0, region = 'head';
-
-      if (v <= 0.68) {
-        // Cranium + sculpted face + tapering jaw/chin
-        const t = v / 0.68; // 0 top, 1 chin
-        y = -0.92 + t * 1.18;
-        const cap = Math.sin(Math.pow(t, 0.72) * Math.PI);
-        const jawTaper = t > 0.56 ? (1 - (t - 0.56) * 0.48) : 1;
-        rx = Math.max(0.06, 0.54 * cap * jawTaper);
-        rz = Math.max(0.06, 0.60 * cap * (t > 0.6 ? 0.92 : 1));
-        region = 'head';
-      } else if (v <= 0.84) {
-        // Neck cylinder smoothly narrowing slightly
-        const t = (v - 0.68) / 0.16;
-        y = 0.26 + t * 0.26;
-        rx = 0.21 + t * 0.04;
-        rz = 0.20 + t * 0.03;
-        zOff = -0.05;
-        region = 'neck';
-      } else {
-        // Sloped shoulders widening gracefully
-        const t = (v - 0.84) / 0.16;
-        y = 0.52 + t * 0.34;
-        rx = 0.25 + Math.pow(t, 0.7) * 0.78;
-        rz = 0.23 + t * 0.18;
-        zOff = -0.08;
-        region = 'shoulder';
-      }
-
-      for (let c = 0; c < cols; c++) {
-        const theta = (c / cols) * Math.PI * 2; // 0 = front (+z)
-        const sinT = Math.sin(theta);
-        const cosT = Math.cos(theta);
-        let x = sinT * rx;
-        let z = cosT * rz + zOff;
-
-        // Subtle anatomical sculpting on the front face (cosT > 0)
-        if (region === 'head' && cosT > 0.15) {
-          const front = Math.pow(cosT, 2);
-          // Brow ridge around v ~ 0.26
-          const brow = Math.exp(-Math.pow((v - 0.25) / 0.055, 2)) * Math.exp(-Math.pow(sinT / 0.52, 2));
-          // Slight eye socket recess around v ~ 0.32
-          const eyeL = Math.exp(-Math.pow((v - 0.315) / 0.045, 2)) * Math.exp(-Math.pow((sinT + 0.34) / 0.16, 2));
-          const eyeR = Math.exp(-Math.pow((v - 0.315) / 0.045, 2)) * Math.exp(-Math.pow((sinT - 0.34) / 0.16, 2));
-          // Clean straight nose bridge & tip
-          const nose = Math.exp(-Math.pow((v - 0.42) / 0.10, 2)) * Math.exp(-Math.pow(sinT / 0.11, 2));
-          // Subtle cheekbones
-          const cheek = Math.exp(-Math.pow((v - 0.42) / 0.075, 2)) * (Math.exp(-Math.pow((sinT + 0.46) / 0.22, 2)) + Math.exp(-Math.pow((sinT - 0.46) / 0.22, 2)));
-          // Chin prominence
-          const chin = Math.exp(-Math.pow((v - 0.62) / 0.06, 2)) * Math.exp(-Math.pow(sinT / 0.22, 2));
-          z += front * (brow * 0.055 + nose * 0.145 + cheek * 0.045 + chin * 0.05 - (eyeL + eyeR) * 0.06);
-        }
-
-        row.push([x, y, z, region]);
-      }
-      grid.push(row);
-    }
-
-    // Orbiting hologram data ring around head
-    const ringPts = Array.from({ length: 44 }, (_, i) => {
-      const a = (i / 44) * Math.PI * 2;
-      return [Math.cos(a) * 0.96, -0.08, Math.sin(a) * 0.96];
-    });
-
-    // Subtle floating particles
-    const sparks = Array.from({ length: 30 }, (_, i) => ({
-      a: (i / 30) * Math.PI * 2,
-      r: 0.95 + (i % 4) * 0.14,
-      y: ((i * 29) % 100) / 55 - 0.9,
-      s: i % 3 === 0 ? 1.8 : 1.15
-    }));
-
-    const codeChars = ['0', '1', '{', '}', '<', '>', '/', '+', '=', '#'];
-
-    let dragging = false, lx = 0, ly = 0;
-    let dragYaw = 0, dragPitch = 0;
-    let curYaw = 0, curPitch = 0;
-    let ptrX = 0, ptrY = 0, pointerActive = false;
-    let tick = 0;
-
-    stage.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('.three-mode-toggle')) return;
-      dragging = true;
-      lx = e.clientX;
-      ly = e.clientY;
-      stage.setPointerCapture?.(e.pointerId);
-    });
-    stage.addEventListener('pointermove', (e) => {
-      const rect = stage.getBoundingClientRect();
-      ptrX = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
-      ptrY = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1;
-      pointerActive = true;
-      if (dragging) {
-        dragYaw = Math.max(-1.3, Math.min(1.3, dragYaw + (e.clientX - lx) * 0.009));
-        dragPitch = Math.max(-0.45, Math.min(0.45, dragPitch + (e.clientY - ly) * 0.006));
-        lx = e.clientX;
-        ly = e.clientY;
-      }
-    });
-    stage.addEventListener('pointerleave', () => {
-      pointerActive = false;
-      dragging = false;
-    });
-    window.addEventListener('pointerup', () => { dragging = false; });
-
-    function hexToRgb(hex) {
-      const h = (hex || '#38bdf8').trim().replace('#', '');
-      if (h.length === 3) return [parseInt(h[0]+h[0],16), parseInt(h[1]+h[1],16), parseInt(h[2]+h[2],16)];
-      if (h.length === 6) return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
-      return [56, 189, 248];
-    }
-
-    function readThemeColors() {
+    function getAccentHex() {
       const cs = getComputedStyle(document.documentElement);
-      return {
-        a: hexToRgb(cs.getPropertyValue('--accent').trim() || '#38bdf8'),
-        b: hexToRgb(cs.getPropertyValue('--accent-bright').trim() || '#7dd3fc'),
-        c: hexToRgb(cs.getPropertyValue('--champagne').trim() || '#e2e8b0')
-      };
+      return (cs.getPropertyValue('--accent').trim() || '#38bdf8');
     }
 
-    function project(x, y, z, cosY, sinY, cosX, sinX, cx, cy, scale, fov) {
-      const x1 = x * cosY + z * sinY;
-      const z1 = -x * sinY + z * cosY;
-      const y2 = y * cosX - z1 * sinX;
-      const z2 = y * sinX + z1 * cosX;
-      const p = fov / (fov - z2);
-      return { sx: cx + x1 * scale * p, sy: cy + y2 * scale * p, z: z2, p };
+    function hexToRgba(hex, alpha) {
+      const clean = (hex || '#38bdf8').replace('#', '').trim();
+      const full = clean.length === 3
+        ? clean.split('').map((ch) => ch + ch).join('')
+        : clean;
+      if (!/^[0-9a-fA-F]{6}$/.test(full)) return `rgba(56, 189, 248, ${alpha})`;
+      const n = parseInt(full, 16);
+      const r = (n >> 16) & 255;
+      const g = (n >> 8) & 255;
+      const b = n & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
     }
 
-    function draw() {
+    function isLightTheme() {
+      const t = document.documentElement.getAttribute('data-theme') || '';
+      return t === 'light' || document.body.classList.contains('theme-light');
+    }
+
+    function drawBasketball(c, x, y, r, angle) {
+      const accent = getAccentHex();
+      c.save();
+      c.translate(x, y);
+      c.rotate(angle);
+
+      const grad = c.createRadialGradient(-r * 0.34, -r * 0.34, r * 0.12, 0, 0, r * 1.05);
+      grad.addColorStop(0, '#ffae52');
+      grad.addColorStop(0.55, '#eb6b1c');
+      grad.addColorStop(1, '#8c2d09');
+      c.fillStyle = grad;
+      c.beginPath();
+      c.arc(0, 0, r, 0, Math.PI * 2);
+      c.fill();
+
+      // Clip seams and subtle theme reflection inside ball
+      c.beginPath();
+      c.arc(0, 0, r, 0, Math.PI * 2);
+      c.clip();
+
+      // Soft theme-responsive ambient rim light (never overpowers orange)
+      const themeSheen = c.createRadialGradient(r * 0.48, r * 0.46, r * 0.05, r * 0.42, r * 0.42, r * 0.92);
+      themeSheen.addColorStop(0, hexToRgba(accent, 0.24));
+      themeSheen.addColorStop(0.6, hexToRgba(accent, 0.07));
+      themeSheen.addColorStop(1, hexToRgba(accent, 0));
+      c.fillStyle = themeSheen;
+      c.beginPath();
+      c.arc(0, 0, r, 0, Math.PI * 2);
+      c.fill();
+
+      c.strokeStyle = 'rgba(28, 13, 5, 0.78)';
+      c.lineWidth = Math.max(1.6, r * 0.068);
+      c.beginPath();
+      c.moveTo(-r, 0);
+      c.lineTo(r, 0);
+      c.stroke();
+      c.beginPath();
+      c.moveTo(0, -r);
+      c.lineTo(0, r);
+      c.stroke();
+      c.beginPath();
+      c.arc(-r * 0.78, 0, r * 0.78, -Math.PI * 0.45, Math.PI * 0.45);
+      c.stroke();
+      c.beginPath();
+      c.arc(r * 0.78, 0, r * 0.78, Math.PI * 0.55, Math.PI * 1.45);
+      c.stroke();
+
+      // Subtle glossy highlight
+      const spec = c.createRadialGradient(-r * 0.35, -r * 0.38, 1, -r * 0.35, -r * 0.38, r * 0.55);
+      spec.addColorStop(0, 'rgba(255,255,255,0.34)');
+      spec.addColorStop(1, 'rgba(255,255,255,0)');
+      c.fillStyle = spec;
+      c.beginPath();
+      c.arc(0, 0, r, 0, Math.PI * 2);
+      c.fill();
+      c.restore();
+
+      // Crisp outline with delicate theme-tinted rim glow
+      c.save();
+      c.strokeStyle = hexToRgba(accent, 0.32);
+      c.lineWidth = 1.6;
+      c.beginPath();
+      c.arc(x, y, r + 0.5, 0, Math.PI * 2);
+      c.stroke();
+      c.strokeStyle = 'rgba(20, 9, 3, 0.38)';
+      c.lineWidth = 1;
+      c.beginPath();
+      c.arc(x, y, r, 0, Math.PI * 2);
+      c.stroke();
+      c.restore();
+    }
+
+    // ── Idle Card Bouncing Ball State ──
+    let isVisible = true;
+    let idleRaf = 0;
+    let idleT = 0;
+    let idleBall = { x: 160, y: 120, r: 30, angle: 0 };
+
+    function getSharedBallRadius() {
+      const h = stage.clientHeight || 220;
+      return Math.max(24, Math.min(34, h * 0.16));
+    }
+
+    function clearIdleCourt() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = stage.clientWidth || 320;
-      const h = stage.clientHeight || 240;
+      const h = stage.clientHeight || 220;
       if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
         canvas.width = Math.round(w * dpr);
         canvas.height = Math.round(h * dpr);
@@ -391,182 +392,716 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
-      if (!state.motionPaused) tick += 0.02;
+      // Keep only the subtle empty court line while the ball is pulled out
+      const floorY = h - 28;
+      ctx.strokeStyle = 'rgba(255,255,255,0.09)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.16, floorY);
+      ctx.lineTo(w * 0.84, floorY);
+      ctx.stroke();
+    }
 
-      const autoYaw = Math.sin(tick * 0.72) * 0.32 + Math.sin(tick * 0.31) * 0.1;
-      const autoPitch = Math.sin(tick * 0.55) * 0.08;
-      if (!dragging) {
-        dragYaw *= 0.96;
-        dragPitch *= 0.96;
+    function drawIdle() {
+      if (overlay.classList.contains('open')) {
+        clearIdleCourt();
+        idleRaf = 0;
+        return;
       }
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = stage.clientWidth || 320;
+      const h = stage.clientHeight || 220;
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        canvas.style.width = `${w}px`;
+        canvas.style.height = `${h}px`;
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
 
-      const targetYaw = (pointerActive && !dragging) ? (autoYaw * 0.25 + ptrX * 0.52) : (autoYaw + dragYaw);
-      const targetPitch = (pointerActive && !dragging) ? (autoPitch * 0.25 + ptrY * 0.22) : (autoPitch + dragPitch);
-      curYaw += (targetYaw - curYaw) * 0.085;
-      curPitch += (targetPitch - curPitch) * 0.085;
+      if (!state.motionPaused) idleT += 0.048;
+      const r = getSharedBallRadius();
+      const floorY = h - 28;
+      const bounce = Math.abs(Math.sin(idleT));
+      const squash = bounce < 0.12 ? (1 - bounce * 0.9) : 0;
+      const bx = w * 0.5;
+      const by = floorY - r - bounce * Math.min(82, h * 0.44);
+      idleBall = { x: bx, y: by, r, angle: idleT * 0.35 };
 
-      const tc = readThemeColors();
-      const [ar, ag, ab] = tc.a;
-      const [br, bg, bb] = tc.b;
-      const [cr, cg, cb] = tc.c;
-
-      const cx = w * 0.5;
-      const cy = h * 0.53;
-      const scale = Math.min(w * 0.44, h * 0.48);
-      const fov = 3.2;
-      const breath = Math.sin(tick * 1.45) * 0.02;
-      const cosY = Math.cos(curYaw), sinY = Math.sin(curYaw);
-      const cosX = Math.cos(curPitch), sinX = Math.sin(curPitch);
-
-      // Clean soft ambient aura behind bust
-      const aura = ctx.createRadialGradient(cx, cy - 8, 6, cx, cy, scale * 1.25);
-      aura.addColorStop(0, `rgba(${br},${bg},${bb},0.22)`);
-      aura.addColorStop(0.55, `rgba(${ar},${ag},${ab},0.08)`);
-      aura.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = aura;
+      // Ambient court glow
+      const glow = ctx.createRadialGradient(bx, floorY, 6, bx, floorY, r * 3.4);
+      glow.addColorStop(0, 'rgba(235, 107, 28, 0.22)');
+      glow.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = glow;
       ctx.fillRect(0, 0, w, h);
 
-      // Tilted orbiting halo ring
-      ctx.beginPath();
-      const ringTilt = 0.34;
-      for (let i = 0; i <= ringPts.length; i++) {
-        const rp = ringPts[i % ringPts.length];
-        const ry = rp[1] + Math.sin(i * 0.14 + tick) * 0.02 + rp[2] * Math.sin(ringTilt);
-        const rz = rp[2] * Math.cos(ringTilt);
-        const pr = project(rp[0], ry, rz, Math.cos(tick * 0.35), Math.sin(tick * 0.35), cosX * 0.4, sinX * 0.4, cx, cy, scale, fov);
-        if (i === 0) ctx.moveTo(pr.sx, pr.sy);
-        else ctx.lineTo(pr.sx, pr.sy);
-      }
-      ctx.strokeStyle = `rgba(${cr},${cg},${cb},0.32)`;
-      ctx.lineWidth = 1.1;
-      ctx.stroke();
-
-      // Floating cyber dust
-      for (let i = 0; i < sparks.length; i++) {
-        const sp = sparks[i];
-        const ang = sp.a + tick * 0.28;
-        const pr = project(Math.cos(ang) * sp.r, sp.y + breath, Math.sin(ang) * 0.65, 1, 0, 0, 0, cx, cy, scale, fov);
-        ctx.fillStyle = `rgba(${br},${bg},${bb},${0.22 + (pr.z + 1) * 0.15})`;
-        ctx.beginPath();
-        ctx.arc(pr.sx, pr.sy, sp.s, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Project grid vertices
-      const projGrid = grid.map((row) =>
-        row.map((pt) => project(pt[0], pt[1] + breath, pt[2], cosY, sinY, cosX, sinX, cx, cy, scale, fov))
-      );
-
-      if (renderMode === 'mesh') {
-        // Horizontal latitude contour rings
-        ctx.lineWidth = 1.05;
-        for (let r = 0; r < rows; r++) {
-          ctx.beginPath();
-          for (let c = 0; c <= cols; c++) {
-            const p = projGrid[r][c % cols];
-            if (c === 0) ctx.moveTo(p.sx, p.sy);
-            else ctx.lineTo(p.sx, p.sy);
-          }
-          const rowFront = Math.max(0.14, 0.42 - Math.abs(r - 7) * 0.015);
-          ctx.strokeStyle = (r === 5 || r === 6)
-            ? `rgba(${br},${bg},${bb},${rowFront + 0.18})`
-            : `rgba(${ar},${ag},${ab},${rowFront})`;
-          ctx.stroke();
-        }
-        // Vertical meridian lines (every 2nd column for crisp futuristic look)
-        ctx.lineWidth = 0.85;
-        for (let c = 0; c < cols; c += 2) {
-          ctx.beginPath();
-          for (let r = 0; r < rows; r++) {
-            const p = projGrid[r][c];
-            if (r === 0) ctx.moveTo(p.sx, p.sy);
-            else ctx.lineTo(p.sx, p.sy);
-          }
-          const isCenter = (c === 0);
-          ctx.strokeStyle = isCenter ? `rgba(${br},${bg},${bb},0.55)` : `rgba(${ar},${ag},${ab},0.26)`;
-          ctx.stroke();
-        }
-        // Crisp glowing front vertices
-        for (let r = 0; r < rows; r++) {
-          for (let c = 0; c < cols; c += 2) {
-            const p = projGrid[r][c];
-            if (p.z < -0.15) continue;
-            const alpha = Math.min(0.9, 0.25 + (p.z + 0.3) * 0.58);
-            ctx.fillStyle = `rgba(${br},${bg},${bb},${alpha})`;
-            ctx.beginPath();
-            ctx.arc(p.sx, p.sy, 1.35, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-      } else {
-        // CODE mode: clean monospace glyphs wrapping the sculpted 3D human bust
-        ctx.font = `700 ${Math.max(8, Math.round(scale * 0.085))}px "Share Tech Mono", monospace`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        for (let r = 0; r < rows; r++) {
-          for (let c = 0; c < cols; c++) {
-            const p = projGrid[r][c];
-            if (p.z < -0.2) continue;
-            const alpha = Math.max(0.18, Math.min(0.95, 0.24 + (p.z + 0.35) * 0.68));
-            const ch = codeChars[(r * 3 + c + Math.floor(tick * 1.6)) % codeChars.length];
-            ctx.fillStyle = (p.z > 0.28) ? `rgba(${br},${bg},${bb},${alpha})` : `rgba(${ar},${ag},${ab},${alpha * 0.85})`;
-            ctx.fillText(ch, p.sx, p.sy);
-          }
-        }
-      }
-
-      // Expressive blinking luminous cyber eyes tracking cursor
-      const blinkCycle = tick % 5.2;
-      const eyeOpen = (blinkCycle > 4.92 && blinkCycle < 5.12) ? 0.14 : 1.0;
-      const lookX = Math.max(-0.025, Math.min(0.025, ptrX * 0.022));
-      const lookY = Math.max(-0.015, Math.min(0.015, ptrY * 0.014));
-      if (cosY > -0.2) {
-        const eyes = [
-          { x: -0.175 + lookX, y: -0.19 + lookY + breath, z: 0.49 },
-          { x:  0.175 + lookX, y: -0.19 + lookY + breath, z: 0.49 }
-        ];
-        eyes.forEach((ey) => {
-          const ep = project(ey.x, ey.y, ey.z, cosY, sinY, cosX, sinX, cx, cy, scale, fov);
-          if (ep.z < 0.05) return;
-          const ew = Math.max(6, scale * 0.105 * ep.p * 0.72);
-          const eh = Math.max(1.5, ew * 0.34 * eyeOpen);
-          // Glow
-          ctx.save();
-          ctx.shadowColor = `rgba(${br},${bg},${bb},0.95)`;
-          ctx.shadowBlur = 14;
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath();
-          ctx.ellipse(ep.sx, ep.sy, ew, eh, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-          // Iris ring
-          if (eyeOpen > 0.4) {
-            ctx.fillStyle = `rgba(${ar},${ag},${ab},0.95)`;
-            ctx.beginPath();
-            ctx.arc(ep.sx, ep.sy, Math.max(2, eh * 0.72), 0, Math.PI * 2);
-            ctx.fill();
-          }
-        });
-      }
-
-      // Subtle holographic base ring under shoulders
-      ctx.save();
-      ctx.strokeStyle = `rgba(${ar},${ag},${ab},0.3)`;
+      // Court line
+      ctx.strokeStyle = 'rgba(255,255,255,0.09)';
       ctx.lineWidth = 1;
-      ctx.setLineDash([4, 6]);
       ctx.beginPath();
-      ctx.ellipse(cx, h - 14, scale * 0.84, 9, 0, 0, Math.PI * 2);
+      ctx.moveTo(w * 0.16, floorY);
+      ctx.lineTo(w * 0.84, floorY);
       ctx.stroke();
+
+      // Dynamic shadow
+      const shW = r * (0.55 + (1 - bounce) * 0.55);
+      const shA = 0.18 + (1 - bounce) * 0.34;
+      ctx.fillStyle = `rgba(0, 0, 0, ${shA.toFixed(2)})`;
+      ctx.beginPath();
+      ctx.ellipse(bx, floorY + 2, shW, 6.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      ctx.translate(bx, by);
+      ctx.scale(1 + squash * 0.12, 1 - squash * 0.12);
+      drawBasketball(ctx, 0, 0, r, idleBall.angle);
       ctx.restore();
 
-      if (isVisible) {
-        rafId = requestAnimationFrame(draw);
-      } else {
-        rafId = 0;
+      if (isVisible) idleRaf = requestAnimationFrame(drawIdle);
+      else idleRaf = 0;
+    }
+
+    // ── Fullscreen Light-Blur Overlay Arena State ──
+    let arenaOpen = false;
+    let arenaRaf = 0;
+    let roundIdx = 0;
+    let phase = 'idle'; // 'idle' | 'drag' | 'fly' | 'parked'
+    let hoopSide = 'right'; // 'right' | 'left'
+    let hoop = { x: 0, y: 0, targetX: 0, targetY: 0, rimW: 124, boardX: 0, boardTop: 0, boardBot: 0, enter: 0, netSwing: 0 };
+    let ball = { x: 0, y: 0, vx: 0, vy: 0, r: 30, angle: 0, spin: 0, prevY: 0, scored: false };
+    let parkPos = { x: 0, y: 0 };
+    let dragSamples = []; // [{ x, y, t }]
+    let particles = [];
+    let hoopResetTimer = null;
+
+    const GRAVITY = 0.48;
+    const MAX_THROW_SPEED = 28;
+    const FLOOR_PAD = 20;
+
+    function getParkSpot() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      return {
+        x: w * 0.5,
+        y: Math.min(h - 90, h * 0.72)
+      };
+    }
+
+    function placeHoop(nextRound = false) {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const mobile = w < 640;
+      // Match overlay ball size exactly to the card ball size
+      const ballR = idleBall.r || getSharedBallRadius();
+      ball.r = ballR;
+      const rimW = Math.max(mobile ? 98 : 126, Math.round(ballR * 3.9));
+      if (nextRound) {
+        hoopSide = (roundIdx % 2 === 0) ? 'right' : 'left';
+      }
+      const marginX = mobile ? Math.max(76, rimW * 0.72) : Math.max(132, rimW * 0.95);
+      const targetX = hoopSide === 'right' ? w - marginX : marginX;
+      const heightOffset = ((roundIdx % 3) - 1) * (mobile ? 24 : 38);
+      const targetY = Math.max(130, Math.min(h * 0.56, h * (mobile ? 0.34 : 0.36) + heightOffset));
+      hoop = {
+        x: targetX,
+        y: targetY,
+        targetX,
+        targetY,
+        rimW,
+        boardX: hoopSide === 'right' ? targetX + rimW * 0.54 : targetX - rimW * 0.54,
+        boardTop: targetY - 74,
+        boardBot: targetY + 28,
+        enter: nextRound ? 0 : 1,
+        netSwing: 0
+      };
+      parkPos = getParkSpot();
+    }
+
+    function showBanner(title, sub) {
+      bannerTitle.textContent = title;
+      bannerSub.textContent = sub;
+      banner.classList.remove('is-miss');
+      banner.classList.add('is-show');
+    }
+    function hideBanner() {
+      banner.classList.remove('is-show', 'is-miss');
+    }
+
+    function spawnConfetti(x, y) {
+      const accent = getAccentHex();
+      const colors = [accent, '#22c55e', '#facc15', '#fb923c', '#f472b6', '#ffffff'];
+      for (let i = 0; i < 46; i++) {
+        const a = -Math.PI * 0.08 - Math.random() * Math.PI * 0.84;
+        const spd = 4 + Math.random() * 8;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(a) * spd + (Math.random() - 0.5) * 3.5,
+          vy: Math.sin(a) * spd - 2.2,
+          size: 4 + Math.random() * 5.5,
+          color: colors[i % colors.length],
+          life: 1,
+          rot: Math.random() * Math.PI
+        });
       }
     }
-    let isVisible = true, rafId = 0;
-    const startLoop = () => { if (!rafId && isVisible) rafId = requestAnimationFrame(draw); };
+
+    function recordSample(x, y) {
+      const now = performance.now();
+      dragSamples.push({ x, y, t: now });
+      while (dragSamples.length > 8 || (dragSamples.length > 2 && now - dragSamples[0].t > 120)) {
+        dragSamples.shift();
+      }
+    }
+
+    function startDrag(x, y) {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      phase = 'drag';
+      ball.x = Math.max(ball.r, Math.min(w - ball.r, x));
+      ball.y = Math.max(ball.r, Math.min(h - FLOOR_PAD - ball.r, y));
+      ball.prevY = ball.y;
+      ball.vx = 0;
+      ball.vy = 0;
+      ball.spin = 0;
+      ball.scored = false;
+      dragSamples = [];
+      recordSample(ball.x, ball.y);
+      overlay.style.cursor = 'grabbing';
+    }
+
+    function releaseDrag() {
+      if (phase !== 'drag') return;
+      overlay.style.cursor = 'grab';
+      const now = performance.now();
+      let vx = 0;
+      let vy = 0;
+
+      if (dragSamples.length >= 2) {
+        const last = dragSamples[dragSamples.length - 1];
+        const ageSinceLastMove = now - last.t;
+        if (ageSinceLastMove < 95) {
+          const first = dragSamples[0];
+          const dt = Math.max(16, last.t - first.t);
+          // Scale px/ms into px/frame (~16.67ms)
+          vx = ((last.x - first.x) / dt) * 16.67 * 1.08;
+          vy = ((last.y - first.y) / dt) * 16.67 * 1.08;
+          const mag = Math.hypot(vx, vy);
+          if (mag > MAX_THROW_SPEED) {
+            vx = (vx / mag) * MAX_THROW_SPEED;
+            vy = (vy / mag) * MAX_THROW_SPEED;
+          }
+          // Tiny nudge becomes a clean straight drop
+          if (mag < 1.8) {
+            vx *= 0.25;
+            vy = 0;
+          }
+        }
+      }
+
+      ball.vx = vx;
+      ball.vy = vy;
+      ball.spin = Math.max(-0.22, Math.min(0.22, vx * 0.015));
+      ball.prevY = ball.y;
+      phase = 'fly';
+    }
+
+    function openArena(e) {
+      if (arenaOpen) return;
+      arenaOpen = true;
+      clearTimeout(hoopResetTimer);
+      hideBanner();
+      particles = [];
+
+      // Pop the ball straight out of its exact screen position inside the card
+      const rect = canvas.getBoundingClientRect();
+      const startX = rect.left + idleBall.x;
+      const startY = rect.top + idleBall.y;
+
+      placeHoop(true);
+      ball.r = idleBall.r || getSharedBallRadius();
+      ball.angle = idleBall.angle;
+      ball.scored = false;
+
+      // Immediately erase the ball from inside the card
+      clearIdleCourt();
+      if (idleRaf) { cancelAnimationFrame(idleRaf); idleRaf = 0; }
+
+      const pointerX = (e && typeof e.clientX === 'number') ? e.clientX : startX;
+      const pointerY = (e && typeof e.clientY === 'number') ? e.clientY : startY;
+      startDrag(pointerX, pointerY);
+      // Seed visual position directly from the card coordinates
+      ball.x = startX;
+      ball.y = startY;
+      dragSamples = [];
+      recordSample(pointerX, pointerY);
+
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      if (!arenaRaf) arenaRaf = requestAnimationFrame(drawArena);
+    }
+
+    function closeArena() {
+      if (!arenaOpen) return;
+      arenaOpen = false;
+      phase = 'idle';
+      clearTimeout(hoopResetTimer);
+      hideBanner();
+      overlay.classList.remove('open');
+      overlay.style.cursor = '';
+      document.body.style.overflow = '';
+      if (arenaRaf) { cancelAnimationFrame(arenaRaf); arenaRaf = 0; }
+      if (isVisible && !idleRaf) idleRaf = requestAnimationFrame(drawIdle);
+    }
+
+    function scheduleNextHoop() {
+      clearTimeout(hoopResetTimer);
+      hoopResetTimer = setTimeout(() => {
+        hideBanner();
+        if (!arenaOpen) return;
+        roundIdx += 1;
+        placeHoop(true);
+        ball.scored = false;
+      }, 1350);
+    }
+
+    function drawHoop(c) {
+      const slideOffset = (1 - hoop.enter) * (hoopSide === 'right' ? 190 : -190);
+      const hx = hoop.x + slideOffset;
+      const hy = hoop.y;
+      const bx = hoop.boardX + slideOffset;
+      const leftRim = hx - hoop.rimW / 2;
+      const rightRim = hx + hoop.rimW / 2;
+      const accent = getAccentHex();
+      const light = isLightTheme();
+
+      // Drop-zone glow when player holds the ball directly above the hoop
+      const isDirectlyAbove = phase === 'drag' && ball.y < hy - 8 && Math.abs(ball.x - hx) < hoop.rimW * 0.56;
+      if (isDirectlyAbove) {
+        c.save();
+        const dropGrad = c.createRadialGradient(hx, hy, 8, hx, hy, hoop.rimW * 0.72);
+        dropGrad.addColorStop(0, 'rgba(34, 197, 94, 0.34)');
+        dropGrad.addColorStop(1, 'rgba(34, 197, 94, 0)');
+        c.fillStyle = dropGrad;
+        c.beginPath();
+        c.ellipse(hx, hy, hoop.rimW * 0.68, 34, 0, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+      }
+
+      // Backboard (clean tempered-glass style matching theme)
+      c.save();
+      const boardH = hoop.boardBot - hoop.boardTop;
+      const bw = 12;
+      c.fillStyle = light ? 'rgba(248, 250, 252, 0.96)' : 'rgba(15, 23, 42, 0.78)';
+      c.strokeStyle = isDirectlyAbove ? '#22c55e' : accent;
+      c.lineWidth = 3;
+      c.beginPath();
+      if (c.roundRect) {
+        c.roundRect(bx - bw / 2, hoop.boardTop, bw, boardH, 5);
+      } else {
+        c.rect(bx - bw / 2, hoop.boardTop, bw, boardH);
+      }
+      c.fill();
+      c.stroke();
+
+      // Inner accent edge strip on backboard
+      c.fillStyle = hexToRgba(isDirectlyAbove ? '#22c55e' : accent, 0.55);
+      const innerX = hoopSide === 'right' ? bx - bw / 2 + 1.5 : bx + bw / 2 - 4;
+      c.fillRect(innerX, hoop.boardTop + 14, 2.5, boardH - 28);
+
+      // Steel mounting bracket arm & collar
+      c.strokeStyle = light ? 'rgba(71, 85, 105, 0.85)' : 'rgba(148, 163, 184, 0.82)';
+      c.lineWidth = 5.5;
+      c.lineCap = 'round';
+      c.beginPath();
+      c.moveTo(bx, hy + 1);
+      c.lineTo(hoopSide === 'right' ? rightRim : leftRim, hy + 1);
+      c.stroke();
+
+      // ── Standard Diamond-Weave Basketball Net ──
+      const netH = 68;
+      const cols = 7; // 7 diamonds across the rim
+      const rows = 4; // 4 stacked braided diamond tiers
+      const topHalf = hoop.rimW * 0.47;
+      const botHalf = hoop.rimW * 0.28;
+      const swing = hoop.netSwing;
+
+      // Build staggered knot rows (realistic tapered bell silhouette)
+      const netRows = [];
+      for (let r = 0; r <= rows; r++) {
+        const f = r / rows;
+        // Slight bell curve taper (wider near top, cinched near bottom)
+        const halfW = topHalf + (botHalf - topHalf) * Math.pow(f, 0.78);
+        const rowY = hy + 4 + netH * f;
+        const rowSwing = swing * Math.pow(f, 1.38);
+        const count = cols + (r % 2 === 0 ? 1 : 0);
+        const pts = [];
+        for (let i = 0; i < count; i++) {
+          let t;
+          if (r % 2 === 0) {
+            t = i / cols;
+          } else {
+            t = (i + 0.5) / cols;
+          }
+          pts.push({
+            x: hx - halfW + halfW * 2 * t + rowSwing,
+            y: rowY
+          });
+        }
+        netRows.push(pts);
+      }
+
+      // Soft back-layer net depth shadow
+      const backCord = light ? 'rgba(51, 65, 85, 0.26)' : 'rgba(148, 163, 184, 0.34)';
+      const mainCord = light ? 'rgba(30, 41, 59, 0.88)' : 'rgba(248, 250, 252, 0.92)';
+      const accentCord = hexToRgba(isDirectlyAbove ? '#22c55e' : accent, light ? 0.55 : 0.48);
+
+      c.lineJoin = 'round';
+      c.lineCap = 'round';
+
+      // Back translucent depth ellipse slightly offset for 3D net volume
+      c.strokeStyle = backCord;
+      c.lineWidth = 1.6;
+      for (let r = 0; r < rows; r++) {
+        const cur = netRows[r];
+        const nxt = netRows[r + 1];
+        c.beginPath();
+        for (let i = 0; i < cur.length; i++) {
+          const p = cur[i];
+          if (r % 2 === 0) {
+            if (i < nxt.length) { c.moveTo(p.x, p.y - 1); c.lineTo(nxt[i].x, nxt[i].y - 1); }
+            if (i - 1 >= 0) { c.moveTo(p.x, p.y - 1); c.lineTo(nxt[i - 1].x, nxt[i - 1].y - 1); }
+          } else {
+            c.moveTo(p.x, p.y - 1);
+            c.lineTo(nxt[i].x, nxt[i].y - 1);
+            c.moveTo(p.x, p.y - 1);
+            c.lineTo(nxt[i + 1].x, nxt[i + 1].y - 1);
+          }
+        }
+        c.stroke();
+      }
+
+      // Main foreground diamond-weave braided cords
+      c.strokeStyle = mainCord;
+      c.lineWidth = 2.05;
+      for (let r = 0; r < rows; r++) {
+        const cur = netRows[r];
+        const nxt = netRows[r + 1];
+        c.beginPath();
+        for (let i = 0; i < cur.length; i++) {
+          const p = cur[i];
+          if (r % 2 === 0) {
+            if (i < nxt.length) {
+              const q = nxt[i];
+              c.moveTo(p.x, p.y);
+              c.quadraticCurveTo((p.x + q.x) * 0.5 + swing * 0.04, (p.y + q.y) * 0.5 + 1.4, q.x, q.y);
+            }
+            if (i - 1 >= 0) {
+              const q = nxt[i - 1];
+              c.moveTo(p.x, p.y);
+              c.quadraticCurveTo((p.x + q.x) * 0.5 + swing * 0.04, (p.y + q.y) * 0.5 + 1.4, q.x, q.y);
+            }
+          } else {
+            const q1 = nxt[i];
+            const q2 = nxt[i + 1];
+            c.moveTo(p.x, p.y);
+            c.quadraticCurveTo((p.x + q1.x) * 0.5 + swing * 0.04, (p.y + q1.y) * 0.5 + 1.4, q1.x, q1.y);
+            c.moveTo(p.x, p.y);
+            c.quadraticCurveTo((p.x + q2.x) * 0.5 + swing * 0.04, (p.y + q2.y) * 0.5 + 1.4, q2.x, q2.y);
+          }
+        }
+        c.stroke();
+      }
+
+      // Top rim hook loops attaching net to rim + subtle theme knot sheen
+      for (let i = 0; i < netRows[0].length; i++) {
+        const p = netRows[0][i];
+        c.strokeStyle = i % 2 === 0 ? accentCord : mainCord;
+        c.lineWidth = 1.9;
+        c.beginPath();
+        c.arc(p.x, hy + 2.5, 2.6, 0, Math.PI);
+        c.stroke();
+      }
+
+      // Subtle knot dots on interior mesh intersections
+      c.fillStyle = accentCord;
+      for (let r = 1; r < rows; r++) {
+        for (let i = 0; i < netRows[r].length; i++) {
+          const p = netRows[r][i];
+          c.beginPath();
+          c.arc(p.x, p.y, 1.45, 0, Math.PI * 2);
+          c.fill();
+        }
+      }
+
+      // Bottom open loop scallops
+      c.strokeStyle = accentCord;
+      c.lineWidth = 1.65;
+      const bottomRow = netRows[rows];
+      c.beginPath();
+      for (let i = 0; i < bottomRow.length - 1; i++) {
+        const a = bottomRow[i];
+        const b = bottomRow[i + 1];
+        c.moveTo(a.x, a.y);
+        c.quadraticCurveTo((a.x + b.x) * 0.5, a.y + 4.5, b.x, b.y);
+      }
+      c.stroke();
+
+      // 3D-shaded orange steel rim bar
+      const rimColor = isDirectlyAbove ? '#22c55e' : '#ff6b1a';
+      c.strokeStyle = 'rgba(124, 45, 18, 0.55)';
+      c.lineWidth = 8.5;
+      c.lineCap = 'round';
+      c.beginPath();
+      c.moveTo(leftRim, hy + 1.2);
+      c.lineTo(rightRim, hy + 1.2);
+      c.stroke();
+
+      c.strokeStyle = rimColor;
+      c.lineWidth = 6.5;
+      c.beginPath();
+      c.moveTo(leftRim, hy);
+      c.lineTo(rightRim, hy);
+      c.stroke();
+
+      // Specular rim highlight line
+      c.strokeStyle = 'rgba(255, 255, 255, 0.42)';
+      c.lineWidth = 1.6;
+      c.beginPath();
+      c.moveTo(leftRim + 4, hy - 1.7);
+      c.lineTo(rightRim - 4, hy - 1.7);
+      c.stroke();
+
+      // Subtle theme-tinted rim ring end caps
+      c.fillStyle = isDirectlyAbove ? '#22c55e' : accent;
+      c.beginPath();
+      c.arc(leftRim, hy, 2.2, 0, Math.PI * 2);
+      c.arc(rightRim, hy, 2.2, 0, Math.PI * 2);
+      c.fill();
+      c.restore();
+    }
+
+    function stepPhysics(w, h) {
+      hoop.enter += (1 - hoop.enter) * 0.14;
+      hoop.netSwing *= 0.88;
+
+      if (phase === 'parked') {
+        // Smoothly glide and rest at the fixed ready spot after scoring
+        ball.x += (parkPos.x - ball.x) * 0.11;
+        ball.y += (parkPos.y - ball.y) * 0.11;
+        ball.vx = 0;
+        ball.vy = 0;
+        ball.spin *= 0.85;
+        ball.angle += ball.spin;
+      } else if (phase === 'fly') {
+        ball.prevY = ball.y;
+        ball.vy += GRAVITY;
+
+        // Gentle funnel assist when ball falls downward near the rim opening
+        if (!ball.scored && ball.vy > 0 && ball.y > hoop.y - 46 && ball.y < hoop.y + 10) {
+          const dxCenter = hoop.x - ball.x;
+          if (Math.abs(dxCenter) < hoop.rimW * 0.44) {
+            ball.vx += dxCenter * 0.018;
+          }
+        }
+
+        ball.x += ball.vx;
+        ball.y += ball.vy;
+        ball.angle += ball.spin;
+
+        // Backboard collision
+        const bx = hoop.boardX;
+        if (ball.y > hoop.boardTop - ball.r * 0.35 && ball.y < hoop.boardBot + ball.r * 0.35) {
+          if (Math.abs(ball.x - bx) < ball.r + 5) {
+            ball.x = ball.x < bx ? bx - ball.r - 5 : bx + ball.r + 5;
+            ball.vx *= -0.62;
+            ball.spin *= 0.7;
+          }
+        }
+
+        // Forgiving rim edge bounces
+        const leftRim = { x: hoop.x - hoop.rimW / 2, y: hoop.y };
+        const rightRim = { x: hoop.x + hoop.rimW / 2, y: hoop.y };
+        [leftRim, rightRim].forEach((pt) => {
+          const dx = ball.x - pt.x;
+          const dy = ball.y - pt.y;
+          const dist = Math.hypot(dx, dy);
+          const minDist = ball.r + 3;
+          if (dist < minDist && dist > 0.01) {
+            const nx = dx / dist;
+            const ny = dy / dist;
+            ball.x = pt.x + nx * minDist;
+            ball.y = pt.y + ny * minDist;
+            const dot = ball.vx * nx + ball.vy * ny;
+            if (dot < 0) {
+              ball.vx = (ball.vx - 1.5 * dot * nx) * 0.68;
+              ball.vy = (ball.vy - 1.5 * dot * ny) * 0.68;
+              hoop.netSwing += nx * 3.5;
+            }
+          }
+        });
+
+        // Score check (ball passing downward through generous rim opening)
+        if (!ball.scored && ball.vy > 0 && ball.prevY < hoop.y + 6 && ball.y >= hoop.y) {
+          if (Math.abs(ball.x - hoop.x) < hoop.rimW * 0.46) {
+            ball.scored = true;
+            ball.vx *= 0.3;
+            ball.vy *= 0.62;
+            hoop.netSwing = (ball.x >= hoop.x ? 22 : -22);
+            score += 1;
+            if (score > best) {
+              best = score;
+              try { localStorage.setItem('omar_bball_best', String(best)); } catch (e) { /* ignore */ }
+            }
+            syncScore();
+            spawnConfetti(hoop.x, hoop.y + 12);
+            const msgs = ['Swish! 🎉', 'Nothing But Net! 🎉', 'Nice Shot! 🎉', 'Buckets! 🎉'];
+            showBanner(msgs[score % msgs.length], `Score: ${score} · Best: ${best}`);
+            scheduleNextHoop();
+          }
+        }
+
+        // After scoring and passing through the net, park the ball at the fixed resting spot
+        if (ball.scored && ball.y >= hoop.y + 52) {
+          parkPos = getParkSpot();
+          ball.vx = 0;
+          ball.vy = 0;
+          phase = 'parked';
+        }
+
+        // Side walls & ceiling containment
+        if (ball.x - ball.r < 0) { ball.x = ball.r; ball.vx *= -0.72; }
+        if (ball.x + ball.r > w) { ball.x = w - ball.r; ball.vx *= -0.72; }
+        if (ball.y - ball.r < 0) { ball.y = ball.r; ball.vy *= -0.6; }
+
+        // If NOT scored, let the ball fall straight down off the bottom and close back to normal
+        if (!ball.scored && ball.y - ball.r > h + 24) {
+          closeArena();
+          return;
+        }
+      }
+
+      // Update confetti
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.vy += 0.22;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += 0.14;
+        p.life -= 0.016;
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+    }
+
+    function drawArena() {
+      if (!arenaOpen) { arenaRaf = 0; return; }
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      if (arenaCanvas.width !== Math.round(w * dpr) || arenaCanvas.height !== Math.round(h * dpr)) {
+        arenaCanvas.width = Math.round(w * dpr);
+        arenaCanvas.height = Math.round(h * dpr);
+      }
+      actx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      actx.clearRect(0, 0, w, h);
+
+      stepPhysics(w, h);
+      if (!arenaOpen) return;
+
+      drawHoop(actx);
+
+      // Subtle resting spot ring when parked after a basket
+      if (phase === 'parked') {
+        const accent = getAccentHex();
+        actx.save();
+        actx.strokeStyle = accent;
+        actx.globalAlpha = 0.45;
+        actx.lineWidth = 2;
+        actx.beginPath();
+        actx.ellipse(ball.x, ball.y + ball.r + 6, ball.r * 0.9, 6.5, 0, 0, Math.PI * 2);
+        actx.stroke();
+        actx.restore();
+      } else {
+        // Light shadow while dragging or flying
+        const distFloor = Math.max(0, (h - FLOOR_PAD) - (ball.y + ball.r));
+        const sScale = Math.max(0.18, 1 - distFloor / 560);
+        actx.fillStyle = `rgba(0,0,0,${(0.24 * sScale).toFixed(2)})`;
+        actx.beginPath();
+        actx.ellipse(ball.x, h - FLOOR_PAD + 2, ball.r * 0.88 * sScale, 6 * sScale, 0, 0, Math.PI * 2);
+        actx.fill();
+      }
+
+      drawBasketball(actx, ball.x, ball.y, ball.r, ball.angle);
+
+      // Confetti burst
+      particles.forEach((p) => {
+        actx.save();
+        actx.globalAlpha = Math.max(0, p.life);
+        actx.translate(p.x, p.y);
+        actx.rotate(p.rot);
+        actx.fillStyle = p.color;
+        actx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        actx.restore();
+      });
+
+      arenaRaf = requestAnimationFrame(drawArena);
+    }
+
+    // ── Pointer & Touch Events (1:1 Direct Grab & Drag) ──
+    stage.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      openArena(e);
+    });
+
+    overlay.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('#bball-close-btn')) return;
+      e.preventDefault();
+      const dist = Math.hypot(e.clientX - ball.x, e.clientY - ball.y);
+      // Re-grab immediately if clicking on/near the ball or when parked/resting
+      if (dist <= ball.r * 2.8 || phase === 'parked' || phase === 'idle') {
+        startDrag(e.clientX, e.clientY);
+      }
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!arenaOpen || phase !== 'drag') return;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const nx = Math.max(ball.r, Math.min(w - ball.r, e.clientX));
+      const ny = Math.max(ball.r, Math.min(h - FLOOR_PAD - ball.r, e.clientY));
+      const dx = nx - ball.x;
+      ball.prevY = ball.y;
+      ball.x = nx;
+      ball.y = ny;
+      ball.angle += dx * 0.025;
+      recordSample(nx, ny);
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (!arenaOpen || phase !== 'drag') return;
+      releaseDrag();
+    });
+
+    window.addEventListener('pointercancel', () => {
+      if (!arenaOpen || phase !== 'drag') return;
+      releaseDrag();
+    });
+
+    closeBtn.addEventListener('click', closeArena);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && arenaOpen) closeArena();
+    });
+    window.addEventListener('resize', () => {
+      if (arenaOpen) {
+        placeHoop(false);
+        ball.x = Math.min(ball.x, window.innerWidth - ball.r);
+        ball.y = Math.min(ball.y, window.innerHeight - FLOOR_PAD - ball.r);
+      }
+    });
+
+    const startLoop = () => { if (!idleRaf && isVisible && !arenaOpen) idleRaf = requestAnimationFrame(drawIdle); };
     if ('IntersectionObserver' in window) {
       const obs = new IntersectionObserver((entries) => {
         isVisible = Boolean(entries[0] && entries[0].isIntersecting);
@@ -2026,6 +2561,7 @@
             turnstileWidgetId = window.turnstile.render(mount, {
               sitekey: siteKey,
               theme: mode,
+              size: 'flexible',
               retry: 'auto',
               'retry-interval': 2500,
               'refresh-expired': 'auto',

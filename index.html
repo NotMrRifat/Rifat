@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="assets/css/style.css?v=14.9"/>
+  <link rel="stylesheet" href="assets/css/style.css?v=15.4"/>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Omar Faruk · Rifat Hassan">
   <meta property="og:title" content="Omar Faruk (Rifat Hassan) — Full-Stack Developer &amp; AI Automation Engineer">
@@ -30,7 +30,7 @@
   <meta name="twitter:title" content="Omar Faruk (Rifat Hassan) — Full-Stack Developer &amp; AI Automation Engineer">
   <meta name="twitter:description" content="Omar Faruk Miah, known as Rifat Hassan, builds web applications, interactive 3D experiences, Telegram bots, free browser tools, and AI automation pipelines in Bangladesh.">
   <meta name="twitter:image" content="https://omarfaruk.dev.bd/assets/images/og-preview.jpg">
-  <script src="assets/js/layout.js?v=14.4"></script>
+  <script src="assets/js/layout.js?v=15.4"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Omar Faruk Miah", "alternateName": "Rifat Hassan", "url": "https://omarfaruk.dev.bd/", "image": "https://omarfaruk.dev.bd/assets/images/og-preview.jpg", "jobTitle": "Full-Stack Developer & AI Automation Engineer", "address": {"@type": "PostalAddress", "addressLocality": "Tongi, Gazipur", "addressCountry": "BD"}, "sameAs": ["https://github.com/NotMrRifat", "https://www.linkedin.com/in/NotMrRifat", "https://www.facebook.com/NotMrRifat", "https://t.me/NotMrRifat", "https://techytuki.com/"]}</script>
 </head>
 <body id="top">
@@ -267,19 +267,20 @@
         <p class="section-sub">Interact directly with live demos — real 3D geometry, toggleable HTML/CSS code, a contrasting light UI card, zero-scroll n8n flow, and an in-built AI assistant that knows my full profile.</p>
 
         <div class="proof-grid">
-          <!-- Card 1: Live 3D Cyber-Human Head Bust (Mesh & Code) -->
-          <article class="proof-card span-7">
+          <!-- Card 1: Interactive Basketball Mini-Game -->
+          <article class="proof-card span-7 bball-card">
             <div>
-              <span class="proof-badge">3D &amp; Code Avatar</span>
-              <h3 style="margin-top:12px">Interactive 3D hologram built in pure code.</h3>
-              <p style="margin-top:6px">A real-time sculpted 3D human cyber-bust with cursor-tracking blinking eyes — switch between glowing wireframe mesh and live code glyphs.</p>
+              <span class="proof-badge">Interactive Physics</span>
+              <h3 style="margin-top:12px">Grab, drag &amp; dunk the basketball.</h3>
+              <p style="margin-top:6px">Click or hold the ball to pull it right off the card — move it freely, drop it straight into the hoop, or flick-throw it to score.</p>
             </div>
-            <div class="three-stage" id="three-proof-stage">
-              <div class="three-mode-toggle" id="three-mode-toggle" role="group" aria-label="3D avatar render mode">
-                <button type="button" class="active" data-p3d-mode="mesh">Mesh</button>
-                <button type="button" data-p3d-mode="code">Code</button>
+            <div class="three-stage bball-stage" id="three-proof-stage">
+              <div class="bball-score-pill" id="bball-score-pill">
+                <span>SCORE <strong id="bball-score">0</strong></span>
+                <span class="bball-sep">&middot;</span>
+                <span>BEST <strong id="bball-best">0</strong></span>
               </div>
-              <div class="three-hint">Move cursor or drag</div>
+              <div class="three-hint" id="bball-hint">Grab &amp; drag the ball</div>
             </div>
           </article>
 
@@ -748,6 +749,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="assets/js/portfolio-data.js?v=14.8" defer></script>
-  <script src="assets/js/script.js?v=14.9" defer></script>
+  <script src="assets/js/script.js?v=15.4" defer></script>
 </body>
 </html>

@@ -55,18 +55,51 @@
       { label: 'Business', link: 'business.html',                      active: page === 'business.html' }
     ];
 
-    const mobileItems = [
-      { label: 'Home',             link: isHome ? '#top' : 'index.html', active: isHome },
-      { label: 'About',            link: href('#about'),                 active: page === 'about.html' },
-      { label: 'Skills Proof',     link: href('#proof'),                 active: false },
-      { label: 'Selected Work',    link: href('#work'),                  active: false },
-      { label: 'CLI & Tools',      link: href('#terminal'),              active: false },
-      { label: 'Toolkit',          link: href('#toolkit'),               active: false },
-      { label: 'All Projects',     link: 'projects.html',                active: page === 'projects.html' },
-      { label: 'Bots & AI',        link: 'bots.html',                    active: page === 'bots.html' },
-      { label: 'Ventures',         link: 'business.html',                active: page === 'business.html' },
-      { label: 'Resume (A4 PDF)',  link: 'cv.html',                      active: page === 'cv.html' },
-      { label: 'Contact Page',     link: 'contact.html',                 active: page === 'contact.html' }
+    const sectionItems = [
+      { label: 'Home',         link: isHome ? '#top' : 'index.html', active: isHome, tag: '#',
+        icon: '<path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>' },
+      { label: 'About',        link: href('#about'),                 active: page === 'about.html', tag: '#',
+        icon: '<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/>' },
+      { label: 'Skills Proof', link: href('#proof'),                 active: false, tag: '#',
+        icon: '<polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.2 5.8 21 7.5 14 2 9.5 9 9"/>' },
+      { label: 'Selected Work',link: href('#work'),                  active: false, tag: '#',
+        icon: '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8"/>' },
+      { label: 'CLI & Tools',  link: href('#terminal'),              active: false, tag: '#',
+        icon: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>' },
+      { label: 'Toolkit',      link: href('#toolkit'),               active: false, tag: '#',
+        icon: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>' }
+    ];
+
+    const pageItems = [
+      { label: 'All Projects',    link: 'projects.html', active: page === 'projects.html', tag: 'Page',
+        icon: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>' },
+      { label: 'Bots & AI',       link: 'bots.html',     active: page === 'bots.html',     tag: 'Page',
+        icon: '<rect x="4" y="8" width="16" height="12" rx="3"/><line x1="12" y1="4" x2="12" y2="8"/><circle cx="9" cy="14" r="1.2"/><circle cx="15" cy="14" r="1.2"/>' },
+      { label: 'Ventures',        link: 'business.html', active: page === 'business.html', tag: 'Page',
+        icon: '<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 11h6M9 15h6"/>' },
+      { label: 'Resume (A4 PDF)', link: 'cv.html',       active: page === 'cv.html',       tag: 'PDF',
+        icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>' },
+      { label: 'Contact Page',    link: 'contact.html',  active: page === 'contact.html',  tag: 'Page',
+        icon: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>' }
+    ];
+
+    const renderMenuLink = (item) => `
+      <a href="${item.link}"${item.active ? ' class="act"' : ''} onclick="cMM()">
+        <span class="mmenu-link-left">
+          <span class="mmenu-link-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${item.icon}</svg></span>
+          <span>${item.label}</span>
+        </span>
+        <span class="mmenu-link-tag">${item.active ? 'Active' : item.tag}</span>
+      </a>
+    `;
+
+    const activeAccent = (() => { try { return localStorage.getItem(THEME_KEY) || ''; } catch (e) { return ''; } })();
+    const swatches = [
+      { key: '',        label: 'Cyan',    color: '#38bdf8' },
+      { key: 'lime',    label: 'Lime',    color: '#a3e635' },
+      { key: 'violet',  label: 'Violet',  color: '#a78bfa' },
+      { key: 'emerald', label: 'Emerald', color: '#34d399' },
+      { key: 'sunset',  label: 'Sunset',  color: '#fb923c' }
     ];
 
     const headerHtml = `
@@ -94,21 +127,126 @@
 
     const drawerHtml = `
       <div class="mmenu-header">
-        <div class="mmenu-title">MENU // OMAR</div>
-        <button class="mmenu-close" onclick="cMM()" aria-label="Close Menu">
+        <div class="mmenu-brand-wrap">
+          <div class="mmenu-title"><span class="mmenu-dot"></span>OMAR FARUK</div>
+          <div class="mmenu-status">Navigation &middot; Available</div>
+        </div>
+        <button type="button" class="mmenu-close" onclick="cMM()" aria-label="Close Menu">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
-      <nav class="mmenu-links">
-        ${mobileItems.map((item) => `<a href="${item.link}"${item.active ? ' class="act"' : ''} onclick="cMM()">${item.label}</a>`).join('')}
-      </nav>
+
+      <div class="mmenu-quick">
+        <button type="button" class="mmenu-quick-btn" id="mmenu-search-btn">
+          <span class="mmenu-q-left">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Quick Search</span>
+          </span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <button type="button" class="mmenu-quick-btn mmenu-mode-btn" id="mmenu-mode-btn" aria-label="Toggle Light/Dark Mode" title="Toggle Theme Mode">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+      </div>
+
+      <div class="mmenu-groups">
+        <details class="mmenu-group" open>
+          <summary class="mmenu-group-head">
+            <span class="mmenu-group-head-left">
+              <span>Sections</span>
+              <span class="mmenu-badge">On Page</span>
+            </span>
+            <svg class="mmenu-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <nav class="mmenu-links" aria-label="Page Sections">
+            ${sectionItems.map(renderMenuLink).join('')}
+          </nav>
+        </details>
+
+        <details class="mmenu-group" open>
+          <summary class="mmenu-group-head">
+            <span class="mmenu-group-head-left">
+              <span>Explore</span>
+              <span class="mmenu-badge">Pages</span>
+            </span>
+            <svg class="mmenu-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <nav class="mmenu-links" aria-label="Site Pages">
+            ${pageItems.map(renderMenuLink).join('')}
+          </nav>
+        </details>
+
+        <details class="mmenu-group" open>
+          <summary class="mmenu-group-head">
+            <span class="mmenu-group-head-left">
+              <span>Theme Accent</span>
+              <span class="mmenu-badge">Live</span>
+            </span>
+            <svg class="mmenu-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="mmenu-swatches" role="group" aria-label="Accent color themes">
+            ${swatches.map((s) => `<button type="button" class="mmenu-swatch${activeAccent === s.key ? ' is-active' : ''}" data-mmenu-accent="${s.key}" style="background:${s.color}" aria-label="${s.label} theme" title="${s.label}"></button>`).join('')}
+          </div>
+        </details>
+      </div>
+
+      <div class="mmenu-footer">
+        <a href="contact.html" class="pill-cta mmenu-cta" onclick="cMM()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Let's Talk
+        </a>
+      </div>
     `;
 
     const existingHeader = document.getElementById('site-header');
     if (existingHeader) existingHeader.innerHTML = headerHtml;
 
     const existingDrawer = document.getElementById('mm');
-    if (existingDrawer) existingDrawer.innerHTML = drawerHtml;
+    if (existingDrawer) {
+      existingDrawer.innerHTML = drawerHtml;
+
+      // Wire interactive Quick Search button
+      const sBtn = existingDrawer.querySelector('#mmenu-search-btn');
+      if (sBtn) {
+        sBtn.addEventListener('click', () => {
+          if (typeof window.cMM === 'function') window.cMM();
+          setTimeout(() => {
+            window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }));
+          }, 120);
+        });
+      }
+
+      // Wire interactive Light/Dark Mode toggle
+      const mBtn = existingDrawer.querySelector('#mmenu-mode-btn');
+      if (mBtn) {
+        mBtn.addEventListener('click', () => {
+          const isLight = document.documentElement.getAttribute('data-mode') === 'light';
+          if (isLight) {
+            document.documentElement.removeAttribute('data-mode');
+            try { localStorage.setItem(MODE_KEY, 'dark'); } catch (e) {}
+          } else {
+            document.documentElement.setAttribute('data-mode', 'light');
+            try { localStorage.setItem(MODE_KEY, 'light'); } catch (e) {}
+          }
+        });
+      }
+
+      // Wire interactive Theme Accent swatches
+      const swBtns = existingDrawer.querySelectorAll('[data-mmenu-accent]');
+      swBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-mmenu-accent') || '';
+          if (val) {
+            document.documentElement.setAttribute('data-accent', val);
+            try { localStorage.setItem(THEME_KEY, val); } catch (e) {}
+          } else {
+            document.documentElement.removeAttribute('data-accent');
+            try { localStorage.removeItem(THEME_KEY); } catch (e) {}
+          }
+          swBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        });
+      });
+    }
 
     const footerMount = document.getElementById('site-footer-mount') || document.querySelector('footer.site-footer');
     if (footerMount && !footerMount.hasAttribute('data-static-footer')) {
