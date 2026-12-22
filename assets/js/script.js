@@ -132,7 +132,7 @@
     const orbitCards = Array.from(document.querySelectorAll('#hero-orbit .orbit-card'));
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    let w = 0, h = 0, dpr = 1, t = 0;
+    let w = 0, h = 0, dpr = 1, t = 0, heroVisible = true, rafId = 0;
     const rings = [];
 
     for (let i = 0; i < 820; i++) {
@@ -157,6 +157,7 @@
     }
 
     function draw() {
+      if (!heroVisible) { rafId = 0; return; }
       if (!state.motionPaused) t += 1;
       state.mouseX += (state.targetMouseX - state.mouseX) * 0.06;
       state.mouseY += (state.targetMouseY - state.mouseY) * 0.06;
@@ -187,7 +188,7 @@
         const rot = (idx % 2 === 0 ? -4 : 4) + state.mouseX * 3;
         card.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg)`;
       });
-      requestAnimationFrame(draw);
+      rafId = requestAnimationFrame(draw);
     }
 
     resize();
@@ -1139,7 +1140,7 @@
       'if (webhook.event === "lead.created") triggerN8nWorkflow("elite-progen"); '
     ];
     const palette = ['#7dd3fc', '#e2e8b0', '#a5b4fc', '#38bdf8', '#bae6fd'];
-    let w = 0, h = 0, dpr = 1, t = 0;
+    let w = 0, h = 0, dpr = 1, t = 0, heroVisible = true, rafId = 0;
 
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1162,6 +1163,7 @@
     }
 
     function draw() {
+      if (!heroVisible) { rafId = 0; return; }
       if (!state.motionPaused) t += 0.016;
       ctx.clearRect(0, 0, w, h);
       ctx.font = '12px "Share Tech Mono", monospace';
@@ -1285,59 +1287,412 @@
       const chip = e.target.closest('.term-prompt-chip');
       if (chip) handleCommand(chip.dataset.cmd);
     });
-    form.addEventListener('submit', (e) => { e.preventDefault(); handleCommand(input.value); input.value = ''; });
+    // Live typing autocomplete suggestion bar
+    const omarCmds = [
+      { cmd: '/help', desc: 'List all commands' },
+      { cmd: '/about', desc: 'Who is Omar / Rifat Hassan' },
+      { cmd: '/projects', desc: 'All shipped web apps & tools' },
+      { cmd: '/bots', desc: 'Telegram & AI automation bots' },
+      { cmd: '/tools', desc: 'Free privacy-first browser utilities' },
+      { cmd: '/ventures', desc: 'Active brands & ventures' },
+      { cmd: '/skills', desc: 'Core tech stack' },
+      { cmd: '/resume', desc: 'Interactive A4 web CV' },
+      { cmd: '/social', desc: 'GitHub, Telegram, LinkedIn & more' },
+      { cmd: '/time', desc: 'Live Bangladesh time (Asia/Dhaka)' },
+      { cmd: '/contact', desc: 'Email, WhatsApp & hiring info' },
+      { cmd: '/clear', desc: 'Clear terminal output' },
+      { cmd: 'What does StyResizer do?', desc: '300 DPI browser photo resizer' }
+    ];
+    const zshCmds = [
+      { cmd: 'fastfetch', desc: 'Show system / profile summary' },
+      { cmd: 'ls', desc: 'List portfolio files & folders' },
+      { cmd: 'whoami', desc: 'Current user identity' },
+      { cmd: 'projects', desc: 'List projects' },
+      { cmd: 'bots', desc: 'List Telegram & AI bots' },
+      { cmd: 'ventures', desc: 'List ventures & brands' },
+      { cmd: 'skills', desc: 'Show technical skills' },
+      { cmd: 'time', desc: 'Live Asia/Dhaka clock' },
+      { cmd: 'contact', desc: 'Contact information' },
+      { cmd: 'help', desc: 'Available zsh commands' },
+      { cmd: 'clear', desc: 'Clear screen' }
+    ];
+
+    const acBox = document.createElement('div');
+    acBox.className = 'term-autocomplete';
+    acBox.id = 'term-autocomplete';
+    acBox.setAttribute('role', 'listbox');
+    form.parentNode.insertBefore(acBox, form);
+
+    let acIndex = -1;
+    let acMatches = [];
+
+    function closeAc() {
+      acBox.innerHTML = '';
+      acBox.classList.remove('open');
+      acIndex = -1;
+      acMatches = [];
+    }
+
+    function renderAc(q) {
+      const val = q.trim().toLowerCase();
+      if (!val) { closeAc(); return; }
+      const list = state.termTab === 'zsh' ? zshCmds : omarCmds;
+      acMatches = list.filter((item) =>
+        item.cmd.toLowerCase().includes(val) || item.desc.toLowerCase().includes(val)
+      ).slice(0, 5);
+      if (!acMatches.length) { closeAc(); return; }
+      acIndex = -1;
+      acBox.innerHTML = acMatches.map((item, i) => `
+        <button type="button" class="term-ac-item" data-ac-idx="${i}" role="option">
+          <span class="term-ac-cmd">${escapeHtml(item.cmd)}</span>
+          <span class="term-ac-desc">${escapeHtml(item.desc)}</span>
+        </button>
+      `).join('');
+      acBox.classList.add('open');
+    }
+
+    function updateAcActive() {
+      acBox.querySelectorAll('.term-ac-item').forEach((el, i) => {
+        el.classList.toggle('active', i === acIndex);
+      });
+    }
+
+    input.addEventListener('input', () => renderAc(input.value));
+    input.addEventListener('focus', () => { if (input.value.trim()) renderAc(input.value); });
+    input.addEventListener('keydown', (e) => {
+      if (!acBox.classList.contains('open') || !acMatches.length) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        acIndex = (acIndex + 1) % acMatches.length;
+        updateAcActive();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        acIndex = (acIndex - 1 + acMatches.length) % acMatches.length;
+        updateAcActive();
+      } else if (e.key === 'Tab') {
+        e.preventDefault();
+        const pick = acMatches[acIndex >= 0 ? acIndex : 0];
+        if (pick) { input.value = pick.cmd; closeAc(); }
+      } else if (e.key === 'Escape') {
+        closeAc();
+      }
+    });
+    acBox.addEventListener('click', (e) => {
+      const btn = e.target.closest('.term-ac-item');
+      if (!btn) return;
+      const pick = acMatches[Number(btn.dataset.acIdx)];
+      if (pick) {
+        input.value = '';
+        closeAc();
+        handleCommand(pick.cmd);
+        input.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#term-autocomplete') && !e.target.closest('#term-form')) closeAc();
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (acBox.classList.contains('open') && acIndex >= 0 && acMatches[acIndex]) {
+        const pick = acMatches[acIndex].cmd;
+        input.value = '';
+        closeAc();
+        handleCommand(pick);
+        return;
+      }
+      handleCommand(input.value);
+      input.value = '';
+      closeAc();
+    });
   }
 
-  /* ── 7. BIGGER Dual-Tone 3D Particle Globe + Orbital Rings ─ */
+  /* ── 7. BIGGER Dual-Tone 3D Particle Globe + Clickable Skill→Projects ─ */
   function initParticleGlobe() {
     const stage = document.getElementById('globe-stage');
     const canvas = document.getElementById('globe-canvas');
     const labelsWrap = document.getElementById('globe-labels');
+    const panel = document.getElementById('toolkit-skill-panel');
     const badges = window.PORTFOLIO_DATA?.globeSkills || [];
     if (!stage || !canvas || !labelsWrap || !badges.length) return;
 
     const ctx = canvas.getContext('2d');
     const dots = [];
-    const totalDots = 1350;
+    const totalDots = 1400;
     const golden = Math.PI * (3 - Math.sqrt(5));
     for (let i = 0; i < totalDots; i++) {
       const y = 1 - (i / (totalDots - 1)) * 2;
-      const r = Math.sqrt(1 - y * y);
+      const r = Math.sqrt(Math.max(0, 1 - y * y));
       const theta = golden * i;
       dots.push({ x: Math.cos(theta) * r, y, z: Math.sin(theta) * r });
     }
 
+    // Build latitude & longitude grid arcs for a subtle earth-like silhouette
+    const gridLines = [];
+    [-0.5, 0, 0.5].forEach((lat) => {
+      const r = Math.sqrt(1 - lat * lat);
+      const pts = [];
+      for (let s = 0; s <= 48; s++) {
+        const a = (s / 48) * Math.PI * 2;
+        pts.push({ x: Math.cos(a) * r, y: lat, z: Math.sin(a) * r });
+      }
+      gridLines.push(pts);
+    });
+    [0, Math.PI / 3, (2 * Math.PI) / 3].forEach((lon) => {
+      const pts = [];
+      for (let s = 0; s <= 48; s++) {
+        const a = (s / 48) * Math.PI * 2;
+        pts.push({
+          x: Math.cos(a) * Math.cos(lon),
+          y: Math.sin(a),
+          z: Math.cos(a) * Math.sin(lon)
+        });
+      }
+      gridLines.push(pts);
+    });
+
+    // Helper: parse CSS color (#hex or rgb/rgba) into [r,g,b]
+    function parseRgb(str, fallback) {
+      if (!str) return fallback;
+      const s = str.trim();
+      const hex = s.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+      if (hex) {
+        let h = hex[1];
+        if (h.length === 3) h = h.split('').map(c => c + c).join('');
+        return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+      }
+      const m = s.match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i);
+      if (m) return [Number(m[1]), Number(m[2]), Number(m[3])];
+      return fallback;
+    }
+
+    function getThemeColors() {
+      const root = document.documentElement;
+      const cs = getComputedStyle(root);
+      const isLight = root.getAttribute('data-mode') === 'light';
+      const primary = parseRgb(cs.getPropertyValue('--accent'), [125, 211, 252]);
+      const bright = parseRgb(cs.getPropertyValue('--accent-bright') || cs.getPropertyValue('--accent-ice'), [186, 230, 253]);
+      const warm = parseRgb(cs.getPropertyValue('--champagne'), [226, 232, 176]);
+      return {
+        isLight,
+        primary: primary.join(', '),
+        bright: bright.join(', '),
+        warm: warm.join(', '),
+        back: isLight ? '71, 85, 105' : '148, 163, 184'
+      };
+    }
+
+    // Skill → matching projects/tools/bots lookup using live PORTFOLIO_DATA
+    const SKILL_KEYWORDS = {
+      'html5': ['html', 'html5', 'canvas', 'web app', 'portfolio', 'routine'],
+      'css3': ['css', 'css3', 'tailwind', 'responsive', 'grid', 'layout', 'portfolio'],
+      'javascript': ['javascript', 'vanilla js', 'js', 'canvas', 'pdf.js', 'local storage', 'web audio', 'portfolio'],
+      'react': ['react'],
+      'vite': ['vite'],
+      'tailwind css': ['tailwind'],
+      'three.js': ['three.js', '3d', 'portfolio'],
+      'gsap': ['gsap', 'portfolio'],
+      'lenis': ['lenis', 'portfolio'],
+      'python': ['python'],
+      'node.js': ['node.js', 'node'],
+      'c++': ['c++'],
+      'telegram api': ['telegram'],
+      'n8n': ['n8n', 'webhook'],
+      'openai api': ['openai', 'gpt'],
+      'gemini api': ['gemini', 'ai', 'nola', 'portfolio'],
+      'ai agents': ['ai agent', 'assistant', 'support', 'knowledge', 'nola'],
+      'firebase': ['firebase', 'firestore'],
+      'sqlite': ['sqlite'],
+      'pdf.js': ['pdf.js', 'pdf'],
+      'canvas api': ['canvas', '300 dpi', 'resizer'],
+      'git & github': ['github', 'git', 'portfolio'],
+      'vercel': ['vercel', 'portfolio'],
+      'rest apis': ['rest api', 'api', 'coingecko', 'webhook'],
+      'webhooks': ['webhook', 'n8n', 'telegram'],
+      'ui/ux design': ['ui/ux', 'editorial', 'storefront', 'portfolio', 'routine'],
+      'figma': ['figma'],
+      'vibe coding': ['vibe coding', 'ai', 'react', 'vanilla js', 'portfolio', 'styresizer', 'focus clock']
+    };
+
+    const EXTRA_ENTRIES = [
+      {
+        title: 'OmarFaruk.dev.bd Portfolio',
+        kind: 'Web App',
+        desc: 'Interactive developer portfolio with 3D hero, theme engine, NOLA assistant, and particle toolkit globe.',
+        tags: ['HTML5', 'CSS3', 'JavaScript', 'Three.js', 'GSAP', 'Lenis', 'UI/UX Design', 'Vibe Coding', 'Git & GitHub', 'Vercel', 'Gemini API'],
+        url: 'index.html'
+      }
+    ];
+
+    function findItemsForSkill(skillName) {
+      const data = window.PORTFOLIO_DATA || {};
+      const key = skillName.toLowerCase();
+      const kws = SKILL_KEYWORDS[key] || [key];
+      const pool = [];
+
+      (data.projects || []).forEach((p) => {
+        pool.push({
+          title: p.title,
+          kind: 'Project',
+          desc: p.badge || p.category || '',
+          hay: [p.title, p.category, p.badge, p.description, ...(p.tags || []), ...(p.features || [])].join(' ').toLowerCase(),
+          url: p.liveUrl && p.liveUrl !== '#' ? p.liveUrl : 'projects.html'
+        });
+      });
+      (data.tools || []).forEach((t) => {
+        pool.push({
+          title: t.title,
+          kind: 'Live Tool',
+          desc: t.category || 'Utility',
+          hay: [t.title, t.category, t.description, ...(t.techStack || [])].join(' ').toLowerCase(),
+          url: t.openUrl || 'projects.html'
+        });
+      });
+      (data.bots || []).forEach((b) => {
+        pool.push({
+          title: b.name,
+          kind: 'Bot / Auto',
+          desc: b.category || 'Automation',
+          hay: [b.name, b.category, b.description, ...(b.tech || []), ...(b.features || [])].join(' ').toLowerCase(),
+          url: 'bots.html'
+        });
+      });
+      EXTRA_ENTRIES.forEach((e) => {
+        pool.push({
+          title: e.title,
+          kind: e.kind,
+          desc: e.desc,
+          hay: [e.title, e.desc, ...(e.tags || [])].join(' ').toLowerCase(),
+          url: e.url
+        });
+      });
+
+      const seen = new Set();
+      return pool.filter((item) => {
+        const normTitle = item.title.toLowerCase().replace(/\s+study tracker|\s+automation pipeline/g, '').trim();
+        if (item.url === 'tools/StyResizer.html' && seen.has('styresizer')) return false;
+        if (item.url === 'tools/timer.html' && seen.has('timer')) return false;
+        if (item.url === 'tools/pilodetailsnode.html' && seen.has('routine')) return false;
+        const matched = kws.some((kw) => item.hay.includes(kw));
+        if (!matched) return false;
+        if (item.url === 'tools/StyResizer.html') seen.add('styresizer');
+        if (item.url === 'tools/timer.html') seen.add('timer');
+        if (item.url === 'tools/pilodetailsnode.html') seen.add('routine');
+        if (seen.has(normTitle)) return false;
+        seen.add(normTitle);
+        return true;
+      }).slice(0, 6);
+    }
+
+    let activeSkill = null;
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    function closePanel() {
+      activeSkill = null;
+      labelPoints.forEach((lp) => lp.el.classList.remove('is-active'));
+      if (panel) {
+        panel.hidden = true;
+        panel.innerHTML = '';
+      }
+    }
+
+    function openSkillPanel(skillName, el) {
+      if (!panel) return;
+      if (activeSkill === skillName) {
+        closePanel();
+        return;
+      }
+      activeSkill = skillName;
+      labelPoints.forEach((lp) => lp.el.classList.toggle('is-active', lp.el === el));
+
+      const matches = findItemsForSkill(skillName);
+      const countText = matches.length ? `${matches.length} built` : 'Core skill';
+      const bodyHtml = matches.length
+        ? `<ul class="tsp-list">${matches.map((m) => `
+            <li class="tsp-item">
+              <div class="tsp-meta">
+                <strong>${esc(m.title)}</strong>
+                <span>${esc(m.kind)}${m.desc ? ' · ' + esc(m.desc) : ''}</span>
+              </div>
+              <a class="tsp-link" href="${esc(m.url)}">Open &rarr;</a>
+            </li>`).join('')}</ul>`
+        : `<p class="tsp-empty">Used in core problem-solving and design workflows. Explore all shipped work in the projects hub.</p>`;
+
+      panel.innerHTML = `
+        <div class="tsp-head">
+          <div>
+            <span class="tsp-kicker">Skill &rarr; Projects</span>
+            <h3 class="tsp-title">${esc(skillName)} <em class="tsp-count">${esc(countText)}</em></h3>
+          </div>
+          <button type="button" class="tsp-close" aria-label="Close skill panel">&times;</button>
+        </div>
+        ${bodyHtml}
+        <div class="tsp-foot">
+          <a href="projects.html" class="tsp-all">View all projects &rarr;</a>
+        </div>
+      `;
+      panel.hidden = false;
+      const closeBtn = panel.querySelector('.tsp-close');
+      if (closeBtn) closeBtn.addEventListener('click', closePanel);
+    }
+
+    labelsWrap.innerHTML = '';
     const labelPoints = badges.map((name, i, arr) => {
       const y = 1 - ((i + 0.5) / arr.length) * 2;
       const r = Math.sqrt(Math.max(0, 1 - y * y));
       const theta = golden * i * 3.1;
-      const el = document.createElement('span');
+      const el = document.createElement('button');
+      el.type = 'button';
       el.className = 'globe-pill';
       el.textContent = name;
+      el.setAttribute('aria-label', `View projects built with ${name}`);
+      el.addEventListener('click', (e) => {
+        if (didDrag) { e.preventDefault(); return; }
+        e.stopPropagation();
+        openSkillPanel(name, el);
+      });
       labelsWrap.appendChild(el);
-      return { x: Math.cos(theta) * r, y, z: Math.sin(theta) * r, el };
+      return { x: Math.cos(theta) * r, y, z: Math.sin(theta) * r, el, name };
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && activeSkill) closePanel();
     });
 
     let rotY = 0, rotX = 0.2, velY = 0.0028, velX = 0;
-    let dragging = false, lastX = 0, lastY = 0, w = 0, h = 0, dpr = 1;
+    let dragging = false, didDrag = false, downX = 0, downY = 0, lastX = 0, lastY = 0;
+    let w = 0, h = 0, dpr = 1;
 
     function resize() {
       const rect = stage.getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = Math.max(280, rect.width || 620);
       h = Math.max(280, rect.height || 620);
-      canvas.width = w * dpr; canvas.height = h * dpr;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    stage.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
-    window.addEventListener('pointerup', () => { dragging = false; });
+    stage.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      didDrag = false;
+      downX = lastX = e.clientX;
+      downY = lastY = e.clientY;
+    });
+    window.addEventListener('pointerup', () => {
+      dragging = false;
+      setTimeout(() => { didDrag = false; }, 0);
+    });
     window.addEventListener('pointermove', (e) => {
       if (!dragging) return;
       const dx = e.clientX - lastX, dy = e.clientY - lastY;
-      lastX = e.clientX; lastY = e.clientY;
-      rotY += dx * 0.008; rotX = Math.max(-1.05, Math.min(1.05, rotX + dy * 0.006));
-      velY = dx * 0.0009; velX = dy * 0.0005;
+      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) didDrag = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      rotY += dx * 0.008;
+      rotX = Math.max(-1.05, Math.min(1.05, rotX + dy * 0.006));
+      velY = dx * 0.0009;
+      velX = dy * 0.0005;
     });
 
     const project = (p, radius) => {
@@ -1353,43 +1708,90 @@
 
     function draw() {
       if (!state.motionPaused && !dragging) {
-        rotY += velY; rotX = Math.max(-0.95, Math.min(0.95, rotX + velX));
-        velY = velY * 0.98 + 0.0024 * 0.02; velX *= 0.95;
+        const speedTarget = activeSkill ? 0.001 : 0.0024;
+        rotY += velY;
+        rotX = Math.max(-0.95, Math.min(0.95, rotX + velX));
+        velY = velY * 0.98 + speedTarget * 0.02;
+        velX *= 0.95;
       }
       const radius = Math.min(w, h) * 0.41;
+      const tc = getThemeColors();
       ctx.clearRect(0, 0, w, h);
+
+      // Soft atmospheric sphere halo
+      const halo = ctx.createRadialGradient(w / 2, h / 2, radius * 0.25, w / 2, h / 2, radius * 1.15);
+      halo.addColorStop(0, `rgba(${tc.primary}, ${tc.isLight ? 0.14 : 0.12})`);
+      halo.addColorStop(0.65, `rgba(${tc.primary}, ${tc.isLight ? 0.05 : 0.04})`);
+      halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2, radius * 1.15, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Earth-like meridian & latitude wireframe arcs
+      ctx.save();
+      ctx.lineWidth = 0.85;
+      ctx.strokeStyle = `rgba(${tc.primary}, ${tc.isLight ? 0.22 : 0.14})`;
+      for (let g = 0; g < gridLines.length; g++) {
+        const pts = gridLines[g];
+        ctx.beginPath();
+        for (let s = 0; s < pts.length; s++) {
+          const pr = project(pts[s], radius);
+          if (s === 0) ctx.moveTo(pr.sx, pr.sy);
+          else ctx.lineTo(pr.sx, pr.sy);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
 
       // Subtle glowing orbital rings
       ctx.save();
       ctx.translate(w / 2, h / 2);
-      ctx.strokeStyle = 'rgba(125, 211, 252, 0.14)';
+      ctx.strokeStyle = `rgba(${tc.primary}, ${tc.isLight ? 0.36 : 0.20})`;
       ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.ellipse(0, 0, radius * 1.18, radius * 0.34, -0.25, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeStyle = 'rgba(226, 232, 176, 0.12)';
-      ctx.beginPath(); ctx.ellipse(0, 0, radius * 1.14, radius * 0.3, 0.32, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(0, 0, radius * 1.18, radius * 0.34, -0.25, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.strokeStyle = `rgba(${tc.warm}, ${tc.isLight ? 0.34 : 0.16})`;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, radius * 1.14, radius * 0.3, 0.32, 0, Math.PI * 2);
+      ctx.stroke();
       ctx.restore();
 
+      // Dual-tone Fibonacci sphere dots
       for (let i = 0; i < dots.length; i++) {
         const pr = project(dots[i], radius);
-        const alpha = Math.max(0.08, (pr.z + 1) * 0.46);
-        ctx.fillStyle = pr.z > 0.25 ? `rgba(125, 211, 252, ${alpha.toFixed(3)})` : (i % 7 === 0 ? `rgba(226, 232, 176, ${(alpha * 0.9).toFixed(3)})` : `rgba(165, 180, 252, ${(alpha * 0.72).toFixed(3)})`);
+        const front = Math.max(0, (pr.z + 1) * 0.5);
+        const alpha = tc.isLight ? Math.max(0.14, front * 0.88) : Math.max(0.08, (pr.z + 1) * 0.46);
+        if (pr.z > 0.25) {
+          ctx.fillStyle = `rgba(${tc.primary}, ${alpha.toFixed(3)})`;
+        } else if (i % 7 === 0) {
+          ctx.fillStyle = `rgba(${tc.warm}, ${(alpha * (tc.isLight ? 0.95 : 0.88)).toFixed(3)})`;
+        } else {
+          ctx.fillStyle = `rgba(${tc.back}, ${(alpha * (tc.isLight ? 0.62 : 0.72)).toFixed(3)})`;
+        }
         ctx.beginPath();
-        ctx.arc(pr.sx, pr.sy, 1.05 + Math.max(0, pr.z) * 1.2, 0, Math.PI * 2);
+        ctx.arc(pr.sx, pr.sy, 1.05 + Math.max(0, pr.z) * 1.25, 0, Math.PI * 2);
         ctx.fill();
       }
 
+      // Orbiting interactive skill pills
       for (let i = 0; i < labelPoints.length; i++) {
         const lp = labelPoints[i];
-        const pr = project(lp, radius * 1.04);
+        const pr = project(lp, radius * 1.06);
         const depth = (pr.z + 1) * 0.5;
-        lp.el.style.transform = `translate3d(${pr.sx.toFixed(1)}px, ${pr.sy.toFixed(1)}px, 0) translate(-50%, -50%) scale(${(0.72 + depth * 0.36).toFixed(3)})`;
-        lp.el.style.opacity = (0.26 + depth * 0.74).toFixed(2);
-        lp.el.style.zIndex = String(Math.round(depth * 100));
+        const isActive = activeSkill === lp.name;
+        const scale = (0.74 + depth * 0.34) * (isActive ? 1.1 : 1);
+        lp.el.style.transform = `translate3d(${pr.sx.toFixed(1)}px, ${pr.sy.toFixed(1)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
+        lp.el.style.opacity = isActive ? '1' : (0.30 + depth * 0.70).toFixed(2);
+        lp.el.style.zIndex = isActive ? '180' : String(Math.round(depth * 100));
       }
       requestAnimationFrame(draw);
     }
 
-    resize(); window.addEventListener('resize', resize, { passive: true }); draw();
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    draw();
   }
 
   function initHomeVentures() {
@@ -1405,12 +1807,16 @@
       return `
       <article class="venture-card stack-card" style="--stack-idx:${i};--stack-total:${items.length};">
         <div class="stack-card-inner">
-          <div class="stack-card-top">
+          <div class="stack-card-top" role="button" tabindex="0" title="Click to focus ${b.name}">
             <div class="stack-index-wrap">
               <span class="stack-num">${num}</span>
+              <span class="stack-tab-title">${b.name}</span>
               <span class="stack-cat">${b.category || b.role || 'Venture'}</span>
             </div>
-            <span class="status-chip">${b.status}</span>
+            <div class="stack-top-right">
+              <span class="status-chip">${b.status}</span>
+              <span class="stack-peek-hint">View ↑</span>
+            </div>
           </div>
           <div class="stack-card-body">
             <div class="stack-main">
@@ -1459,6 +1865,35 @@
       }
     }, { passive: true });
     window.addEventListener('resize', updateStackDepth, { passive: true });
+
+    // Real card-holder interaction: click any card tab to bring it smoothly into focus
+    cards.forEach((card, i) => {
+      const topBar = card.querySelector('.stack-card-top');
+      const activateCard = () => {
+        cards.forEach((c) => c.classList.remove('is-focused'));
+        card.classList.add('is-focused');
+        // Gently scroll card into comfortable view so its full body opens
+        const targetY = card.getBoundingClientRect().top + window.scrollY - (84 + i * 44);
+        window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+      };
+      if (topBar) {
+        topBar.addEventListener('click', (e) => {
+          e.stopPropagation();
+          activateCard();
+        });
+        topBar.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activateCard();
+          }
+        });
+      }
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a, button')) return;
+        activateCard();
+      });
+    });
+
     updateStackDepth();
   }
 
