@@ -1,22 +1,24 @@
-﻿{
-  "name": "Rifat Hassan Portfolio",
-  "short_name": "Rifat",
-  "description": "Full Stack Developer, AI Builder & Telegram Bot Developer from Bangladesh",
+{
+  "name": "Omar Faruk (Rifat Hassan) — Portfolio",
+  "short_name": "Omar Faruk",
+  "description": "Full-Stack Developer, AI Automation Engineer & Telegram Bot Developer from Bangladesh",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#050505",
-  "theme_color": "#00f5ff",
+  "background_color": "#050911",
+  "theme_color": "#050911",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "me.jpg",
+      "src": "assets/images/icon-192.png",
       "sizes": "192x192",
-      "type": "image/jpeg"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
-      "src": "me.jpg",
+      "src": "assets/images/icon-512.png",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ],
   "categories": ["portfolio", "developer", "technology"],

@@ -780,36 +780,44 @@
     const clearBtn = document.getElementById('chat-clear-btn');
     if (!msgs || !form || !input) return;
 
+    const NOLA_AVATAR_SVG = `<svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><polygon points="18,2 32,10 32,26 18,34 4,26 4,10" stroke="currentColor" stroke-width="1.6" fill="rgba(5,9,17,0.72)"/><polygon points="18,7 27,12.5 27,23.5 18,29 9,23.5 9,12.5" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.55" fill="none"/><circle cx="18" cy="18" r="4.2" fill="currentColor"/><path d="M18 7V13.8M18 22.2V29M9 12.5L14.4 15.8M21.6 20.2L27 23.5M27 12.5L21.6 15.8M14.4 20.2L9 23.5" stroke="currentColor" stroke-width="1" stroke-opacity="0.75"/><circle cx="18" cy="7" r="1.4" fill="currentColor"/><circle cx="18" cy="29" r="1.4" fill="currentColor"/><circle cx="9" cy="12.5" r="1.2" fill="currentColor"/><circle cx="27" cy="12.5" r="1.2" fill="currentColor"/><circle cx="9" cy="23.5" r="1.2" fill="currentColor"/><circle cx="27" cy="23.5" r="1.2" fill="currentColor"/></svg>`;
+
     const KB = [
       {
         id: 'greet',
-        keys: ['hi', 'hello', 'hey', 'salam', 'assalam', 'yo', 'hola', 'start'],
-        reply: "Hi! I'm NOLA, Rifat Hassan's personal assistant. personal assistant NOLA — running offline with Rifat's full profile. Ask anything about his projects, bots, ventures, skills, education, or how to hire him!",
+        keys: ['hi', 'hello', 'hey', 'salam', 'assalam', 'yo', 'hola', 'start', 'হ্যালো', 'হাই', 'সালাম', 'আসসালামু'],
+        reply: "Hi! I'm NOLA, Omar Faruk's (Rifat Hassan) offline portfolio assistant. Ask me anything about his projects, Telegram bots, n8n automations, ventures, pricing, timeline, or how to hire him!",
         next: ['Who is Omar / Rifat?', 'Top projects & tools', 'How to hire him?']
       },
       {
         id: 'identity',
-        keys: ['who', 'name', 'about', 'rifat', 'omar', 'faruk', 'bio', 'intro', 'vibe', 'coder', 'developer', 'ke', 'porichoy'],
+        keys: ['who', 'name', 'about', 'rifat', 'omar', 'faruk', 'bio', 'intro', 'vibe', 'coder', 'developer', 'ke', 'porichoy', 'কে', 'পরিচয়', 'সম্পর্কে'],
         reply: "Omar Faruk Miah (known online as Rifat Hassan) is a Full-Stack Developer & AI Automation Engineer from Tongi, Gazipur, Bangladesh. Powered by Vibe Coding, he builds fast web apps, 3D interfaces, Telegram bots, and n8n automation pipelines.",
         next: ['Core tech stack', 'Education background', 'His business ventures']
       },
       {
         id: 'location',
-        keys: ['where', 'location', 'city', 'country', 'tongi', 'gazipur', 'dhaka', 'bangladesh', 'from', 'live', 'address', 'map'],
-        reply: "Omar is based in Tongi, Gazipur, Bangladesh (Asia/Dhaka timezone) and collaborates with clients globally over WhatsApp, Telegram, and email.",
+        keys: ['where', 'location', 'city', 'country', 'tongi', 'gazipur', 'dhaka', 'bangladesh', 'from', 'live', 'address', 'map', 'কোথায়', 'টঙ্গী', 'গাজীপুর', 'বাংলাদেশ'],
+        reply: "Omar is based in Tongi, Gazipur, Bangladesh (Asia/Dhaka · BST timezone) and collaborates with clients globally over Telegram, WhatsApp, and email.",
         next: ['Contact details', 'Availability & hiring', 'His business ventures']
       },
       {
         id: 'education',
-        keys: ['education', 'study', 'college', 'school', 'hsc', 'dakhil', 'madrasah', 'tamirul', 'tongi govt', 'science', 'degree', 'academic'],
-        reply: "Education: HSC ? Science from Tongi Government College, and Dakhil ? Science from Tamirul Millat Kamil Madrasah. Most of his engineering skill comes from hands-on building and shipping real products.",
+        keys: ['education', 'study', 'college', 'school', 'hsc', 'dakhil', 'madrasah', 'tamirul', 'tongi govt', 'science', 'degree', 'academic', 'পড়াশোনা', 'কলেজ'],
+        reply: "Education: HSC · Science from Tongi Government College, and Dakhil · Science from Tamirul Millat Kamil Madrasah. Most of his engineering strength comes from hands-on building and shipping real products.",
         next: ['Core tech stack', 'Studious AI project', 'Top projects & tools']
       },
       {
         id: 'skills',
-        keys: ['skill', 'stack', 'tech', 'language', 'javascript', 'python', 'cpp', 'c++', 'react', 'vite', 'three', 'gsap', 'firebase', 'html', 'css', 'ui', 'ux', 'design'],
+        keys: ['skill', 'stack', 'tech', 'language', 'javascript', 'python', 'cpp', 'c++', 'react', 'vite', 'three', 'gsap', 'firebase', 'html', 'css', 'ui', 'ux', 'design', 'স্কিল'],
         reply: "Core stack: HTML5, CSS3/Grid, JavaScript, React & Vite, Python, C++, Three.js, GSAP, Lenis Scroll, Firebase, UI/UX Systems, LLM Prompt Engineering, Telegram Bot API, and n8n Workflow Orchestration.",
         next: ['Telegram Bots & n8n', 'Top projects & tools', 'About the 3D & themes']
+      },
+      {
+        id: 'tukivault',
+        keys: ['tukivault', 'techyvault', 'vault', 'cloud storage', 'telegram cloud', 'android app', 'file manager'],
+        reply: "TukiVault (by TechyTuki) is an Android Telegram-powered cloud storage and local file manager designed for fast backup, forum-group topic organization, and private app-lock security.",
+        next: ['TechyTuki agency', 'Top projects & tools', 'Telegram Bots & n8n']
       },
       {
         id: 'studious',
@@ -820,7 +828,7 @@
       {
         id: 'styresizer',
         keys: ['styresizer', 'styphoto', 'resizer', 'dpi', '300 dpi', 'image', 'photo', 'crop', 'compress', 'tool'],
-        reply: "StyResizer (StyPhoto Resizer) is a zero-upload, privacy-first browser utility that resizes and exports photos at print-ready 300 DPI ? fast, offline-friendly, and free inside /tools/StyResizer.html.",
+        reply: "StyResizer (StyPhoto Resizer) is a zero-upload, privacy-first browser utility that resizes and exports photos at print-ready 300 DPI — fast, offline-friendly, and free inside /tools/StyResizer.",
         next: ['Tenant Billing tool', 'Focus Clock', 'Top projects & tools']
       },
       {
@@ -839,7 +847,7 @@
         id: 'routine',
         keys: ['plo', 'routine', 'syllabus', 'schedule', 'planner'],
         reply: "PLO Routine Hub organizes daily study blocks, life routines, and syllabus milestones in a crisp, distraction-free browser dashboard.",
-        next: ['Studious AI project', 'Focus Clock', 'All projects']
+        next: ['Studious AI project', 'Focus Clock', 'Top projects & tools']
       },
       {
         id: 'focus',
@@ -849,62 +857,92 @@
       },
       {
         id: 'projects',
-        keys: ['project', 'work', 'portfolio', 'app', 'apps', 'built', 'shipped', 'live', 'case study', 'demo'],
-        reply: "Key shipped projects: Studious AI (AI Study Tracker), StyResizer (300 DPI Image Tool), StyMetics (E-Commerce Storefront), Tenant Billing Generator, PLO Routine Hub, and Focus Clock. Open any card's 'Case Study' button for full details!",
-        next: ['Studious AI project', 'StyResizer tool', 'Telegram Bots & n8n']
+        keys: ['project', 'work', 'portfolio', 'app', 'apps', 'built', 'shipped', 'live', 'case study', 'demo', 'প্রজেক্ট', 'কাজ'],
+        reply: "Key shipped projects: Studious AI, StyResizer (300 DPI Image Tool), TukiVault, StyMetics Storefront, Tenant Billing Generator, PLO Routine Hub, and Focus Clock. Open any card's 'Case Study' button for full details!",
+        next: ['Studious AI project', 'StyResizer tool', 'TukiVault cloud app']
       },
       {
         id: 'bots',
-        keys: ['bot', 'bots', 'telegram', 'automation', 'n8n', 'webhook', 'workflow', 'pipeline', 'agent', 'ai bot', 'alert', 'crypto', 'chatbot'],
-        reply: "Omar builds custom Telegram Bots (inline menus, broadcasts, live alerts, DB sync), Website AI Chat Widgets, and n8n Automation Pipelines connecting webhooks, Gemini/OpenAI nodes, and instant Telegram notifications with retry logic.",
-        next: ['How to hire him?', 'Core tech stack', 'Contact details']
+        keys: ['bot', 'bots', 'telegram', 'automation', 'n8n', 'webhook', 'workflow', 'pipeline', 'agent', 'ai bot', 'alert', 'crypto', 'chatbot', 'বট', 'টেলিগ্রাম', 'অটোমেশন'],
+        reply: "Omar builds custom Telegram Bots (inline menus, forum-topic lead routing, broadcasts, live alerts, DB sync), Website AI Chat Widgets, and n8n Automation Pipelines connecting webhooks, Gemini/OpenAI nodes, and instant notifications.",
+        next: ['How to hire him?', 'GitHub live status', 'Contact details']
+      },
+      {
+        id: 'github',
+        keys: ['github', 'repo', 'repository', 'commit', 'open source', 'code', 'source', 'notmrrifat', 'গিটহাব'],
+        reply: "Omar's public repos and recent pushes live at github.com/NotMrRifat. The Bots page also hydrates live GitHub telemetry (repo count, stars, followers, and last commit) via /api/github.",
+        next: ['Top projects & tools', 'Core tech stack', 'Resume / CV']
       },
       {
         id: 'ventures',
-        keys: ['venture', 'business', 'company', 'agency', 'brand', 'rifat industry', 'techytuki', 'tuki', 'elite', 'progen', 'cybervision', 'stytronics'],
-        reply: "Venture ecosystem under Rifat Industry: TechyTuki (techytuki.com ? IT & software solutions), Ruh-e-Khushbu (ruhekhushbu.com ? luxury perfume oils), Elite ProGen, StyMetics Shop (@StyMetics), StyTronics (@StyTronics), and CyberVision Media.",
+        keys: ['venture', 'business', 'company', 'agency', 'brand', 'rifat industry', 'techytuki', 'tuki', 'elite', 'progen', 'cybervision', 'stytronics', 'বিজনেস', 'ব্যবসা'],
+        reply: "Venture ecosystem under Rifat Industry: TechyTuki (techytuki.com · IT & software solutions), Ruh-e-Khushbu (ruhekhushbu.com · luxury perfume oils), Elite ProGen, StyMetics Shop (@StyMetics), StyTronics (@StyTronics), and CyberVision Media.",
         next: ['Ruh-e-Khushbu brand', 'TechyTuki agency', 'How to hire him?']
       },
       {
         id: 'khushbu',
-        keys: ['ruh', 'khushbu', 'perfume', 'attar', 'fragrance', 'scent', 'oil'],
+        keys: ['ruh', 'khushbu', 'perfume', 'attar', 'fragrance', 'scent', 'oil', 'আতর', 'পারফিউম'],
         reply: "Ruh-e-Khushbu (ruhekhushbu.com) is an online luxury perfume oil brand focused on authentic long-lasting fragrances, refined branding, and effortless online ordering.",
         next: ['StyMetics Shop', 'TechyTuki agency', 'Contact details']
       },
       {
         id: 'techytuki',
         keys: ['techytuki', 'tuki', 'software agency', 'it agency'],
-        reply: "TechyTuki (techytuki.com) is Omar's IT and software solutions brand building modern web applications, cloud/mobile utilities, automation systems, and digital products.",
-        next: ['Ruh-e-Khushbu brand', 'His business ventures', 'How to hire him?']
+        reply: "TechyTuki (techytuki.com) is Omar's IT and software solutions brand building modern web applications, cloud/mobile utilities (like TukiVault), automation systems, and digital products.",
+        next: ['TukiVault cloud app', 'Ruh-e-Khushbu brand', 'How to hire him?']
+      },
+      {
+        id: 'pricing',
+        keys: ['price', 'pricing', 'cost', 'rate', 'budget', 'quote', 'fee', 'taka', 'usd', 'retainer', 'package', 'দাম', 'খরচ', 'বাজেট', 'রেট'],
+        reply: "Pricing is scoped per project depending on complexity, integrations, and timeline. Typical engagements include single-page landing sites, full-stack web apps, custom Telegram bots / n8n pipelines, and monthly maintenance retainers. Share your goal on /contact for a tailored quote!",
+        next: ['Project timeline & process', 'Payment methods', 'How to hire him?']
+      },
+      {
+        id: 'timeline',
+        keys: ['timeline', 'time', 'how long', 'delivery', 'deadline', 'process', 'steps', 'workflow', 'build process', 'সময়', 'কতদিন'],
+        reply: "Typical process: Discovery -> Prototype -> Build & Automation -> QA & Launch. Focused landing pages & Telegram bots usually take 3–7 days, while custom full-stack apps or complex e-commerce platforms take 2–4 weeks.",
+        next: ['Pricing & engagement', 'Payment methods', 'Contact details']
+      },
+      {
+        id: 'payment',
+        keys: ['payment', 'pay', 'bkash', 'nagad', 'rocket', 'bank', 'wise', 'payoneer', 'crypto', 'usdt', 'পেমেন্ট', 'বিকাশ', 'নগদ'],
+        reply: "Supported payment options depend on client region: bKash, Nagad, or local bank transfer for Bangladesh clients, and international transfers for remote clients. Milestone-based billing (deposit + delivery) keeps everything transparent.",
+        next: ['Pricing & engagement', 'Project timeline & process', 'Contact details']
+      },
+      {
+        id: 'support',
+        keys: ['support', 'maintenance', 'bug', 'fix', 'update', 'after launch', 'warranty', 'security', 'turnstile', 'সাপোর্ট'],
+        reply: "Every shipped project includes post-launch bug support, clean deployment setup (Vercel/custom domain), and optional monthly maintenance retainers for new features, bot uptime checks, and security updates.",
+        next: ['How to hire him?', 'Telegram Bots & n8n', 'Contact details']
       },
       {
         id: 'contact',
-        keys: ['contact', 'email', 'mail', 'phone', 'number', 'call', 'whatsapp', 'telegram', 'reach', 'message', 'social', 'github', 'linkedin', 'facebook', 'instagram', 'youtube'],
-        reply: "Reach Omar directly: Email md.rifat@myself.com ? WhatsApp/Phone +880 1814-892163 ? Telegram @NotMrRifat ? GitHub/LinkedIn/Facebook/Instagram @NotMrRifat ? YouTube @NonTechRifat.",
+        keys: ['contact', 'email', 'mail', 'phone', 'number', 'call', 'whatsapp', 'reach', 'message', 'social', 'linkedin', 'facebook', 'instagram', 'youtube', 'যোগাযোগ', 'মেসেজ', 'ইমেইল'],
+        reply: "Reach Omar directly: Telegram @NotMrRifat · WhatsApp/Phone +880 1814-892163 · Email md.rifat@myself.com · GitHub/LinkedIn/Facebook/Instagram @NotMrRifat · YouTube @NonTechRifat. Form submissions on /contact also alert Omar instantly on Telegram!",
         next: ['How to hire him?', 'Resume / CV', 'Top projects & tools']
       },
       {
         id: 'hire',
-        keys: ['hire', 'price', 'pricing', 'cost', 'rate', 'freelance', 'available', 'availability', 'service', 'client', 'order', 'build for me'],
-        reply: "Available for freelance web apps, landing pages, custom Telegram bots, n8n AI pipelines, and e-commerce builds! Head to contact.html or WhatsApp (+880 1814-892163) with your project goal for a tailored quote.",
-        next: ['Contact details', 'Resume / CV', 'Core tech stack']
+        keys: ['hire', 'freelance', 'available', 'availability', 'service', 'client', 'order', 'build for me', 'হায়ার', 'কাজ করাবো'],
+        reply: "Available for freelance web apps, landing pages, custom Telegram bots, n8n AI pipelines, and e-commerce builds! Submit the form on /contact (routed straight to Omar's Telegram) or message WhatsApp (+880 1814-892163).",
+        next: ['Pricing & engagement', 'Project timeline & process', 'Contact details']
       },
       {
         id: 'cv',
-        keys: ['cv', 'resume', 'pdf', 'download', 'print', 'a4'],
-        reply: "You can view Omar's dark-blue interactive Resume at cv.html ? and clicking Print/Download automatically outputs a clean single-page white A4 PDF!",
+        keys: ['cv', 'resume', 'pdf', 'download', 'print', 'a4', 'সিভি'],
+        reply: "You can view Omar's interactive Resume at /cv — clicking Print/Download outputs a crisp single-page white A4 PDF!",
         next: ['Education background', 'Core tech stack', 'How to hire him?']
       },
       {
         id: 'meta',
-        keys: ['theme', 'color', 'lime', 'cee3a0', 'light', 'dark', 'sharp', '3d', 'model', 'animation', 'scroll', 'portfolio site'],
-        reply: "This portfolio features a Live Theme Engine (Sapphire, #CEE3A0 Sage Lime, Violet, Emerald, Coral + Dark/Light + Soft/Sharp corners saved in localStorage), a custom 3D neural core, kinetic bidirectional scroll choreography, and this offline assistant!",
-        next: ['Top projects & tools', 'Core tech stack', 'How to hire him?']
+        keys: ['theme', 'color', 'lime', 'cee3a0', 'light', 'dark', 'sharp', '3d', 'model', 'animation', 'scroll', 'portfolio site', 'থিম'],
+        reply: "This portfolio features a Live Theme Engine (Sapphire, #CEE3A0 Sage Lime, Violet, Emerald, Coral + Dark/Light + Soft/Sharp corners saved in localStorage), a custom 3D neural core, kinetic scroll choreography, and this offline NOLA assistant!",
+        next: ['Top projects & tools', 'Core tech stack', 'GitHub live status']
       },
       {
         id: 'thanks',
-        keys: ['thank', 'thanks', 'thx', 'dhonnobad', 'awesome', 'cool', 'nice', 'great', 'love', 'wow', 'bye', 'goodbye'],
-        reply: "Appreciate that! Feel free to explore the Live Theme Engine, spin the 3D core, or drop a message on contact.html anytime. Learn · Build · Grow!",
+        keys: ['thank', 'thanks', 'thx', 'dhonnobad', 'ধন্যবাদ', 'awesome', 'cool', 'nice', 'great', 'love', 'wow', 'bye', 'goodbye'],
+        reply: "Appreciate that! Feel free to explore the Live Theme Engine, spin the 3D core, or drop a message on /contact anytime. Learn · Build · Grow!",
         next: ['Top projects & tools', 'Contact details', 'Who is Omar / Rifat?']
       }
     ];
@@ -912,14 +950,16 @@
     function findBestAnswer(q) {
       const s = q.toLowerCase().trim();
       if (!s) return KB[0];
+      const tokens = s.split(/[\s,?.!;:()\/-]+/).filter(Boolean);
       let best = null;
       let bestScore = 0;
 
       for (const item of KB) {
         let score = 0;
         for (const k of item.keys) {
-          if (s === k) score += 10;
-          else if (s.includes(k)) score += (k.length >= 4 ? 3 + k.length * 0.15 : 2);
+          if (s === k) score += 12;
+          else if (tokens.includes(k)) score += (k.length >= 4 ? 5 + k.length * 0.2 : 4);
+          else if (s.includes(k)) score += (k.length >= 4 ? 3 + k.length * 0.15 : 1.5);
         }
         if (score > bestScore) {
           bestScore = score;
@@ -929,11 +969,10 @@
 
       if (best && bestScore >= 2) return best;
 
-      // Friendly smart fallback with helpful clickable options
       return {
         id: 'fallback',
-        reply: `I couldn't find an exact offline match for "${q}" — try asking about Omar's skills, projects (Studious AI, StyResizer, StyMetics), Telegram bots, n8n pipelines, ventures (TechyTuki, Ruh-e-Khushbu), education, or contact info!`,
-        next: ['Top projects & tools', 'Telegram Bots & n8n', 'Contact details']
+        reply: `I couldn't find an exact offline match for "${q}" — try asking about Omar's skills, projects (Studious AI, StyResizer, TukiVault, StyMetics), Telegram bots, n8n pipelines, pricing, timeline, payment methods, ventures, or contact info!`,
+        next: ['Top projects & tools', 'Pricing & engagement', 'Contact details']
       };
     }
 
@@ -950,7 +989,7 @@
         const av = document.createElement('div');
         av.className = 'chat-avatar';
         av.setAttribute('aria-hidden', 'true');
-        av.textContent = 'N';
+        av.innerHTML = NOLA_AVATAR_SVG;
         row.appendChild(av);
       }
       const col = document.createElement('div');
@@ -994,10 +1033,9 @@
       appendMsg(text, 'user');
       input.value = '';
 
-      // Show animated Messenger typing indicator row
       const typing = document.createElement('div');
       typing.className = 'chat-row bot chat-typing-row';
-      typing.innerHTML = '<div class="chat-avatar" aria-hidden="true">N</div><div class="chat-msg-col"><div class="chat-bubble bot chat-typing"><i></i><i></i><i></i></div></div>';
+      typing.innerHTML = `<div class="chat-avatar" aria-hidden="true">${NOLA_AVATAR_SVG}</div><div class="chat-msg-col"><div class="chat-bubble bot chat-typing"><i></i><i></i><i></i></div></div>`;
       msgs.appendChild(typing);
       msgs.scrollTo({ top: msgs.scrollHeight, behavior: 'smooth' });
 
@@ -1017,12 +1055,11 @@
     if (clearBtn) {
       clearBtn.addEventListener('click', () => {
         msgs.innerHTML = '';
-        appendMsg("Chat cleared! Hi, I'm NOLA — ask anything about Rifat Hassan — skills, projects, bots, ventures, or contact.", 'bot');
+        appendMsg("Chat cleared! Hi, I'm NOLA — ask anything about Omar Faruk (Rifat Hassan): skills, projects, bots, pricing, timeline, or contact.", 'bot');
         renderQuickChips(['Who is Omar / Rifat?', 'Top projects & tools', 'Telegram Bots & n8n']);
       });
     }
 
-    // Wire initial suggestion chips
     renderQuickChips(['Who is Omar / Rifat?', 'Top projects & tools', 'How to hire him?']);
   }
 
@@ -1920,44 +1957,160 @@
       });
     }
     const form = document.getElementById('contact-form');
-    if (form) {
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const fd = new FormData(form);
-        const name = String(fd.get('name') || 'Visitor').trim();
-        const email = String(fd.get('email') || '').trim();
-        const subject = String(fd.get('subject') || 'Portfolio Inquiry').trim();
-        const msg = String(fd.get('message') || '').trim();
-        const webhook = (window.PORTFOLIO_DATA && window.PORTFOLIO_DATA.contactWebhook || '').trim();
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const origLabel = submitBtn ? submitBtn.textContent : '';
+    if (!form) return;
 
-        if (webhook) {
-          try {
-            if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending...'; }
-            const res = await fetch(webhook, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-              body: JSON.stringify({ name, email, subject, message: msg, source: window.location.href })
-            });
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            showToast('Message sent successfully! I will reply soon.');
-            form.reset();
-          } catch (err) {
-            showToast('Webhook failed ? opening email client instead.');
-            const body = `Name: ${name}\nReply-To: ${email}\nTopic: ${subject}\n\n${msg}`;
-            setTimeout(() => { window.location.href = `mailto:md.rifat@myself.com?subject=${encodeURIComponent('[' + subject + '] from ' + name)}&body=${encodeURIComponent(body)}`; }, 350);
-          } finally {
-            if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = origLabel; }
-          }
-          return;
+    // Optional Cloudflare Turnstile widget (auto-loads only when turnstileSiteKey is configured)
+    const siteKey = (window.PORTFOLIO_DATA && window.PORTFOLIO_DATA.turnstileSiteKey || '').trim();
+    const mount = document.getElementById('cf-turnstile-mount');
+    let turnstileWidgetId = null;
+
+    if (mount) {
+      if (siteKey) {
+        const renderWidget = () => {
+          if (!window.turnstile || turnstileWidgetId !== null) return;
+          const mode = document.documentElement.getAttribute('data-mode') === 'light' ? 'light' : 'dark';
+          turnstileWidgetId = window.turnstile.render(mount, {
+            sitekey: siteKey,
+            theme: mode
+          });
+        };
+        if (window.turnstile) {
+          renderWidget();
+        } else {
+          const s = document.createElement('script');
+          s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+          s.async = true;
+          s.defer = true;
+          s.onload = renderWidget;
+          document.head.appendChild(s);
         }
+      } else {
+        mount.innerHTML = `<span class="cf-shield-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg><span>Protected by Cloudflare Turnstile</span></span>`;
+      }
+    }
 
-        const body = `Name: ${name}\nReply-To: ${email}\nTopic: ${subject}\n\n${msg}`;
-        showToast(`Opening email: ${subject}`);
-        setTimeout(() => { window.location.href = `mailto:md.rifat@myself.com?subject=${encodeURIComponent('[' + subject + '] from ' + name)}&body=${encodeURIComponent(body)}`; }, 380);
-        form.reset();
-      });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const name = String(fd.get('name') || '').trim();
+      const email = String(fd.get('email') || '').trim();
+      const subject = String(fd.get('subject') || 'Portfolio Inquiry').trim();
+      const msg = String(fd.get('message') || '').trim();
+      const website = String(fd.get('website') || '').trim();
+      const turnstileToken = (siteKey && window.turnstile && turnstileWidgetId !== null)
+        ? (window.turnstile.getResponse(turnstileWidgetId) || '')
+        : String(fd.get('cf-turnstile-response') || '').trim();
+
+      const webhook = (window.PORTFOLIO_DATA && window.PORTFOLIO_DATA.contactWebhook || '').trim();
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const origLabel = submitBtn ? submitBtn.textContent : '';
+
+      if (siteKey && !turnstileToken) {
+        showToast('Please complete the human verification check first.');
+        return;
+      }
+
+      if (webhook && window.location.protocol !== 'file:') {
+        try {
+          if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending...'; }
+          const res = await fetch(webhook, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              name,
+              email,
+              subject,
+              message: msg,
+              website,
+              turnstileToken,
+              source: window.location.pathname || window.location.href
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || data.ok === false) {
+            showToast(data.error || 'Could not send message. Please try again or use Telegram.');
+            if (window.turnstile && turnstileWidgetId !== null) window.turnstile.reset(turnstileWidgetId);
+            return;
+          }
+          showToast('Message delivered to Omar on Telegram! I will reply soon.');
+          form.reset();
+          if (window.turnstile && turnstileWidgetId !== null) window.turnstile.reset(turnstileWidgetId);
+        } catch (err) {
+          showToast('Connection failed — opening email client instead.');
+          const body = `Name: ${name}\nReply-To: ${email}\nTopic: ${subject}\n\n${msg}`;
+          setTimeout(() => { window.location.href = `mailto:md.rifat@myself.com?subject=${encodeURIComponent('[' + subject + '] from ' + name)}&body=${encodeURIComponent(body)}`; }, 350);
+        } finally {
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = origLabel; }
+        }
+        return;
+      }
+
+      const body = `Name: ${name}\nReply-To: ${email}\nTopic: ${subject}\n\n${msg}`;
+      showToast(`Opening email: ${subject}`);
+      setTimeout(() => { window.location.href = `mailto:md.rifat@myself.com?subject=${encodeURIComponent('[' + subject + '] from ' + name)}&body=${encodeURIComponent(body)}`; }, 380);
+      form.reset();
+    });
+  }
+
+  function formatRelativeTime(iso) {
+    if (!iso) return '—';
+    const diffMs = Date.now() - new Date(iso).getTime();
+    if (!Number.isFinite(diffMs) || diffMs < 0) return 'just now';
+    const mins = Math.floor(diffMs / 60000);
+    if (mins < 60) return `${Math.max(1, mins)}m ago`;
+    const hrs = Math.floor(mins / 60);
+    if (hrs < 24) return `${hrs}h ago`;
+    const days = Math.floor(hrs / 24);
+    if (days < 30) return `${days}d ago`;
+    const months = Math.floor(days / 30);
+    return `${months}mo ago`;
+  }
+
+  async function initGitHubLive() {
+    const strip = document.getElementById('github-live-strip');
+    if (!strip || window.location.protocol === 'file:') return;
+    const endpoint = (window.PORTFOLIO_DATA && window.PORTFOLIO_DATA.githubStatusApi || '/api/github').trim();
+    try {
+      const res = await fetch(endpoint, { headers: { 'Accept': 'application/json' } });
+      if (!res.ok) return;
+      const data = await res.json().catch(() => null);
+      if (!data || !data.ok || !data.stats) return;
+
+      const userEl = document.getElementById('gh-live-user');
+      if (userEl) {
+        userEl.textContent = `@${data.username} ↗`;
+        if (data.profileUrl) userEl.href = data.profileUrl;
+      }
+      const reposEl = document.getElementById('gh-stat-repos');
+      const starsEl = document.getElementById('gh-stat-stars');
+      const followersEl = document.getElementById('gh-stat-followers');
+      const pushEl = document.getElementById('gh-stat-push');
+      if (reposEl) reposEl.textContent = String(data.stats.publicRepos ?? '—');
+      if (starsEl) starsEl.textContent = String(data.stats.totalStars ?? '—');
+      if (followersEl) followersEl.textContent = String(data.stats.followers ?? '—');
+      if (pushEl) pushEl.textContent = formatRelativeTime(data.stats.lastPushAt);
+
+      const chips = document.getElementById('gh-repo-chips');
+      if (chips && Array.isArray(data.repos) && data.repos.length) {
+        chips.innerHTML = '';
+        data.repos.slice(0, 5).forEach((r) => {
+          const a = document.createElement('a');
+          a.className = 'gh-repo-chip';
+          a.href = r.url;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          const nameSpan = document.createElement('span');
+          nameSpan.textContent = r.name;
+          const langEm = document.createElement('em');
+          langEm.textContent = r.language || 'Code';
+          a.appendChild(nameSpan);
+          a.appendChild(langEm);
+          chips.appendChild(a);
+        });
+      }
+      strip.hidden = false;
+    } catch (e) {
+      // Fail silently when offline or before Vercel deploy
     }
   }
 
@@ -2320,5 +2473,6 @@
     safeInit(initCaseStudyModal, 'initCaseStudyModal');
     safeInit(initBusinessPage, 'initBusinessPage');
     safeInit(initScrollChoreography, 'initScrollChoreography');
+    safeInit(initGitHubLive, 'initGitHubLive');
   });
 })();

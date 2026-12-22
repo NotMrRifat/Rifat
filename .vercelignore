@@ -1,0 +1,8 @@
+archive/
+backup_pre_transformation/
+projects.zip
+env/
+.env
+.env.*
+.git/
+*.bak

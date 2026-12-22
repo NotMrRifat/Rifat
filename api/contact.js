@@ -1,0 +1,213 @@
+// ============================================================
+// Vercel Serverless Function: /api/contact
+// Receives portfolio contact form submissions, verifies optional
+// Cloudflare Turnstile token, creates a Telegram Forum Topic
+// named "<Name> — <Subject>", posts the structured inquiry,
+// and pins the initial message at the top of the topic.
+// ============================================================
+
+const MAX_LEN = {
+  name: 80,
+  email: 120,
+  subject: 120,
+  message: 3000,
+  source: 300
+};
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function cleanText(val, max) {
+  return String(val || '').replace(/\s+/g, ' ').trim().slice(0, max);
+}
+
+function cleanMultiline(val, max) {
+  return String(val || '').replace(/\r\n/g, '\n').trim().slice(0, max);
+}
+
+function isValidEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+}
+
+function formatDhakaTime() {
+  try {
+    return new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Dhaka',
+      dateStyle: 'medium',
+      timeStyle: 'short'
+    }).format(new Date()) + ' (BST)';
+  } catch (e) {
+    return new Date().toISOString();
+  }
+}
+
+async function telegramCall(token, method, payload) {
+  const res = await fetch(`https://api.telegram.org/bot${token}/${method}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  const data = await res.json().catch(() => ({ ok: false, description: 'Invalid JSON from Telegram' }));
+  return { ok: res.ok && data.ok, data };
+}
+
+async function verifyTurnstile(secret, token, remoteIp) {
+  const form = new URLSearchParams();
+  form.append('secret', secret);
+  form.append('response', token);
+  if (remoteIp) form.append('remoteip', remoteIp);
+
+  const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: form.toString()
+  });
+  const data = await res.json().catch(() => ({ success: false }));
+  return Boolean(data && data.success);
+}
+
+export default async function handler(req, res) {
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+
+  if (req.method === 'OPTIONS') {
+    return res.status(204).end();
+  }
+
+  if (req.method !== 'POST') {
+    return res.status(405).json({ ok: false, error: 'Method not allowed' });
+  }
+
+  const botToken = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
+  const groupId = (process.env.TELEGRAM_GROUP_ID || '').trim();
+  const turnstileSecret = (process.env.TURNSTILE_SECRET_KEY || '').trim();
+
+  if (!botToken || !groupId) {
+    return res.status(503).json({
+      ok: false,
+      error: 'Telegram notification service is not configured yet.'
+    });
+  }
+
+  let body = req.body;
+  if (typeof body === 'string') {
+    try {
+      body = JSON.parse(body);
+    } catch (e) {
+      return res.status(400).json({ ok: false, error: 'Invalid JSON payload' });
+    }
+  }
+  body = body || {};
+
+  // Honeypot anti-spam trap (silent fake success for bots)
+  if (String(body.website || body._gotcha || '').trim().length > 0) {
+    return res.status(200).json({ ok: true, skipped: true });
+  }
+
+  const name = cleanText(body.name, MAX_LEN.name);
+  const email = cleanText(body.email, MAX_LEN.email);
+  const subject = cleanText(body.subject || 'Portfolio Inquiry', MAX_LEN.subject);
+  const message = cleanMultiline(body.message, MAX_LEN.message);
+  const source = cleanText(body.source || '', MAX_LEN.source);
+  const turnstileToken = String(body.turnstileToken || body['cf-turnstile-response'] || '').trim();
+
+  if (!name || name.length < 2) {
+    return res.status(400).json({ ok: false, error: 'Please enter a valid name.' });
+  }
+  if (!email || !isValidEmail(email)) {
+    return res.status(400).json({ ok: false, error: 'Please enter a valid email address.' });
+  }
+  if (!message || message.length < 5) {
+    return res.status(400).json({ ok: false, error: 'Please write a short project message.' });
+  }
+
+  // Optional Cloudflare Turnstile verification (active whenever secret is set in env)
+  if (turnstileSecret) {
+    if (!turnstileToken) {
+      return res.status(400).json({ ok: false, error: 'Please complete the human verification check.' });
+    }
+    const remoteIp = (req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+    const verified = await verifyTurnstile(turnstileSecret, turnstileToken, remoteIp);
+    if (!verified) {
+      return res.status(403).json({ ok: false, error: 'Human verification failed. Please try again.' });
+    }
+  }
+
+  const timeStr = formatDhakaTime();
+  const topicTitle = `${name} — ${subject}`.slice(0, 128);
+
+  const messageHtml = [
+    `<b>📌 NEW PORTFOLIO INQUIRY</b>`,
+    `━━━━━━━━━━━━━━━━━━`,
+    `<b>👤 Name:</b> ${escapeHtml(name)}`,
+    `<b>📧 Email:</b> ${escapeHtml(email)}`,
+    `<b>🗂 Subject:</b> ${escapeHtml(subject)}`,
+    `<b>🕒 Time:</b> ${escapeHtml(timeStr)}`,
+    source ? `<b>🔗 Page:</b> ${escapeHtml(source)}` : '',
+    `━━━━━━━━━━━━━━━━━━`,
+    `<b>💬 Message:</b>`,
+    escapeHtml(message)
+  ].filter(Boolean).join('\n');
+
+  try {
+    // 1. Create a dedicated Forum Topic named after the sender & subject
+    let threadId = null;
+    let topicCreated = false;
+    const topicRes = await telegramCall(botToken, 'createForumTopic', {
+      chat_id: groupId,
+      name: topicTitle
+    });
+
+    if (topicRes.ok && topicRes.data?.result?.message_thread_id) {
+      threadId = topicRes.data.result.message_thread_id;
+      topicCreated = true;
+    }
+
+    // 2. Send the initial formatted inquiry card inside the topic (or group fallback)
+    const sendPayload = {
+      chat_id: groupId,
+      text: messageHtml,
+      parse_mode: 'HTML',
+      disable_web_page_preview: true
+    };
+    if (threadId) {
+      sendPayload.message_thread_id = threadId;
+    }
+
+    const sendRes = await telegramCall(botToken, 'sendMessage', sendPayload);
+    if (!sendRes.ok) {
+      return res.status(502).json({
+        ok: false,
+        error: 'Failed to deliver notification to Telegram.'
+      });
+    }
+
+    // 3. Pin the initial summary message at the top of the topic
+    let pinned = false;
+    const sentMsgId = sendRes.data?.result?.message_id;
+    if (sentMsgId && topicCreated) {
+      const pinRes = await telegramCall(botToken, 'pinChatMessage', {
+        chat_id: groupId,
+        message_id: sentMsgId,
+        disable_notification: true
+      });
+      pinned = pinRes.ok;
+    }
+
+    return res.status(200).json({
+      ok: true,
+      topicCreated,
+      pinned
+    });
+  } catch (err) {
+    return res.status(500).json({
+      ok: false,
+      error: 'Unexpected error while sending your message.'
+    });
+  }
+}

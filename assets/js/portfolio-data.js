@@ -6,8 +6,13 @@
 var PORTFOLIO_DATA = (typeof window !== 'undefined' ? (window.PORTFOLIO_DATA = window.PORTFOLIO_DATA || {}) : {});
 
 Object.assign(PORTFOLIO_DATA, {
-  // Paste your Formspree, Web3Forms, or n8n/Telegram webhook URL here for live in-browser form submissions:
-  contactWebhook: "",
+  // Live Vercel Serverless Function endpoint (Telegram Forum Topic + Pin + optional Turnstile):
+  contactWebhook: "/api/contact",
+  // Paste your Cloudflare Turnstile Site Key here to enable the human verification widget in #contact-form:
+  turnstileSiteKey: "0x4AAAAAAG8gtZke1wULLnz7",
+  // Live GitHub status endpoint (optional GITHUB_TOKEN in Vercel env for 5000 req/hr):
+  githubStatusApi: "/api/github",
+  githubUsername: "NotMrRifat",
 
   profile: {
     name: "Omar Faruk Miah",

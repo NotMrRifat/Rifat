@@ -2847,7 +2847,7 @@ html:not([data-mode="light"]) .globe-pill {
   color: #f8fafc !important;
   border-color: var(--border-strong) !important;
 }
-[data-mode="light"] #toolkit-canvas {
+[data-mode="light"] #globe-canvas {
   filter: invert(0.86) hue-rotate(180deg) saturate(1.1);
 }
 
@@ -4572,5 +4572,145 @@ html:not([data-mode="light"]) .chat-chip:hover {
   }
   #toolkit .globe-stage {
     width: min(440px, 100%);
+  }
+}
+
+/* ── Step 2: NOLA SVG Avatar, Turnstile/Honeypot & Live GitHub Strip ── */
+.chat-avatar svg,
+.chat-head-avatar svg {
+  width: 78%;
+  height: 78%;
+  display: block;
+  filter: drop-shadow(0 0 6px var(--accent-glow));
+}
+.cf-shield-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink-dim);
+  font-family: var(--fmono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+.cf-shield-badge svg {
+  width: 15px;
+  height: 15px;
+  color: #f38020;
+  flex-shrink: 0;
+}
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.cf-turnstile-mount:empty {
+  display: none;
+}
+.cf-turnstile-mount {
+  display: flex;
+  justify-content: center;
+  margin: 2px 0;
+}
+.gh-live-strip {
+  margin-bottom: 28px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.gh-live-strip[hidden] {
+  display: none !important;
+}
+.gh-live-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--fmono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+}
+.gh-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.7);
+}
+.gh-live-user {
+  margin-left: auto;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+.gh-live-user:hover {
+  text-decoration: underline;
+}
+.gh-live-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.gh-stat-pill {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.gh-stat-pill strong {
+  font-family: var(--fdisplay);
+  font-size: 1.08rem;
+  color: var(--ink);
+}
+.gh-stat-pill span {
+  font-family: var(--fmono);
+  font-size: 0.68rem;
+  color: var(--ink-dim);
+}
+.gh-repo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gh-repo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--ink);
+  font-family: var(--fmono);
+  font-size: 0.72rem;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.gh-repo-chip:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.gh-repo-chip em {
+  font-style: normal;
+  color: var(--accent);
+  font-size: 0.66rem;
+}
+@media (max-width: 720px) {
+  .gh-live-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

@@ -1,0 +1,33 @@
+============================================================
+OMAR FARUK PORTFOLIO — ENVIRONMENT VARIABLES TEMPLATE
+For Vercel (Project -> Settings -> Environment Variables)
+AND Self-Hosted Node/cPanel Hosting (rename a copy to ".env")
+============================================================
+IMPORTANT: Never commit real tokens or secret keys to GitHub!
+============================================================
+
+# 1. TELEGRAM BOT TOKEN (Required for /api/contact)
+#    Where to get: Open Telegram -> @BotFather -> /newbot -> copy HTTP API token
+TELEGRAM_BOT_TOKEN=YOUR_TELEGRAM_BOT_TOKEN_HERE
+
+# 2. TELEGRAM FORUM GROUP ID (Required for /api/contact)
+#    Setup:
+#      a) Create a new Telegram Group -> Settings -> Topics: ON
+#      b) Add your Bot as Admin with "Manage Topics" & "Pin Messages" permissions
+#      c) Send one message in the group, then open:
+#         https://api.telegram.org/bot<YOUR_BOT_TOKEN>/getUpdates
+#      d) Copy "chat": {"id": -100xxxxxxxxxx} (must start with -100)
+TELEGRAM_GROUP_ID=-100YOUR_GROUP_ID_HERE
+
+# 3. CLOUDFLARE TURNSTILE SECRET KEY (Optional, recommended anti-bot)
+#    Where to get: Cloudflare Dashboard -> Turnstile -> Add Widget
+#      a) Add your domain: omarfaruk.dev.bd (and localhost for testing)
+#      b) Copy Secret Key below
+#      c) Copy Site Key into assets/js/portfolio-data.js -> turnstileSiteKey: "0x4..."
+TURNSTILE_SECRET_KEY=YOUR_TURNSTILE_SECRET_KEY_HERE
+
+# 4. GITHUB LIVE STATUS (Optional, increases API rate limit 60 -> 5000 req/hr)
+#    Where to get: GitHub -> Settings -> Developer settings -> Personal access tokens
+#      -> Fine-grained tokens -> Read-only access (no extra permissions needed for public repos)
+GITHUB_USERNAME=NotMrRifat
+GITHUB_TOKEN=YOUR_OPTIONAL_GITHUB_PAT_HERE
