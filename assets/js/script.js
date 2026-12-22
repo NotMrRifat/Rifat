@@ -2393,11 +2393,19 @@
     const data = window.PORTFOLIO_DATA;
     if (!data) return;
 
+    const extAttr = (url) => (url && /^https?:\/\//.test(String(url).trim()) ? ' target="_blank" rel="noopener"' : '');
+    const sourceBtn = (codeUrl) => {
+      const hasRepo = codeUrl && String(codeUrl).trim() && String(codeUrl).trim() !== '#';
+      const href = hasRepo ? String(codeUrl).trim() : 'contact.html';
+      const label = hasRepo ? 'View Source' : 'Request Source';
+      return `<a href="${href}"${extAttr(href)} class="cs-trigger-btn">${label}</a>`;
+    };
+
     const toolsGrid = document.getElementById('tools-grid') || document.querySelector('.tools-grid');
     if (toolsGrid && data.tools) {
       const renderTools = (filter = 'all', q = '') => {
         toolsGrid.innerHTML = data.tools.filter((t) => (filter === 'all' || (filter === 'custom' ? t.isCustom : t.catKey === filter)) && (!q || t.title.toLowerCase().includes(q) || t.description.toLowerCase().includes(q)))
-          .map((t) => `<article class="tool-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="card-icon">${t.icon}</div><span class="status-chip">${t.statusLabel}</span></div><h3 style="font-family:var(--fdisplay);font-size:1.18rem">${t.title}</h3><p class="p-text">${t.description}</p><div class="card-tags">${(t.techStack || []).map((s) => `<span>${s}</span>`).join('')}</div><a href="${t.openUrl}" class="card-link">${t.btnText}</a></article>`).join('');
+          .map((t) => `<article class="tool-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="card-icon">${t.icon}</div><span class="status-chip">${t.statusLabel}</span></div><h3 style="font-family:var(--fdisplay);font-size:1.18rem">${t.title}</h3><p class="p-text">${t.description}</p><div class="card-tags">${(t.techStack || []).map((s) => `<span>${s}</span>`).join('')}</div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:auto"><a href="${t.openUrl}"${extAttr(t.openUrl)} class="card-link">${t.btnText}</a>${sourceBtn(t.codeUrl)}</div></article>`).join('');
       };
       renderTools();
       document.querySelectorAll('[data-tool-filter]').forEach((btn) => btn.addEventListener('click', () => { document.querySelectorAll('[data-tool-filter]').forEach((b) => b.classList.remove('active')); btn.classList.add('active'); renderTools(btn.dataset.toolFilter, (document.getElementById('tool-search')?.value || '').trim().toLowerCase()); }));
@@ -2408,7 +2416,7 @@
     if (projectsGrid && data.projects) {
       const renderProjects = (filter = 'all', q = '') => {
         projectsGrid.innerHTML = data.projects.filter((p) => (filter === 'all' || p.catKey === filter) && (!q || p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q)))
-          .map((p) => `<article class="proj-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="card-icon">${p.icon}</div><span class="status-chip">${p.badge || p.category}</span></div><h3 style="font-family:var(--fdisplay);font-size:1.22rem">${p.title}</h3><p class="p-text">${p.description}</p><div class="card-tags">${(p.tags || []).map((s) => `<span>${s}</span>`).join('')}</div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:auto"><button type="button" class="cs-trigger-btn" data-case-study="${p.id}">Case Study</button><a href="${p.liveUrl || '#'}" class="card-link">Open Project &rarr;</a></div></article>`).join('');
+          .map((p) => `<article class="proj-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="card-icon">${p.icon}</div><span class="status-chip">${p.badge || p.category}</span></div><h3 style="font-family:var(--fdisplay);font-size:1.22rem">${p.title}</h3><p class="p-text">${p.description}</p><div class="card-tags">${(p.tags || []).map((s) => `<span>${s}</span>`).join('')}</div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:auto"><button type="button" class="cs-trigger-btn" data-case-study="${p.id}">Case Study</button><a href="${p.liveUrl || '#'}"${extAttr(p.liveUrl)} class="card-link">Open Project &rarr;</a></div></article>`).join('');
       };
       renderProjects();
       document.querySelectorAll('[data-proj-filter]').forEach((btn) => btn.addEventListener('click', () => { document.querySelectorAll('[data-proj-filter]').forEach((b) => b.classList.remove('active')); btn.classList.add('active'); renderProjects(btn.dataset.projFilter, (document.getElementById('proj-search')?.value || '').trim().toLowerCase()); }));
@@ -2419,7 +2427,7 @@
     if (botsGrid && data.bots) {
       const renderBots = (filter = 'all', q = '') => {
         botsGrid.innerHTML = data.bots.filter((b) => (filter === 'all' || b.catKey === filter) && (!q || b.name.toLowerCase().includes(q) || b.description.toLowerCase().includes(q)))
-          .map((b) => `<article class="bot-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="card-icon">${b.icon}</div><span class="bot-status ${b.statusClass || 'active'}">${b.statusText}</span></div><h3 style="font-family:var(--fdisplay);font-size:1.18rem">${b.name}</h3><p class="p-text">${b.description}</p><div class="card-tags">${(b.tech || []).map((s) => `<span>${s}</span>`).join('')}</div><a href="${b.demoUrl}" class="card-link">Open Bot &rarr;</a></article>`).join('');
+          .map((b) => `<article class="bot-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="card-icon">${b.icon}</div><span class="bot-status ${b.statusClass || 'active'}">${b.statusText}</span></div><h3 style="font-family:var(--fdisplay);font-size:1.18rem">${b.name}</h3><p class="p-text">${b.description}</p><div class="card-tags">${(b.tech || []).map((s) => `<span>${s}</span>`).join('')}</div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:auto"><a href="${b.demoUrl}"${extAttr(b.demoUrl)} class="card-link">Open Bot &rarr;</a>${sourceBtn(b.codeUrl)}</div></article>`).join('');
       };
       renderBots();
       document.querySelectorAll('[data-bot-filter]').forEach((btn) => btn.addEventListener('click', () => { document.querySelectorAll('[data-bot-filter]').forEach((b) => b.classList.remove('active')); btn.classList.add('active'); renderBots(btn.dataset.botFilter, (document.getElementById('bot-search')?.value || '').trim().toLowerCase()); }));

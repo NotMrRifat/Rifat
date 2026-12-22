@@ -127,6 +127,22 @@
       </div>
     </div>
 
+    <!-- Live GitHub Telemetry Strip (auto-hydrates via /api/github · refreshed 4x/day) -->
+    <div class="gh-live-strip" id="github-live-strip" hidden aria-live="polite" style="margin-bottom:28px">
+      <div class="gh-live-head">
+        <span class="gh-live-dot" aria-hidden="true"></span>
+        <span class="gh-live-label">LIVE GITHUB TELEMETRY</span>
+        <a class="gh-live-user" id="gh-live-user" href="https://github.com/NotMrRifat" target="_blank" rel="noopener">@NotMrRifat &nearr;</a>
+      </div>
+      <div class="gh-live-stats">
+        <div class="gh-stat-pill"><strong id="gh-stat-repos">—</strong><span>Public Repos</span></div>
+        <div class="gh-stat-pill"><strong id="gh-stat-stars">—</strong><span>Stars</span></div>
+        <div class="gh-stat-pill"><strong id="gh-stat-followers">—</strong><span>Followers</span></div>
+        <div class="gh-stat-pill"><strong id="gh-stat-push">—</strong><span>Last Commit</span></div>
+      </div>
+      <div class="gh-repo-chips" id="gh-repo-chips"></div>
+    </div>
+
     <!-- Data-Driven Free Tools Grid -->
     <div class="tools-grid" id="tools-container"></div>
   </div>
