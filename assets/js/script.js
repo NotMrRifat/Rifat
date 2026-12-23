@@ -512,16 +512,15 @@
       c.restore();
     }
 
-    // Full-viewport transparent falling basketball FX (falls over the whole website!)
+    // GPU-composited free-falling basketball FX (independent of scroll/grab/pointer!)
     function launchViewportFallFX() {
       const rect = canvas.getBoundingClientRect();
       const r = idleBall.r || getSharedBallRadius();
-      let fxX = rect.left + (idleBall.x || (rect.width * 0.5));
+      const startX = rect.left + (idleBall.x || (rect.width * 0.5));
       let fxY = rect.top + (idleBall.y || (rect.height * 0.5));
-      let fxVx = 1.6;
-      let fxVy = -9.5;
-      let fxAngle = idleBall.angle || 0;
-      let bumpedTop = false;
+      let fxVy = 120; // px/sec downward start so it immediately drops freely
+      let fxAngle = (idleBall.angle || 0) * (180 / Math.PI);
+      const gravity = 2150; // px/sec^2 smooth real-world gravity
 
       // Clear card immediately & reveal restore button
       ballDroppedByScroll = true;
@@ -533,45 +532,39 @@
       if (fallFxRaf) { cancelAnimationFrame(fallFxRaf); fallFxRaf = 0; }
       if (fallFxCanvas && fallFxCanvas.parentNode) fallFxCanvas.parentNode.removeChild(fallFxCanvas);
 
+      // Tiny GPU layer sized just for the ball (drawn ONCE, never clears full viewport!)
+      const pad = 6;
+      const box = Math.ceil((r + pad) * 2);
+      const half = box / 2;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       fallFxCanvas = document.createElement('canvas');
       fallFxCanvas.id = 'bball-fall-fx';
       fallFxCanvas.setAttribute('aria-hidden', 'true');
-      fallFxCanvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:99980;display:block;';
+      fallFxCanvas.width = Math.round(box * dpr);
+      fallFxCanvas.height = Math.round(box * dpr);
+      fallFxCanvas.style.cssText =
+        `position:fixed;top:0;left:0;width:${box}px;height:${box}px;` +
+        `pointer-events:none;z-index:99980;display:block;will-change:transform;` +
+        `transform:translate3d(${(startX - half).toFixed(1)}px,${(fxY - half).toFixed(1)}px,0) rotate(${fxAngle.toFixed(1)}deg);`;
       document.body.appendChild(fallFxCanvas);
       const fctx = fallFxCanvas.getContext('2d');
       if (!fctx) return;
+      fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawBasketball(fctx, half, half, r, 0);
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      const stepFall = () => {
-        const vw = window.innerWidth;
-        const vh = window.innerHeight;
-        if (fallFxCanvas.width !== Math.round(vw * dpr) || fallFxCanvas.height !== Math.round(vh * dpr)) {
-          fallFxCanvas.width = Math.round(vw * dpr);
-          fallFxCanvas.height = Math.round(vh * dpr);
-        }
-        fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        fctx.clearRect(0, 0, vw, vh);
+      let lastTime = performance.now();
+      const stepFall = (now) => {
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+        lastTime = now;
 
-        fxVy += 0.68;
-        fxX += fxVx;
-        fxY += fxVy;
-        fxAngle += 0.11;
+        fxVy += gravity * dt;
+        fxY += fxVy * dt;
+        fxAngle += 240 * dt;
 
-        // Bounce cleanly off the top header edge once before plummeting down across the whole site
-        if (!bumpedTop && fxY - r <= 70) {
-          fxY = 70 + r;
-          fxVy = Math.abs(fxVy) * 0.72 + 5.2;
-          fxVx = (Math.random() > 0.5 ? 1 : -1) * 2.1;
-          bumpedTop = true;
-        }
+        fallFxCanvas.style.transform =
+          `translate3d(${(startX - half).toFixed(1)}px,${(fxY - half).toFixed(1)}px,0) rotate(${fxAngle.toFixed(1)}deg)`;
 
-        // Keep horizontally inside viewport
-        if (fxX - r < 0) { fxX = r; fxVx *= -0.7; }
-        if (fxX + r > vw) { fxX = vw - r; fxVx *= -0.7; }
-
-        drawBasketball(fctx, fxX, fxY, r, fxAngle);
-
-        if (fxY - r > vh + 40) {
+        if (fxY - r > window.innerHeight + 60) {
           fallFxRaf = 0;
           if (fallFxCanvas && fallFxCanvas.parentNode) {
             fallFxCanvas.parentNode.removeChild(fallFxCanvas);
@@ -600,7 +593,7 @@
         return;
       }
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       const w = stage.clientWidth || 320;
       const h = stage.clientHeight || 220;
       if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {

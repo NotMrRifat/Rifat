@@ -4417,7 +4417,8 @@ html:not([data-mode="light"]) .chat-chip:hover {
 
 /* --- 1. Hero Portrait Size (No Overlap on OMAR FARUK) + Zero Scroll Lag --- */
 .hero-portrait-wrap {
-  height: clamp(390px, 67svh, 650px) !important;
+  height: calc(clamp(390px, 67svh, 650px) - 3px) !important;
+  bottom: -5px !important;
   contain: layout paint;
 }
 .hero-portrait-wrap::before {
@@ -4440,8 +4441,9 @@ html:not([data-mode="light"]) .chat-chip:hover {
 }
 @media (max-width: 768px) {
   .hero-portrait-wrap {
-    height: 295px !important;
-    margin-top: 12px !important;
+    height: 292px !important;
+    bottom: 0 !important;
+    margin-top: 16px !important;
   }
 }
 
