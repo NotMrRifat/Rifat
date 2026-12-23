@@ -1208,7 +1208,7 @@ img, svg { display: block; max-width: 100%; }
   width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
   animation: pulseDotMove 1.8s linear infinite;
 }
-@keyframes pulseDotMove { 0% { left: 0; opacity: 0.4; } 50% { opacity: 1; } 100% { left: calc(100% - 7px); opacity: 0.4; } }
+@keyframes pulseDotMove { 0% { transform: translate3d(0, 0, 0); opacity: 0.4; } 50% { opacity: 1; } 100% { transform: translate3d(7px, 0, 0); opacity: 0.4; } }
 
 /* Upgraded Full Interactive In-Built AI Assistant Card */
 .mini-chat-shell {
@@ -1755,8 +1755,8 @@ footer, .site-footer { border-top: 1px solid var(--border); background: rgba(5, 
   pointer-events: none;
 }
 @keyframes shimmerSweep {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
+  0% { transform: translate3d(-100%, 0, 0); }
+  100% { transform: translate3d(100%, 0, 0); }
 }
 .lc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .lc-status { display: inline-flex; align-items: center; gap: 6px; font-family: var(--fmono); font-size: 0.68rem; color: #4ade80; }
@@ -1767,13 +1767,13 @@ footer, .site-footer { border-top: 1px solid var(--border); background: rgba(5, 
 .lc-metric small { display: block; font-family: var(--fmono); font-size: 0.6rem; color: var(--ink-dim); }
 .lc-metric strong { display: block; font-family: var(--fdisplay); font-size: 0.86rem; color: var(--accent); margin-top: 2px; }
 .lc-wave-bars { display: flex; gap: 4px; align-items: flex-end; height: 34px; margin-top: 2px; }
-.lc-wave-bars span { flex: 1; border-radius: 3px; background: linear-gradient(180deg, var(--accent), var(--champagne)); animation: lcPulse 1.3s ease-in-out infinite; }
+.lc-wave-bars span { flex: 1; height: 100%; transform-origin: bottom center; border-radius: 3px; background: linear-gradient(180deg, var(--accent), var(--champagne)); animation: lcPulse 1.3s ease-in-out infinite; }
 .lc-wave-bars span:nth-child(2) { animation-delay: 0.15s; }
 .lc-wave-bars span:nth-child(3) { animation-delay: 0.3s; }
 .lc-wave-bars span:nth-child(4) { animation-delay: 0.45s; }
 .lc-wave-bars span:nth-child(5) { animation-delay: 0.6s; }
 .lc-wave-bars span:nth-child(6) { animation-delay: 0.75s; }
-@keyframes lcPulse { 0%, 100% { height: 28%; opacity: 0.65; } 50% { height: 96%; opacity: 1; } }
+@keyframes lcPulse { 0%, 100% { transform: scaleY(0.28); opacity: 0.65; } 50% { transform: scaleY(0.96); opacity: 1; } }
 
 /* Interactive UI/UX Design Theme Lab Card */
 .proof-card.ux-lab {
@@ -4418,7 +4418,7 @@ html:not([data-mode="light"]) .chat-chip:hover {
 /* Single lightweight outline pass for smooth rendering on all devices */
 .hero-portrait {
   filter: drop-shadow(0 -2.5px 0 var(--portrait-outline)) !important;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transition: none !important;
 }
 [data-mode="light"] .hero-portrait {
   filter: drop-shadow(0 -2.5px 0 var(--portrait-outline)) !important;
@@ -5538,4 +5538,30 @@ html[data-radius="sharp"] .cmdk-modal {
   color: rgba(241, 245, 249, 0.75);
   pointer-events: none;
   white-space: nowrap;
+}
+
+/* ============================================================
+   MOBILE / LOW-SPEC GPU SMOOTHNESS SAFEGUARD (v16.0)
+   Keeps header & basketball overlay crisp while removing stacked
+   card backdrop-blur cost that causes micro-glitches on scroll.
+   ============================================================ */
+@media (max-width: 768px) {
+  .proof-card,
+  .showcase-card,
+  .wave-copy,
+  .live-clock,
+  .hero-badge,
+  .cs-modal-card,
+  .back-to-top {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
