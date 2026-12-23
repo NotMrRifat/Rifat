@@ -3847,12 +3847,9 @@
       for (let i = 0; i < targets.length; i++) {
         const el = targets[i];
         const rect = el.getBoundingClientRect();
-        if (rect.top > enterBottom) {
-          el.setAttribute('data-sr-state', 'below');
-        } else if (rect.bottom < exitTop) {
-          el.setAttribute('data-sr-state', 'above');
-        } else {
-          el.setAttribute('data-sr-state', 'in');
+        const nextState = rect.top > enterBottom ? 'below' : (rect.bottom < exitTop ? 'above' : 'in');
+        if (el.getAttribute('data-sr-state') !== nextState) {
+          el.setAttribute('data-sr-state', nextState);
         }
       }
     }
