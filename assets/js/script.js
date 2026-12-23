@@ -2578,12 +2578,13 @@
     let w = 0, h = 0, dpr = 1;
 
     function resize() {
-      const rect = stage.getBoundingClientRect();
+      const cw = stage.clientWidth || canvas.clientWidth || 620;
+      const ch = stage.clientHeight || canvas.clientHeight || 620;
       dpr = Math.min(window.devicePixelRatio || 1, 1.25);
-      w = Math.max(280, rect.width || 620);
-      h = Math.max(280, rect.height || 620);
-      canvas.width = Math.max(1, Math.floor(w * dpr));
-      canvas.height = Math.max(1, Math.floor(h * dpr));
+      w = Math.max(280, cw);
+      h = Math.max(280, ch);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
@@ -2708,7 +2709,14 @@
     }
 
     let isVisible = true, globeRaf = 0;
-    const startGlobe = () => { if (!globeRaf && isVisible && !document.hidden) globeRaf = requestAnimationFrame(draw); };
+    const startGlobe = () => {
+      if (!globeRaf && isVisible && !document.hidden) {
+        const cw = stage.clientWidth;
+        const ch = stage.clientHeight;
+        if (cw > 0 && ch > 0 && (Math.abs(cw - w) > 1 || Math.abs(ch - h) > 1)) resize();
+        globeRaf = requestAnimationFrame(draw);
+      }
+    };
     if ('IntersectionObserver' in window) {
       const obs = new IntersectionObserver((entries) => {
         isVisible = Boolean(entries[0] && entries[0].isIntersecting);
@@ -2723,6 +2731,9 @@
     });
     resize();
     window.addEventListener('resize', resize, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(() => resize()).observe(stage);
+    }
     startGlobe();
   }
 
