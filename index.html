@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="assets/css/style.css?v=15.4"/>
+  <link rel="stylesheet" href="assets/css/style.css?v=15.7"/>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Omar Faruk · Rifat Hassan">
   <meta property="og:title" content="Omar Faruk (Rifat Hassan) — Full-Stack Developer &amp; AI Automation Engineer">
@@ -130,18 +130,20 @@
       <!-- Portrait overlaps lower edge of OMAR FARUK on desktop; sits cleanly above text on mobile -->
       <div class="hero-portrait-wrap">
         <img
-          src="assets/images/header.png"
+          src="assets/images/header.webp"
           alt="Omar Faruk Miah (Rifat Hassan) portrait"
           class="hero-portrait"
           id="hero-portrait-img"
+          decoding="async"
+          fetchpriority="high"
           onerror="this.style.display='none';document.getElementById('hero-portrait-fallback').classList.add('visible');"
         />
-        <div class="hero-portrait-fallback" id="hero-portrait-fallback" aria-label="Portrait placeholder for header.png">
+        <div class="hero-portrait-fallback" id="hero-portrait-fallback" aria-label="Portrait placeholder for header.webp">
           <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.8">
             <circle cx="60" cy="40" r="22"/>
             <path d="M22 108c4-24 20-38 38-38s34 14 38 38"/>
           </svg>
-          <div class="hero-fallback-badge">Drop cutout image as header.png</div>
+          <div class="hero-fallback-badge">Drop cutout image</div>
         </div>
       </div>
 
@@ -749,6 +751,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="assets/js/portfolio-data.js?v=14.8" defer></script>
-  <script src="assets/js/script.js?v=15.4" defer></script>
+  <script src="assets/js/script.js?v=15.7" defer></script>
 </body>
 </html>

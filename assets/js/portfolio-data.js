@@ -32,7 +32,7 @@ Object.assign(PORTFOLIO_DATA, {
     instagram: "https://www.instagram.com/NotMrRifat",
     telegram: "https://t.me/NotMrRifat",
     youtube: "https://www.youtube.com/@NonTechRifat",
-    heroImage: "assets/images/header.png"
+    heroImage: "assets/images/header.webp"
   },
 
   /* ── 1. COMPREHENSIVE SKILLS DATA (17 Verified Skills) ────── */

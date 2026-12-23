@@ -135,29 +135,35 @@
     let w = 0, h = 0, dpr = 1, t = 0, heroVisible = true, rafId = 0;
     const rings = [];
 
-    for (let i = 0; i < 820; i++) {
+    for (let i = 0; i < 280; i++) {
       const ring = i % 5;
       rings.push({
         angle: Math.random() * Math.PI * 2,
         rNorm: 0.18 + ring * 0.095 + (Math.random() - 0.5) * 0.032,
         speed: (0.0005 + (5 - ring) * 0.00018) * (ring % 2 === 0 ? 1 : -0.7),
-        size: 0.9 + Math.random() * 1.9,
-        alpha: 0.22 + Math.random() * 0.65,
+        size: 1.5 + Math.random() * 2.2,
+        alpha: 0.28 + Math.random() * 0.62,
         hue: Math.random() > 0.28 ? '125, 211, 252' : '226, 232, 176'
       });
     }
 
     function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       w = canvas.offsetWidth || window.innerWidth;
       h = canvas.offsetHeight || window.innerHeight;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
+      canvas.width = Math.max(1, Math.floor(w * dpr));
+      canvas.height = Math.max(1, Math.floor(h * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
+    function startHero() {
+      if (!rafId && heroVisible && !document.hidden) {
+        rafId = requestAnimationFrame(draw);
+      }
+    }
+
     function draw() {
-      if (!heroVisible) { rafId = 0; return; }
+      if (!heroVisible || document.hidden) { rafId = 0; return; }
       if (!state.motionPaused) t += 1;
       state.mouseX += (state.targetMouseX - state.mouseX) * 0.06;
       state.mouseY += (state.targetMouseY - state.mouseY) * 0.06;
@@ -174,26 +180,41 @@
         const x = cx + Math.cos(a) * rx * p.rNorm * 1.75;
         const y = cy + Math.sin(a) * ry * p.rNorm * 1.72;
         const fade = (Math.sin(a) + 1) * 0.5;
-        ctx.fillStyle = `rgba(${p.hue}, ${(p.alpha * (0.28 + fade * 0.72)).toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(x, y, p.size, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillStyle = `rgba(${p.hue}, ${(p.alpha * (0.3 + fade * 0.7)).toFixed(2)})`;
+        ctx.fillRect(x, y, p.size, p.size);
       }
 
-      orbitCards.forEach((card, idx) => {
-        const depth = Number(card.dataset.depth || 16);
-        const dir = idx % 2 === 0 ? 1 : -1;
-        const tx = state.mouseX * depth * dir;
-        const ty = state.mouseY * (depth * 0.65) * dir + Math.sin(t * 0.025 + idx) * 6;
-        const rot = (idx % 2 === 0 ? -4 : 4) + state.mouseX * 3;
-        card.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg)`;
-      });
+      if (!state.motionPaused) {
+        for (let idx = 0; idx < orbitCards.length; idx++) {
+          const card = orbitCards[idx];
+          const depth = Number(card.dataset.depth || 16);
+          const dir = idx % 2 === 0 ? 1 : -1;
+          const tx = state.mouseX * depth * dir;
+          const ty = state.mouseY * (depth * 0.65) * dir + Math.sin(t * 0.025 + idx) * 6;
+          const rot = (idx % 2 === 0 ? -4 : 4) + state.mouseX * 3;
+          card.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg)`;
+        }
+      }
       rafId = requestAnimationFrame(draw);
     }
 
+    if ('IntersectionObserver' in window) {
+      const heroEl = canvas.closest('.hero') || canvas;
+      const obs = new IntersectionObserver((entries) => {
+        heroVisible = Boolean(entries[0] && entries[0].isIntersecting);
+        if (heroVisible) startHero();
+        else if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      }, { rootMargin: '80px' });
+      obs.observe(heroEl);
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      else if (!document.hidden && heroVisible) startHero();
+    });
+
     resize();
     window.addEventListener('resize', resize, { passive: true });
-    draw();
+    startHero();
   }
 
   /* ── 2. Word-by-Word Scroll Reveal Manifesto ─────────────── */
@@ -204,14 +225,27 @@
     const accents = new Set(['prove', 'live', 'clean', 'responsive', 'AI', 'automation', 'usable', 'software.']);
     el.innerHTML = raw.map((w) => `<span class="word${accents.has(w) ? ' accent' : ''}">${w}</span>`).join(' ');
     const words = Array.from(el.querySelectorAll('.word'));
+    let lastLit = -1, ticking = false;
     const update = () => {
+      ticking = false;
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 800;
+      if (rect.bottom < -120 || rect.top > vh + 120) return;
       const p = Math.max(0, Math.min(1, (vh * 0.85 - rect.top) / (vh * 0.58 + rect.height * 0.5)));
       const lit = Math.floor(p * words.length);
-      words.forEach((w, idx) => w.classList.toggle('lit', idx < lit));
+      if (lit === lastLit) return;
+      lastLit = lit;
+      for (let idx = 0; idx < words.length; idx++) {
+        words[idx].classList.toggle('lit', idx < lit);
+      }
     };
-    window.addEventListener('scroll', update, { passive: true });
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
     update();
   }
 
@@ -374,13 +408,56 @@
     let idleT = 0;
     let idleBall = { x: 160, y: 120, r: 30, angle: 0 };
 
+    // Hold-to-grab ring state (prevents accidental grab while scrolling on mobile)
+    const HOLD_MS = 550;
+    const HOLD_MOVE_LIMIT = 10;
+    let holdActive = false;
+    let holdRewinding = false;
+    let holdStartTime = 0;
+    let holdStartX = 0;
+    let holdStartY = 0;
+    let holdProgress = 0;
+
+    // Scroll-top bounce & fall across ENTIRE viewport (homepage only)
+    let ballDroppedByScroll = false;
+    let scrollAnim = 'none'; // 'none' | 'respawn'
+    let fallFxCanvas = null;
+    let fallFxRaf = 0;
+    let respawnY = 0;
+    let respawnVy = 0;
+
+    // Small restore button shown when the ball fell off on scroll
+    let restoreBtn = stage.querySelector('.bball-restore-btn');
+    if (!restoreBtn) {
+      restoreBtn = document.createElement('button');
+      restoreBtn.type = 'button';
+      restoreBtn.className = 'bball-restore-btn';
+      restoreBtn.setAttribute('aria-label', 'Bring back the basketball');
+      restoreBtn.innerHTML = '<span>&#127936; Bring Back Ball</span>';
+      stage.appendChild(restoreBtn);
+    }
+
+    function cancelHold(immediate = false) {
+      holdActive = false;
+      if (immediate) {
+        holdRewinding = false;
+        holdProgress = 0;
+      } else if (holdProgress > 0) {
+        // Smoothly rewind the ring back to 0 when released early
+        holdRewinding = true;
+        if (!idleRaf && !arenaOpen && !ballDroppedByScroll) {
+          idleRaf = requestAnimationFrame(drawIdle);
+        }
+      }
+    }
+
     function getSharedBallRadius() {
       const h = stage.clientHeight || 220;
       return Math.max(24, Math.min(34, h * 0.16));
     }
 
     function clearIdleCourt() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const w = stage.clientWidth || 320;
       const h = stage.clientHeight || 220;
       if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
@@ -392,7 +469,7 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
-      // Keep only the subtle empty court line while the ball is pulled out
+      // Keep only the subtle empty court line while the ball is pulled out or dropped
       const floorY = h - 28;
       ctx.strokeStyle = 'rgba(255,255,255,0.09)';
       ctx.lineWidth = 1;
@@ -402,13 +479,128 @@
       ctx.stroke();
     }
 
+    // GPU-friendly circular loading ring (no heavy shadowBlur)
+    function drawHoldRing(c, x, y, r, progress) {
+      if (progress <= 0.004) return;
+      const accent = getAccentHex();
+      const ringR = r + 8;
+      const start = -Math.PI / 2;
+      const end = start + Math.PI * 2 * progress;
+      c.save();
+      // Subtle track ring
+      c.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+      c.lineWidth = 3.5;
+      c.beginPath();
+      c.arc(x, y, ringR, 0, Math.PI * 2);
+      c.stroke();
+
+      // Soft outer halo stroke (replaces expensive shadowBlur)
+      c.strokeStyle = hexToRgba(accent, 0.28);
+      c.lineWidth = 8;
+      c.lineCap = 'round';
+      c.beginPath();
+      c.arc(x, y, ringR, start, end);
+      c.stroke();
+
+      // Crisp filling accent arc
+      c.strokeStyle = accent;
+      c.lineWidth = 3.8;
+      c.lineCap = 'round';
+      c.beginPath();
+      c.arc(x, y, ringR, start, end);
+      c.stroke();
+      c.restore();
+    }
+
+    // Full-viewport transparent falling basketball FX (falls over the whole website!)
+    function launchViewportFallFX() {
+      const rect = canvas.getBoundingClientRect();
+      const r = idleBall.r || getSharedBallRadius();
+      let fxX = rect.left + (idleBall.x || (rect.width * 0.5));
+      let fxY = rect.top + (idleBall.y || (rect.height * 0.5));
+      let fxVx = 1.6;
+      let fxVy = -9.5;
+      let fxAngle = idleBall.angle || 0;
+      let bumpedTop = false;
+
+      // Clear card immediately & reveal restore button
+      ballDroppedByScroll = true;
+      cancelHold(true);
+      clearIdleCourt();
+      restoreBtn.classList.add('is-visible');
+      if (idleRaf) { cancelAnimationFrame(idleRaf); idleRaf = 0; }
+
+      if (fallFxRaf) { cancelAnimationFrame(fallFxRaf); fallFxRaf = 0; }
+      if (fallFxCanvas && fallFxCanvas.parentNode) fallFxCanvas.parentNode.removeChild(fallFxCanvas);
+
+      fallFxCanvas = document.createElement('canvas');
+      fallFxCanvas.id = 'bball-fall-fx';
+      fallFxCanvas.setAttribute('aria-hidden', 'true');
+      fallFxCanvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:99980;display:block;';
+      document.body.appendChild(fallFxCanvas);
+      const fctx = fallFxCanvas.getContext('2d');
+      if (!fctx) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const stepFall = () => {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        if (fallFxCanvas.width !== Math.round(vw * dpr) || fallFxCanvas.height !== Math.round(vh * dpr)) {
+          fallFxCanvas.width = Math.round(vw * dpr);
+          fallFxCanvas.height = Math.round(vh * dpr);
+        }
+        fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        fctx.clearRect(0, 0, vw, vh);
+
+        fxVy += 0.68;
+        fxX += fxVx;
+        fxY += fxVy;
+        fxAngle += 0.11;
+
+        // Bounce cleanly off the top header edge once before plummeting down across the whole site
+        if (!bumpedTop && fxY - r <= 70) {
+          fxY = 70 + r;
+          fxVy = Math.abs(fxVy) * 0.72 + 5.2;
+          fxVx = (Math.random() > 0.5 ? 1 : -1) * 2.1;
+          bumpedTop = true;
+        }
+
+        // Keep horizontally inside viewport
+        if (fxX - r < 0) { fxX = r; fxVx *= -0.7; }
+        if (fxX + r > vw) { fxX = vw - r; fxVx *= -0.7; }
+
+        drawBasketball(fctx, fxX, fxY, r, fxAngle);
+
+        if (fxY - r > vh + 40) {
+          fallFxRaf = 0;
+          if (fallFxCanvas && fallFxCanvas.parentNode) {
+            fallFxCanvas.parentNode.removeChild(fallFxCanvas);
+          }
+          fallFxCanvas = null;
+          return;
+        }
+        fallFxRaf = requestAnimationFrame(stepFall);
+      };
+      fallFxRaf = requestAnimationFrame(stepFall);
+    }
+
     function drawIdle() {
+      if (document.hidden) {
+        idleRaf = 0;
+        return;
+      }
       if (overlay.classList.contains('open')) {
         clearIdleCourt();
         idleRaf = 0;
         return;
       }
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (ballDroppedByScroll && scrollAnim === 'none') {
+        clearIdleCourt();
+        idleRaf = 0;
+        return;
+      }
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const w = stage.clientWidth || 320;
       const h = stage.clientHeight || 220;
       if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
@@ -420,9 +612,60 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
-      if (!state.motionPaused) idleT += 0.048;
       const r = getSharedBallRadius();
       const floorY = h - 28;
+
+      // Court line
+      ctx.strokeStyle = 'rgba(255,255,255,0.09)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.16, floorY);
+      ctx.lineTo(w * 0.84, floorY);
+      ctx.stroke();
+
+      // Respawn drop-in animation after clicking "Bring Back Ball"
+      if (scrollAnim === 'respawn') {
+        const bx = w * 0.5;
+        const targetY = floorY - r;
+        respawnVy += 0.78;
+        respawnY += respawnVy;
+        if (respawnY >= targetY) {
+          respawnY = targetY;
+          if (Math.abs(respawnVy) > 4.2) {
+            respawnVy *= -0.45;
+          } else {
+            scrollAnim = 'none';
+            idleT = 0;
+          }
+        }
+        const shScale = Math.max(0.3, 1 - Math.max(0, targetY - respawnY) / 180);
+        ctx.fillStyle = `rgba(0, 0, 0, ${(0.34 * shScale).toFixed(2)})`;
+        ctx.beginPath();
+        ctx.ellipse(bx, floorY + 2, r * 0.92 * shScale, 6.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        drawBasketball(ctx, bx, respawnY, r, idleT * 0.35);
+        idleRaf = requestAnimationFrame(drawIdle);
+        return;
+      }
+
+      // Hold-to-grab progress (forward while holding, smooth rewind if released early)
+      if (holdActive) {
+        holdProgress = Math.min(1, (performance.now() - holdStartTime) / HOLD_MS);
+        if (holdProgress >= 1) {
+          const sx = holdStartX;
+          const sy = holdStartY;
+          cancelHold(true);
+          openArena({ clientX: sx, clientY: sy });
+          return;
+        }
+      } else if (holdRewinding) {
+        holdProgress = Math.max(0, holdProgress - 0.055);
+        if (holdProgress <= 0) holdRewinding = false;
+      }
+
+      // Normal idle bouncing loop (pauses gently while holding or rewinding)
+      if (!state.motionPaused && !holdActive && !holdRewinding) idleT += 0.048;
       const bounce = Math.abs(Math.sin(idleT));
       const squash = bounce < 0.12 ? (1 - bounce * 0.9) : 0;
       const bx = w * 0.5;
@@ -436,14 +679,6 @@
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, w, h);
 
-      // Court line
-      ctx.strokeStyle = 'rgba(255,255,255,0.09)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(w * 0.16, floorY);
-      ctx.lineTo(w * 0.84, floorY);
-      ctx.stroke();
-
       // Dynamic shadow
       const shW = r * (0.55 + (1 - bounce) * 0.55);
       const shA = 0.18 + (1 - bounce) * 0.34;
@@ -452,13 +687,18 @@
       ctx.ellipse(bx, floorY + 2, shW, 6.5, 0, 0, Math.PI * 2);
       ctx.fill();
 
+      if (holdProgress > 0) {
+        drawHoldRing(ctx, bx, by, r, holdProgress);
+      }
+
+      const holdScale = holdProgress > 0 ? (1 + holdProgress * 0.08) : 1;
       ctx.save();
       ctx.translate(bx, by);
-      ctx.scale(1 + squash * 0.12, 1 - squash * 0.12);
+      ctx.scale((1 + squash * 0.12) * holdScale, (1 - squash * 0.12) * holdScale);
       drawBasketball(ctx, 0, 0, r, idleBall.angle);
       ctx.restore();
 
-      if (isVisible) idleRaf = requestAnimationFrame(drawIdle);
+      if (isVisible || holdActive || holdRewinding) idleRaf = requestAnimationFrame(drawIdle);
       else idleRaf = 0;
     }
 
@@ -646,13 +886,26 @@
       if (!arenaOpen) return;
       arenaOpen = false;
       phase = 'idle';
+      cancelHold();
       clearTimeout(hoopResetTimer);
       hideBanner();
+      particles = [];
+      ball.vx = 0;
+      ball.vy = 0;
+      ball.spin = 0;
+      ball.scored = false;
       overlay.classList.remove('open');
       overlay.style.cursor = '';
       document.body.style.overflow = '';
       if (arenaRaf) { cancelAnimationFrame(arenaRaf); arenaRaf = 0; }
-      if (isVisible && !idleRaf) idleRaf = requestAnimationFrame(drawIdle);
+      // Clear overlay canvas cleanly so no stale frame flashes on next open
+      if (actx && arenaCanvas) {
+        actx.setTransform(1, 0, 0, 1, 0, 0);
+        actx.clearRect(0, 0, arenaCanvas.width, arenaCanvas.height);
+      }
+      if (!ballDroppedByScroll && isVisible && !idleRaf) {
+        idleRaf = requestAnimationFrame(drawIdle);
+      }
     }
 
     function scheduleNextHoop() {
@@ -1049,23 +1302,31 @@
       arenaRaf = requestAnimationFrame(drawArena);
     }
 
-    // ── Pointer & Touch Events (1:1 Direct Grab & Drag) ──
+    // ── Pointer & Touch Events (Press-and-Hold Ring Loader + 1:1 Drag) ──
     stage.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      openArena(e);
-    });
-
-    overlay.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('#bball-close-btn')) return;
-      e.preventDefault();
-      const dist = Math.hypot(e.clientX - ball.x, e.clientY - ball.y);
-      // Re-grab immediately if clicking on/near the ball or when parked/resting
-      if (dist <= ball.r * 2.8 || phase === 'parked' || phase === 'idle') {
-        startDrag(e.clientX, e.clientY);
+      if (arenaOpen || ballDroppedByScroll || scrollAnim !== 'none') return;
+      if (e.target.closest('.bball-restore-btn')) return;
+      const rect = canvas.getBoundingClientRect();
+      const lx = e.clientX - rect.left;
+      const ly = e.clientY - rect.top;
+      const dist = Math.hypot(lx - idleBall.x, ly - idleBall.y);
+      // Only start hold ring when pressing on/near the basketball itself
+      if (dist <= idleBall.r * 1.95) {
+        holdActive = true;
+        holdStartTime = performance.now();
+        holdStartX = e.clientX;
+        holdStartY = e.clientY;
+        holdProgress = 0;
+        if (!idleRaf) idleRaf = requestAnimationFrame(drawIdle);
       }
     });
 
     window.addEventListener('pointermove', (e) => {
+      // Cancel press-and-hold immediately if user is scrolling/dragging away
+      if (holdActive) {
+        const moved = Math.hypot(e.clientX - holdStartX, e.clientY - holdStartY);
+        if (moved > HOLD_MOVE_LIMIT) cancelHold();
+      }
       if (!arenaOpen || phase !== 'drag') return;
       const w = window.innerWidth;
       const h = window.innerHeight;
@@ -1079,14 +1340,64 @@
       recordSample(nx, ny);
     });
 
+    overlay.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('#bball-close-btn')) return;
+      e.preventDefault();
+      const dist = Math.hypot(e.clientX - ball.x, e.clientY - ball.y);
+      if (dist <= ball.r * 2.8 || phase === 'parked' || phase === 'idle') {
+        startDrag(e.clientX, e.clientY);
+      }
+    });
+
     window.addEventListener('pointerup', () => {
+      cancelHold();
       if (!arenaOpen || phase !== 'drag') return;
       releaseDrag();
     });
 
     window.addEventListener('pointercancel', () => {
+      cancelHold();
       if (!arenaOpen || phase !== 'drag') return;
       releaseDrag();
+    });
+
+    window.addEventListener('blur', () => {
+      cancelHold();
+      if (arenaOpen && phase === 'drag') releaseDrag();
+    });
+
+    // Bring Back Ball button click (respawns with soft drop-in bounce)
+    restoreBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      restoreBtn.classList.remove('is-visible');
+      ballDroppedByScroll = false;
+      scrollAnim = 'respawn';
+      respawnY = -getSharedBallRadius() * 1.6;
+      respawnVy = 2.5;
+      if (!idleRaf && !arenaOpen) idleRaf = requestAnimationFrame(drawIdle);
+    });
+
+    // Homepage Scroll-Top Bounce & Fall Across ENTIRE Website (rAF-throttled)
+    let scrollCheckTicking = false;
+    function checkScrollTopDrop() {
+      if (scrollCheckTicking) return;
+      scrollCheckTicking = true;
+      requestAnimationFrame(() => {
+        scrollCheckTicking = false;
+        if (holdActive) cancelHold(false);
+        if (arenaOpen || ballDroppedByScroll || scrollAnim !== 'none') return;
+        const rect = stage.getBoundingClientRect();
+        // Trigger once when scrolling down pushes the card up to the header edge
+        if (rect.top <= 74 && rect.bottom > 24) {
+          launchViewportFallFX();
+        }
+      });
+    }
+    window.addEventListener('scroll', checkScrollTopDrop, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && isVisible && !arenaOpen && !ballDroppedByScroll && !idleRaf) {
+        idleRaf = requestAnimationFrame(drawIdle);
+      }
     });
 
     closeBtn.addEventListener('click', closeArena);
@@ -1101,7 +1412,11 @@
       }
     });
 
-    const startLoop = () => { if (!idleRaf && isVisible && !arenaOpen) idleRaf = requestAnimationFrame(drawIdle); };
+    const startLoop = () => {
+      if (!idleRaf && isVisible && !arenaOpen && (!ballDroppedByScroll || scrollAnim !== 'none')) {
+        idleRaf = requestAnimationFrame(drawIdle);
+      }
+    };
     if ('IntersectionObserver' in window) {
       const obs = new IntersectionObserver((entries) => {
         isVisible = Boolean(entries[0] && entries[0].isIntersecting);
@@ -1734,10 +2049,11 @@
     let w = 0, h = 0, dpr = 1, t = 0, heroVisible = true, rafId = 0;
 
     function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       w = canvas.offsetWidth || window.innerWidth;
       h = canvas.offsetHeight || 460;
-      canvas.width = w * dpr; canvas.height = h * dpr;
+      canvas.width = Math.max(1, Math.floor(w * dpr));
+      canvas.height = Math.max(1, Math.floor(h * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
@@ -1754,20 +2070,20 @@
     }
 
     function draw() {
-      if (!heroVisible) { rafId = 0; return; }
+      if (!isVisible || document.hidden) { waveRaf = 0; return; }
       if (!state.motionPaused) t += 0.016;
       ctx.clearRect(0, 0, w, h);
       ctx.font = '12px "Share Tech Mono", monospace';
       const isMobileWave = w < 680;
-      const rows = isMobileWave ? 10 : 15;
+      const rows = isMobileWave ? 8 : 11;
       const surferX = (isMobileWave ? w * 0.5 : w * 0.28) + state.mouseX * (isMobileWave ? 22 : 40);
       let surferY = h * (isMobileWave ? 0.72 : 0.62), surferA = -0.2;
       for (let r = 0; r < rows; r++) {
         const baseY = isMobileWave
-          ? h * 0.44 + r * (h * 0.052)
-          : h * 0.14 + r * (h * 0.05);
+          ? h * 0.44 + r * (h * 0.062)
+          : h * 0.14 + r * (h * 0.065);
         const line = snippets[r % snippets.length].repeat(3);
-        const step = 7.6, maxCols = Math.min(Math.floor(w / step), line.length);
+        const step = isMobileWave ? 9.4 : 9.0, maxCols = Math.min(Math.floor(w / step), line.length);
         ctx.fillStyle = palette[r % palette.length];
         ctx.globalAlpha = 0.24 + (r / rows) * 0.62;
         for (let c = 0; c < maxCols; c++) {
@@ -1775,27 +2091,28 @@
           const wave = Math.sin(c * 0.065 + t * 1.6 + r * 0.35 + state.mouseX) * (isMobileWave ? 14 + r * 1.1 : 20 + r * 1.6) + Math.cos(c * 0.03 - t + r * 0.2) * (isMobileWave ? 8 : 12);
           const y = baseY + wave;
           ctx.fillText(line[(c + Math.floor(t * 14 + r * 7)) % line.length], x, y);
-          if (r === (isMobileWave ? 6 : 10) && Math.abs(x - surferX) < step) {
+          if (r === (isMobileWave ? 5 : 8) && Math.abs(x - surferX) < step) {
             surferY = y - 18; surferA = Math.cos(c * 0.065 + t * 1.6 + r * 0.35 + state.mouseX) * 0.32;
           }
         }
       }
       ctx.globalAlpha = 1; drawSurfer(surferX, surferY, surferA);
-      if (isVisible) {
-        waveRaf = requestAnimationFrame(draw);
-      } else {
-        waveRaf = 0;
-      }
+      waveRaf = requestAnimationFrame(draw);
     }
     let isVisible = true, waveRaf = 0;
-    const startWave = () => { if (!waveRaf && isVisible) waveRaf = requestAnimationFrame(draw); };
+    const startWave = () => { if (!waveRaf && isVisible && !document.hidden) waveRaf = requestAnimationFrame(draw); };
     if ('IntersectionObserver' in window) {
       const obs = new IntersectionObserver((entries) => {
         isVisible = Boolean(entries[0] && entries[0].isIntersecting);
         if (isVisible) startWave();
-      }, { rootMargin: '120px' });
+        else if (waveRaf) { cancelAnimationFrame(waveRaf); waveRaf = 0; }
+      }, { rootMargin: '100px' });
       obs.observe(canvas);
     }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && waveRaf) { cancelAnimationFrame(waveRaf); waveRaf = 0; }
+      else if (!document.hidden && isVisible) startWave();
+    });
     resize(); window.addEventListener('resize', resize, { passive: true }); startWave();
   }
 
@@ -2269,11 +2586,11 @@
 
     function resize() {
       const rect = stage.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       w = Math.max(280, rect.width || 620);
       h = Math.max(280, rect.height || 620);
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
+      canvas.width = Math.max(1, Math.floor(w * dpr));
+      canvas.height = Math.max(1, Math.floor(h * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
@@ -2390,7 +2707,7 @@
         lp.el.style.opacity = isActive ? '1' : (0.30 + depth * 0.70).toFixed(2);
         lp.el.style.zIndex = isActive ? '180' : String(Math.round(depth * 100));
       }
-      if (isVisible) {
+      if (isVisible && !document.hidden) {
         globeRaf = requestAnimationFrame(draw);
       } else {
         globeRaf = 0;
@@ -2398,14 +2715,19 @@
     }
 
     let isVisible = true, globeRaf = 0;
-    const startGlobe = () => { if (!globeRaf && isVisible) globeRaf = requestAnimationFrame(draw); };
+    const startGlobe = () => { if (!globeRaf && isVisible && !document.hidden) globeRaf = requestAnimationFrame(draw); };
     if ('IntersectionObserver' in window) {
       const obs = new IntersectionObserver((entries) => {
         isVisible = Boolean(entries[0] && entries[0].isIntersecting);
         if (isVisible) startGlobe();
+        else if (globeRaf) { cancelAnimationFrame(globeRaf); globeRaf = 0; }
       }, { rootMargin: '120px' });
       obs.observe(stage || canvas);
     }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && globeRaf) { cancelAnimationFrame(globeRaf); globeRaf = 0; }
+      else if (!document.hidden && isVisible) startGlobe();
+    });
     resize();
     window.addEventListener('resize', resize, { passive: true });
     startGlobe();
