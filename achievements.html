@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Achievements &amp; Certificates · Omar Faruk Miah</title>
+  <meta name="description" content="Verified certificates, international olympiads, AI credentials, quiz competitions, and awards earned by Omar Faruk Miah (Rifat Hassan)."/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="icon" type="image/png" href="assets/images/ico.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png"/>
+  <link rel="manifest" href="manifest.json"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/style.css?v=16.2"/>
+  <link rel="stylesheet" href="assets/css/achievements.css?v=2.1"/>
+  <script src="assets/js/layout.js?v=15.5"></script>
+
+  <!-- Loader Failsafe -->
+  <script>
+    (function() {
+      function hideLoader() {
+        var l = document.getElementById('loader');
+        if (l) {
+          l.classList.add('loaded', 'hidden');
+          l.style.opacity = '0';
+          l.style.pointerEvents = 'none';
+          setTimeout(function() { l.style.display = 'none'; }, 300);
+        }
+        document.body.classList.add('is-loaded');
+        document.body.style.overflow = '';
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function() { setTimeout(hideLoader, 300); });
+      } else {
+        setTimeout(hideLoader, 250);
+      }
+      window.addEventListener('load', hideLoader);
+      setTimeout(hideLoader, 1000);
+    })();
+  </script>
+</head>
+<body id="top">
+  <!-- Mobile Drawer (hydrated by layout.js) -->
+  <div class="mmenu-overlay" id="mm-overlay" onclick="cMM()"></div>
+  <aside class="mmenu" id="mm" aria-label="Mobile navigation"></aside>
+
+  <!-- Floating Pill Global Header (hydrated by layout.js) -->
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero section" style="padding-top:122px;padding-bottom:20px">
+      <div class="ctr">
+        <div class="ach-hero-panel">
+          <div class="section-kicker">// Achievements &amp; Verified Credentials</div>
+          <h1 class="section-title" style="margin-bottom:10px">Certificates, olympiads &amp; honors.</h1>
+          <p class="section-sub" style="max-width:680px">A curated gallery of international STEM competitions, AI &amp; design credentials, national quizzes, and recognitions. Click any card to inspect full details, or verify credentials directly with one-click ID copy.</p>
+
+          <div class="ach-stats-row">
+            <div class="ach-stat-box">
+              <div class="ach-stat-ico">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              </div>
+              <div>
+                <strong id="ach-stat-total">9</strong>
+                <span>Certificates</span>
+              </div>
+            </div>
+            <div class="ach-stat-box">
+              <div class="ach-stat-ico">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <div>
+                <strong id="ach-stat-featured">5</strong>
+                <span>Featured</span>
+              </div>
+            </div>
+            <div class="ach-stat-box">
+              <div class="ach-stat-ico">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <div>
+                <strong id="ach-stat-cats">9</strong>
+                <span>Categories</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:10px">
+      <div class="ctr">
+        <div class="ach-toolbar">
+          <div class="ach-search-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="ach-search" placeholder="Search certificates by title, issuer, skill, year, or ID..." aria-label="Search certificates" autocomplete="off"/>
+            <button type="button" id="ach-search-clear" class="ach-search-clear" aria-label="Clear search" hidden>&times;</button>
+          </div>
+          <div class="ach-filters" id="ach-filters" role="tablist" aria-label="Filter certificates by category"></div>
+        </div>
+        <div class="ach-grid" id="ach-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer-mount"></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/portfolio-data.js?v=14.8" defer></script>
+  <script src="assets/js/achievements-data.js?v=2.1" defer></script>
+  <script src="assets/js/achievements.js?v=2.1" defer></script>
+  <script src="assets/js/script.js?v=16.1" defer></script>
+</body>
+</html>

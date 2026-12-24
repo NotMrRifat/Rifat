@@ -2052,20 +2052,25 @@ body {
 .cs-modal-overlay {
   position: fixed;
   inset: 0;
-  z-index: 900;
-  background: rgba(3, 7, 18, 0.78);
-  backdrop-filter: blur(10px);
+  z-index: 10000;
+  background: rgba(3, 7, 18, 0.80);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: max(20px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 .cs-modal-overlay.open { display: flex; }
 .cs-modal {
   position: relative;
   width: min(680px, 100%);
-  max-height: 88vh;
+  max-height: min(88dvh, 760px);
+  margin: auto;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   background: linear-gradient(155deg, rgba(11, 19, 34, 0.98), rgba(4, 8, 18, 0.99));
   border: 1px solid var(--border-strong);
   border-radius: 20px;
@@ -2080,13 +2085,14 @@ body {
 }
 .cs-modal-close {
   position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.04);
+  top: 14px;
+  right: 14px;
+  z-index: 10;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.08);
   color: var(--ink);
   cursor: pointer;
   display: inline-flex;
@@ -4643,6 +4649,11 @@ html:not([data-mode="light"]) .chat-chip:hover {
   border-radius: 3px !important;
 }
 #toolkit .toolkit-skill-panel {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
   margin-top: 18px;
   padding: 16px 18px;
   border-radius: var(--r-md, 14px);
@@ -4667,6 +4678,7 @@ html:not([data-mode="light"]) .chat-chip:hover {
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
+  min-width: 0;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--border);
 }
@@ -4687,6 +4699,7 @@ html:not([data-mode="light"]) .chat-chip:hover {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
+  overflow-wrap: anywhere;
 }
 #toolkit .tsp-count {
   font-style: normal;
@@ -4704,13 +4717,13 @@ html:not([data-mode="light"]) .chat-chip:hover {
 }
 #toolkit .tsp-close {
   flex: 0 0 auto;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   border-radius: 8px;
   border: 1px solid var(--border);
   background: transparent;
   color: var(--ink-dim);
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   line-height: 1;
   cursor: pointer;
   transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
@@ -4727,14 +4740,19 @@ html:not([data-mode="light"]) .chat-chip:hover {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-height: 250px;
+  max-height: 260px;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  min-width: 0;
 }
 #toolkit .tsp-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
   padding: 9px 11px;
   border-radius: 10px;
   border: 1px solid var(--border);
@@ -4745,6 +4763,7 @@ html:not([data-mode="light"]) .chat-chip:hover {
   border-radius: 3px !important;
 }
 #toolkit .tsp-meta {
+  flex: 1 1 auto;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -4761,9 +4780,12 @@ html:not([data-mode="light"]) .chat-chip:hover {
   font-family: var(--fmono);
   font-size: 0.68rem;
   color: var(--ink-dim);
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 #toolkit .tsp-link {
   flex: 0 0 auto;
@@ -4801,12 +4823,23 @@ html:not([data-mode="light"]) .chat-chip:hover {
 #toolkit .tsp-all:hover {
   color: var(--accent);
 }
+#toolkit {
+  overflow-x: clip;
+}
+#toolkit .globe-copy {
+  min-width: 0;
+  max-width: 100%;
+}
 @media (max-width: 900px) {
   #toolkit .globe-section {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   #toolkit .globe-stage {
     width: min(440px, 100%);
+    max-width: 100%;
+  }
+  #toolkit .globe-labels {
+    overflow: hidden;
   }
 }
 
