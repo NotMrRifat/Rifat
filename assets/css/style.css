@@ -5598,3 +5598,154 @@ html[data-radius="sharp"] .cmdk-modal {
     scroll-behavior: auto !important;
   }
 }
+
+/* ── Zero-Flash Bilingual Switcher (EN / বাংলা) ────────────── */
+html.i18n-pending body { opacity: 0 !important; }
+html[data-lang="bn"],
+html[data-lang="bn"] body {
+  font-family: 'Hind Siliguri', 'Inter', system-ui, -apple-system, sans-serif;
+}
+html[data-lang="bn"] h1,
+html[data-lang="bn"] h2,
+html[data-lang="bn"] h3,
+html[data-lang="bn"] h4,
+html[data-lang="bn"] .section-title,
+html[data-lang="bn"] .stitle {
+  font-family: 'Hind Siliguri', 'Orbitron', 'Inter', sans-serif;
+  letter-spacing: 0;
+}
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  gap: 2px;
+}
+html[data-mode="light"] .lang-switch {
+  border-color: rgba(15, 23, 42, 0.14);
+  background: rgba(15, 23, 42, 0.04);
+}
+.lang-btn {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  opacity: 0.72;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  line-height: 1.1;
+  transition: opacity 0.18s ease, background 0.18s ease, color 0.18s ease;
+  font-family: 'Hind Siliguri', 'Inter', sans-serif;
+}
+.lang-btn:hover { opacity: 1; }
+.lang-btn.is-active {
+  opacity: 1;
+  background: var(--accent, #38bdf8);
+  color: #050911;
+}
+.mmenu-lang-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 8px;
+}
+.mmenu-lang-bar .lang-btn {
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 12px;
+  text-align: center;
+}
+.mmenu-lang-bar .lang-btn.is-active {
+  border-color: transparent;
+  background: var(--accent, #38bdf8);
+  color: #050911;
+}
+@media (max-width: 900px) {
+  .site-header .lang-switch { display: none; }
+}
+
+/* ── Desktop Language Dropdown (Compact Glass Pill) ────────── */
+.lang-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.lang-dd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.2;
+  transition: border-color 0.18s ease, background 0.18s ease;
+  font-family: 'Hind Siliguri', 'Inter', sans-serif;
+}
+html[data-mode="light"] .lang-dd-btn {
+  border-color: rgba(15, 23, 42, 0.14);
+  background: rgba(15, 23, 42, 0.04);
+}
+.lang-dd-btn:hover {
+  border-color: var(--accent, #38bdf8);
+  background: rgba(56, 189, 248, 0.1);
+}
+.lang-dd-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 132px;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(8, 13, 24, 0.94);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  display: none;
+  flex-direction: column;
+  gap: 3px;
+  z-index: 1200;
+}
+html[data-mode="light"] .lang-dd-menu {
+  border-color: rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+}
+.lang-dropdown.is-open .lang-dd-menu {
+  display: flex;
+}
+.lang-dd-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  font-family: 'Hind Siliguri', 'Inter', sans-serif;
+}
+.lang-dd-item:hover {
+  background: rgba(56, 189, 248, 0.12);
+}
+.lang-dd-item.is-active {
+  background: var(--accent, #38bdf8);
+  color: #050911;
+}
+@media (max-width: 900px) {
+  .site-header .lang-dropdown { display: none; }
+}

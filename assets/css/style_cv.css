@@ -718,3 +718,44 @@ html, body {
   55% { transform: translate(-50%, 3px) scaleY(1.08); }
   100% { transform: translate(-50%, 1.5px) scaleY(1); }
 }
+
+/* ── Resume Bilingual Toggle & Zero-Flash ─────────────────── */
+html.i18n-pending body { opacity: 0 !important; }
+html[data-lang="bn"],
+html[data-lang="bn"] body {
+  font-family: 'Hind Siliguri', 'Inter', sans-serif;
+}
+html[data-lang="bn"] h1,
+html[data-lang="bn"] h2,
+html[data-lang="bn"] h3,
+html[data-lang="bn"] .section-title {
+  font-family: 'Hind Siliguri', 'Poppins', 'Inter', sans-serif;
+}
+.cv-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.55);
+  gap: 2px;
+  margin-right: 10px;
+}
+.cv-lang-switch .lang-btn {
+  border: 0;
+  background: transparent;
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: 'Hind Siliguri', 'Inter', sans-serif;
+}
+.cv-lang-switch .lang-btn.is-active {
+  background: #38bdf8;
+  color: #050911;
+}
+@media print {
+  .cv-lang-switch { display: none !important; }
+}

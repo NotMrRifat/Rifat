@@ -1792,7 +1792,7 @@
       {
         id: 'cv',
         keys: ['cv', 'resume', 'pdf', 'download', 'print', 'a4', 'সিভি'],
-        reply: "You can view Omar's interactive Resume at /cv — clicking Print/Download outputs a crisp single-page white A4 PDF!",
+        reply: "You can view Omar's interactive Resume at /resume — clicking Print/Download outputs a crisp single-page white A4 PDF!",
         next: ['Education background', 'Core tech stack', 'How to hire him?']
       },
       {
@@ -2163,7 +2163,7 @@
       if (state.termTab === 'zsh') {
         if (lower === 'help' || lower === '/help') appendLine(cmd, 'Commands: fastfetch, ls, whoami, projects, bots, ventures, skills, time, contact, clear');
         else if (lower === 'fastfetch') appendLine(cmd, `OMAR FARUK (Rifat Hassan) @ omarfaruk.dev.bd\nTheme: Midnight Obsidian + Ice Blue + Soft Champagne\nLocation: ${profile.location || 'Tongi, Bangladesh'}\nEducation: HSC Science · Dakhil Science`);
-        else if (lower === 'ls') appendLine(cmd, 'index.html  about.html  projects.html  bots.html  business.html  contact.html  cv.html  assets/  tools/  legal/  archive/');
+        else if (lower === 'ls') appendLine(cmd, 'index.html  about.html  projects.html  bots.html  business.html  contact.html  resume.html  assets/  tools/  legal/  archive/');
         else if (lower === 'whoami') appendLine(cmd, 'Omar Faruk Miah (Rifat Hassan) — developer & AI automation builder.');
         else if (lower === 'projects') appendLine(cmd, (data.projects || []).map((p) => `• ${p.title} (${p.category})`).join('\n'));
         else if (lower === 'bots') appendLine(cmd, (data.bots || []).map((b) => `• ${b.name} — ${b.statusText}`).join('\n'));
@@ -2176,7 +2176,7 @@
       }
       if (lower === '/help' || lower === 'help') appendLine(cmd, 'Commands: /about, /projects, /bots, /tools, /ventures, /skills, /resume, /social, /time, /contact, /clear');
       else if (lower === '/about') appendLine(cmd, 'Omar Faruk Miah (Rifat Hassan) — Full-Stack Developer & AI Automation Engineer from Tongi, Bangladesh.');
-      else if (lower === '/resume') appendLine(cmd, 'Open cv.html for the interactive web resume — prints cleanly to one A4 PDF page.');
+      else if (lower === '/resume') appendLine(cmd, 'Open resume.html for the interactive web resume — prints cleanly to one A4 PDF page.');
       else if (lower === '/bots' || lower.includes('bot')) appendLine(cmd, (data.bots || []).map((b) => `• ${b.name}: ${b.category}`).join('\n'));
       else if (lower === '/ventures' || lower.includes('venture')) appendLine(cmd, (data.businesses || []).map((v) => `• ${v.name} — ${v.category}`).join('\n'));
       else if (lower === '/social') appendLine(cmd, 'GitHub, LinkedIn, Telegram, Facebook, Instagram: @NotMrRifat\nYouTube: @NonTechRifat');
@@ -3548,7 +3548,7 @@
         { label: 'Projects Showcase', meta: 'Page', run: () => { window.location.href = 'projects.html'; } },
         { label: 'Bots & GitHub Live', meta: 'Page', run: () => { window.location.href = 'bots.html'; } },
         { label: 'Business Ventures', meta: 'Page', run: () => { window.location.href = 'business.html'; } },
-        { label: 'Resume / CV', meta: 'Page', run: () => { window.location.href = 'cv.html'; } },
+        { label: 'Resume / CV', meta: 'Page', run: () => { window.location.href = 'resume.html'; } },
         { label: 'Contact & Inquiry', meta: 'Page', run: () => { window.location.href = 'contact.html'; } },
         {
           label: 'Toggle Light / Dark Mode',

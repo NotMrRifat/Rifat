@@ -24,7 +24,7 @@
 - [Bots & AI Automation](https://omarfaruk.dev.bd/bots): Telegram bots, website AI chatbots, crypto alert systems, and n8n pipelines.
 - [Business Ventures](https://omarfaruk.dev.bd/business): Rifat Industry and active digital/retail brands.
 - **Achievements & Certificates:** `/achievements` (achievements.html) — Curated gallery of verified international olympiads, AI credentials, national quizzes, and honors.
-- [Resume / CV (A4 Printable PDF)](https://omarfaruk.dev.bd/cv): ATS-friendly structured curriculum vitae.
+- [Resume / CV (A4 Printable PDF)](https://omarfaruk.dev.bd/resume): ATS-friendly structured curriculum vitae.
 - [Contact](https://omarfaruk.dev.bd/contact): Project inquiries, automation consulting, and collaboration.
 
 ## Live Free Browser Tools

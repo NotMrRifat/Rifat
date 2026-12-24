@@ -19,16 +19,16 @@
     </script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/style_cv.css?v=14.7">
+    <link rel="stylesheet" href="assets/css/style_cv.css?v=14.8">
     <link rel="icon" type="image/png" href="assets/images/ico.png"/>
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png"/>
   <link rel="manifest" href="manifest.json"/>
-  <link rel="canonical" href="https://omarfaruk.dev.bd/cv">
+  <link rel="canonical" href="https://omarfaruk.dev.bd/resume">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Omar Faruk Miah">
   <meta property="og:title" content="Resume — Omar Faruk Miah">
   <meta property="og:description" content="Full-Stack Developer & AI Automation Engineer resume (A4 printable PDF view).">
-  <meta property="og:url" content="https://omarfaruk.dev.bd/cv">
+  <meta property="og:url" content="https://omarfaruk.dev.bd/resume">
   <meta property="og:image" content="https://omarfaruk.dev.bd/assets/images/og-preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -46,7 +46,7 @@
     "@type": "Person",
     "name": "Omar Faruk Miah",
     "alternateName": "Rifat Hassan",
-    "url": "https://omarfaruk.dev.bd/cv",
+    "url": "https://omarfaruk.dev.bd/resume",
     "image": "https://omarfaruk.dev.bd/assets/images/og-preview.jpg",
     "jobTitle": "Full-Stack Developer & AI Automation Engineer",
     "email": "mailto:md.rifat@myself.com",
@@ -88,6 +88,26 @@
     ]
   }
   </script>
+<script>
+  (function () {
+    try {
+      var p = (window.location.pathname || '').toLowerCase();
+      var l = (p === '/bn' || p.indexOf('/bn/') === 0) ? 'bn'
+            : (p === '/en' || p.indexOf('/en/') === 0) ? 'en'
+            : (new URLSearchParams(window.location.search).get('lang') || localStorage.getItem('omar_lang') || 'en');
+      if (l !== 'bn') l = 'en';
+      document.documentElement.setAttribute('lang', l);
+      document.documentElement.setAttribute('data-lang', l);
+      window.OMAR_LANG = l;
+      if (l === 'bn') {
+        document.documentElement.classList.add('i18n-pending');
+        setTimeout(function () { document.documentElement.classList.remove('i18n-pending'); }, 220);
+      }
+    } catch (e) {}
+  })();
+</script>
+<script src="assets/js/i18n-bn.js?v=1.1"></script>
+<script src="assets/js/i18n.js?v=2.0"></script>
 </head>
 <body>
 
@@ -95,14 +115,20 @@
     <a href="index.html" class="back-btn">
         <i class="fas fa-arrow-left"></i> Return to Portfolio
     </a>
-    <button type="button" class="print-btn cv-print-inline" id="cv-print-btn" onclick="triggerCvPrint()">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <div class="cv-lang-switch" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-set-lang="bn">বাংলা</button>
+      </div>
+      <button type="button" class="print-btn cv-print-inline" id="cv-print-btn" onclick="triggerCvPrint()">
         <span class="cv-mini-printer" aria-hidden="true">
             <span class="cv-mp-top"></span>
             <span class="cv-mp-body"><span class="cv-mp-led"></span><span class="cv-mp-slot"></span></span>
             <span class="cv-mp-paper"></span>
         </span>
         <span class="cv-print-label" id="cv-print-label">Print / Save as PDF</span>
-    </button>
+      </button>
+    </div>
 </div>
 
 <div class="page">
@@ -313,6 +339,15 @@
 
     window.addEventListener('afterprint', resetBtn);
   })();
+</script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (typeof window.setSiteLang === 'function') window.setSiteLang(btn.getAttribute('data-set-lang'));
+      });
+    });
+  });
 </script>
 </body>
 </html>

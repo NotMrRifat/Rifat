@@ -11,7 +11,29 @@
       ],
       "destination": "https://omarfaruk.dev.bd/:path*",
       "permanent": true
+    },
+    {
+      "source": "/cv",
+      "destination": "/resume",
+      "permanent": true
+    },
+    {
+      "source": "/cv.html",
+      "destination": "/resume",
+      "permanent": true
     }
+  ],
+  "rewrites": [
+    { "source": "/bn/assets/:path*", "destination": "/assets/:path*" },
+    { "source": "/en/assets/:path*", "destination": "/assets/:path*" },
+    { "source": "/bn/tools/:path*",  "destination": "/tools/:path*" },
+    { "source": "/en/tools/:path*",  "destination": "/tools/:path*" },
+    { "source": "/bn/api/:path*",    "destination": "/api/:path*" },
+    { "source": "/en/api/:path*",    "destination": "/api/:path*" },
+    { "source": "/bn",               "destination": "/index.html" },
+    { "source": "/en",               "destination": "/index.html" },
+    { "source": "/bn/:page",         "destination": "/:page" },
+    { "source": "/en/:page",         "destination": "/:page" }
   ],
   "headers": [
     {

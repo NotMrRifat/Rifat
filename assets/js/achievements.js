@@ -511,4 +511,13 @@
     initCarousel();
     initGridPage();
   });
+
+  window.addEventListener('omar:langchange', () => {
+    const car = document.getElementById('achievements-carousel');
+    if (car) car.innerHTML = '';
+    const flt = document.getElementById('ach-filters');
+    if (flt) flt.innerHTML = '';
+    initCarousel();
+    initGridPage();
+  });
 })();
