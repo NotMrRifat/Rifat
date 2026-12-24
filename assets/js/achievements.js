@@ -243,10 +243,7 @@
       <div class="ach-control-bar">
         <div class="ach-meta-top">
           <span class="ach-counter" id="ach-counter">01 / ${String(total).padStart(2, '0')}</span>
-          <span id="ach-meta-cat"></span>
         </div>
-        <div class="ach-active-meta" id="ach-active-meta"></div>
-        <div class="ach-quick-verify" id="ach-quick-verify"></div>
         <div class="ach-progress-track"><div class="ach-progress-fill" id="ach-progress-fill"></div></div>
         <div class="ach-dots" id="ach-dots">
           ${list.map((_, i) => `<button type="button" class="ach-dot" data-ach-dot="${i}" aria-label="Show certificate ${i + 1}"></button>`).join('')}
@@ -256,10 +253,7 @@
 
     const slides = Array.from(wrap.querySelectorAll('.ach-slide'));
     const dots = Array.from(wrap.querySelectorAll('.ach-dot'));
-    const meta = wrap.querySelector('#ach-active-meta');
-    const metaCat = wrap.querySelector('#ach-meta-cat');
     const counter = wrap.querySelector('#ach-counter');
-    const quickVerify = wrap.querySelector('#ach-quick-verify');
     const progFill = wrap.querySelector('#ach-progress-fill');
     const prevBtn = wrap.querySelector('#ach-prev');
     const nextBtn = wrap.querySelector('#ach-next');
@@ -292,23 +286,7 @@
 
       dots.forEach((d, i) => d.classList.toggle('is-active', i === current));
 
-      const item = list[current];
-      const loc = item[lang] || item.en;
       if (counter) counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
-      if (metaCat) metaCat.textContent = loc.categoryLabel;
-      if (meta) {
-        meta.innerHTML = `<strong>${esc(loc.shortTitle || loc.title)}</strong><span>${esc(loc.issuer)} &middot; ${esc(loc.date)}</span>`;
-      }
-      if (quickVerify) {
-        if (item.credentialId && item.verifyUrl) {
-          quickVerify.innerHTML = `
-            <button type="button" class="ach-copy-btn" data-copy-cred="${esc(item.credentialId)}">${copyIcon}<span>${esc(item.credentialId)}</span></button>
-            <a class="ach-verify-link" href="${esc(item.verifyUrl)}" target="_blank" rel="noopener noreferrer">${lang === 'bn' ? 'ভেরিফাই ↗' : 'Verify ↗'}</a>`;
-          bindCopyButtons(quickVerify);
-        } else {
-          quickVerify.innerHTML = '';
-        }
-      }
     }
 
     function go(delta) {

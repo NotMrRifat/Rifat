@@ -1875,21 +1875,32 @@
       return row;
     }
 
+    function trChip(label) {
+      try {
+        const lang = (typeof window.getSiteLang === 'function') ? window.getSiteLang() : (window.OMAR_LANG || 'en');
+        if (lang === 'bn' && window.OMAR_I18N_BN && window.OMAR_I18N_BN[label]) {
+          return window.OMAR_I18N_BN[label];
+        }
+      } catch (e) {}
+      return label;
+    }
+
     function renderQuickChips(items) {
       if (!quick) return;
       const list = (items && items.length) ? items : ['Who is Omar / Rifat?', 'Top projects & tools', 'How to hire him?'];
       quick.innerHTML = '';
       list.forEach((label) => {
+        const display = trChip(label);
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'chat-chip';
-        b.textContent = label;
-        b.addEventListener('click', () => ask(label));
+        b.textContent = display;
+        b.addEventListener('click', () => ask(display, label));
         quick.appendChild(b);
       });
     }
 
-    function ask(raw) {
+    function ask(raw, matchQuery) {
       const text = String(raw || '').trim();
       if (!text) return;
       appendMsg(text, 'user');
@@ -1901,7 +1912,7 @@
       msgs.appendChild(typing);
       msgs.scrollTo({ top: msgs.scrollHeight, behavior: 'smooth' });
 
-      const match = findBestAnswer(text);
+      const match = findBestAnswer(matchQuery || text);
       setTimeout(() => {
         typing.remove();
         appendMsg(match.reply, 'bot');
