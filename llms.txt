@@ -1,0 +1,67 @@
+# Omar Faruk Miah (Rifat Hassan)
+
+> Full-Stack Developer, AI Automation Engineer, and Founder of Rifat Industry based in Tongi, Gazipur, Bangladesh. Builds web applications, interactive 3D experiences, privacy-first browser tools, Telegram automation bots, and n8n AI workflows.
+
+## Identity & Contact
+- **Full Name:** Omar Faruk Miah
+- **Known As / Alias:** Rifat Hassan
+- **Role:** Full-Stack Developer, AI Automation Engineer, Tech Entrepreneur
+- **Location:** Tongi, Gazipur-1712, Bangladesh
+- **Email:** md.rifat@myself.com
+- **Phone:** +880 1814-892163
+- **Website:** https://omarfaruk.dev.bd/
+- **GitHub:** https://github.com/NotMrRifat
+- **LinkedIn:** https://www.linkedin.com/in/NotMrRifat
+- **Facebook:** https://www.facebook.com/NotMrRifat
+- **Telegram:** https://t.me/NotMrRifat
+- **YouTube:** @NonTechRifat
+- **Languages:** Bangla (Native), English (Professional), Hindi (Conversational)
+
+## Core Site Pages
+- [Home & Portfolio](https://omarfaruk.dev.bd/): Overview, interactive showcase, selected work, toolkit globe, and featured achievements.
+- [About](https://omarfaruk.dev.bd/about): Engineering philosophy, journey, and technical background.
+- [Projects & Free Tools](https://omarfaruk.dev.bd/projects): Full-stack web applications, open-source utilities, and interactive demos.
+- [Bots & AI Automation](https://omarfaruk.dev.bd/bots): Telegram bots, website AI chatbots, crypto alert systems, and n8n pipelines.
+- [Business Ventures](https://omarfaruk.dev.bd/business): Rifat Industry and active digital/retail brands.
+- **Achievements & Certificates:** `/achievements` (achievements.html) — Curated gallery of verified international olympiads, AI credentials, national quizzes, and honors.
+- [Resume / CV (A4 Printable PDF)](https://omarfaruk.dev.bd/cv): ATS-friendly structured curriculum vitae.
+- [Contact](https://omarfaruk.dev.bd/contact): Project inquiries, automation consulting, and collaboration.
+
+## Live Free Browser Tools
+- [StyPhoto Resizer](https://omarfaruk.dev.bd/tools/StyResizer): 100% client-side image resizer using HTML5 Canvas API (exact px/cm/in crop, target-KB compression, 300 DPI export).
+- [Focus Clock](https://omarfaruk.dev.bd/tools/timer): Drift-free Pomodoro countdown timer powered by Web Audio API.
+- [PLO Routine Hub](https://omarfaruk.dev.bd/tools/pilodetailsnode): Mobile-first bilingual study routine and syllabus hub with print-ready layouts.
+
+## Ventures & Experience
+- **Founder & Lead Developer — Rifat Industry (2024 – Present):** Parent group overseeing digital and retail brands including **TechyTuki** (https://techytuki.com/ — IT, SaaS & free tools), **Ruh-e-Khushbu** (ruhekhushbu.com — attar, perfume oils & Sunnah lifestyle), **Elite ProGen** (AI automation agency), and **StyMetics** (fashion e-commerce storefront).
+- **Full-Stack & AI Automation Engineer — Elite ProGen (2026 – Present):** Designing and shipping custom web apps, interactive UI/UX systems, AI customer support assistants, Telegram automation bots, and self-healing n8n webhook pipelines.
+- **Technical Content Creator — @NonTechRifat:** Educational tech videos with automated research, scripting, and publishing workflows using Python and GitHub Actions.
+
+## Flagship Projects
+- **Studious AI Tracker:** Full-stack React & Firebase study app with AI routine generation, focus timer analytics, cloud sync, and JSON progress backups.
+- **StyMetics E-Commerce:** High-speed fashion storefront built with React, Vite, and Firebase featuring real-time variant selection (size, color, stock), wishlist, and admin dashboard.
+- **StyPhoto Resizer:** Privacy-first client-side browser image studio (HTML5 Canvas API, target-KB compression, 300 DPI export).
+- **Tenant Billing Generator:** Multi-tenant electricity distribution and billing manager with automated client-side PDF invoice generation via PDF.js.
+- **Focus Clock & PLO Routine Hub:** Drift-free Pomodoro timer (Web Audio API) and bilingual printable syllabus hub.
+- **Telegram Bot & Automation Suite:** AI customer support bots, scheduled channel managers, crypto price alert bots, and n8n webhook pipelines.
+
+## Technical Skills
+- **Frontend & Web:** HTML5, CSS3, Tailwind CSS, JavaScript (ES6+), React.js, Vite, Three.js, GSAP, Lenis, Canvas API, PDF.js, Responsive UI/UX.
+- **Backend, AI & Automation:** Python, Node.js, Firebase (Firestore, Auth, Hosting), SQLite, OpenAI API, Gemini API, Telegram Bot API, n8n, REST APIs, Webhooks, AI Agents, Prompt Engineering.
+- **Programming & DevOps:** C++, Git & GitHub, GitHub Actions, Vercel, JSON, Web Audio API, Local Storage, VS Code.
+- **Design & Creative:** Figma, Photoshop, Canva Pro, Rive, Editorial Typography, Design Systems.
+
+## Education
+- **Higher Secondary Certificate (HSC), Science** — Tongi Government College (2024 – 2026)
+- **Dakhil (Secondary Level), Science** — Tamirul Millat Kamil Madrasah (2022 – 2024)
+
+## Verified Achievements & Certificates (9)
+1. **International Physics Competition 2026 — Qualification Round** (Special Honour Certificate) — International Physics Competition (IPhyC) | 16 November 2026 | Credential ID: `QR-2026-1044DCECA076` | Verify: https://iphyc.org/verify
+2. **International Youth Math Challenge 2026 — Qualification Round** (Special Honour Certificate) — International Youth Math Challenge (IYMC) | 12 October 2026 | Credential ID: `QR-2026-103A9C513691` | Verify: https://iymc.info/en/verify
+3. **AI Essentials 2026** (Certified Course Completion) — Canva Design School | 21 December 2026 | Credential ID: `307977`
+4. **Art of Communication — Certificate of Excellence** — Grameenphone Academy | 14 March 2026
+5. **Introduction to 2D Animation — Certificate of Excellence** — Grameenphone Academy (Animation with Shinchon) | 10 August 2025
+6. **BUFT National Quiz Competition (BNQC 2.0), 2026** — BGMEA University of Fashion & Technology (BUFT) | 25 October 2026
+7. **BUFT National Quiz Competition (BNQC), 2025** — BGMEA University of Fashion & Technology (BUFT) | 2025
+8. **Youth Idea Contest – 2026** — Bangladesh Islami Chhatrashibir, Jagannath University Campus | 06 February 2026
+9. **Math Olympiad — Al-Khwarizmi Science Fest 2025** (Higher Secondary) — Central Science Department, Bangladesh Islami Chhatrashibir | 29–30 January 2026 | Reg. No: `270031`
