@@ -14,38 +14,13 @@
       "permanent": true
     },
     { "source": "/cv", "destination": "/resume", "permanent": true },
-    { "source": "/cv.html", "destination": "/resume", "permanent": true }
-  ],
-  "rewrites": [
-    { "source": "/bn/assets/:path*", "destination": "/assets/:path*" },
-    { "source": "/en/assets/:path*", "destination": "/assets/:path*" },
-    { "source": "/bn/tools/:path*",  "destination": "/tools/:path*" },
-    { "source": "/en/tools/:path*",  "destination": "/tools/:path*" },
-    { "source": "/bn/api/:path*",    "destination": "/api/:path*" },
-    { "source": "/en/api/:path*",    "destination": "/api/:path*" },
-
-    { "source": "/bn",               "destination": "/index.html" },
-    { "source": "/bn/",              "destination": "/index.html" },
-    { "source": "/en",               "destination": "/index.html" },
-    { "source": "/en/",              "destination": "/index.html" },
-
-    { "source": "/bn/about",         "destination": "/about.html" },
-    { "source": "/en/about",         "destination": "/about.html" },
-    { "source": "/bn/projects",      "destination": "/projects.html" },
-    { "source": "/en/projects",      "destination": "/projects.html" },
-    { "source": "/bn/achievements",  "destination": "/achievements.html" },
-    { "source": "/en/achievements",  "destination": "/achievements.html" },
-    { "source": "/bn/bots",          "destination": "/bots.html" },
-    { "source": "/en/bots",          "destination": "/bots.html" },
-    { "source": "/bn/business",      "destination": "/business.html" },
-    { "source": "/en/business",      "destination": "/business.html" },
-    { "source": "/bn/contact",       "destination": "/contact.html" },
-    { "source": "/en/contact",       "destination": "/contact.html" },
-    { "source": "/bn/resume",        "destination": "/resume.html" },
-    { "source": "/en/resume",        "destination": "/resume.html" },
-
-    { "source": "/bn/:page.html",    "destination": "/:page.html" },
-    { "source": "/en/:page.html",    "destination": "/:page.html" }
+    { "source": "/cv.html", "destination": "/resume", "permanent": true },
+    { "source": "/bn", "destination": "/?lang=bn", "permanent": false },
+    { "source": "/bn/", "destination": "/?lang=bn", "permanent": false },
+    { "source": "/en", "destination": "/?lang=en", "permanent": false },
+    { "source": "/en/", "destination": "/?lang=en", "permanent": false },
+    { "source": "/bn/:page", "destination": "/:page?lang=bn", "permanent": false },
+    { "source": "/en/:page", "destination": "/:page?lang=en", "permanent": false }
   ],
   "headers": [
     {

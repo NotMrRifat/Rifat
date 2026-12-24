@@ -1,7 +1,8 @@
 /* ============================================================
-   OMAR FARUK MIAH (RIFAT HASSAN) — ZERO-GLITCH BILINGUAL ENGINE v3.0
-   - Defaults to English unless explicit /bn URL, saved choice, or primary browser lang is bn*
-   - Clean single reload/navigation on manual language switch (zero partial-translation glitch!)
+   OMAR FARUK MIAH (RIFAT HASSAN) — BULLETPROOF BILINGUAL ENGINE v3.1
+   - Uses ?lang=bn / ?lang=en (ZERO 404 on Vercel, Netlify, GitHub Pages, or local!)
+   - Defaults to English unless explicit ?lang=bn, /bn, saved choice, or primary browser lang is bn*
+   - Clean single reload on manual language switch (zero partial-translation glitch!)
    - Zero continuous MutationObserver lag: runs targeted passes once after hydration
    - Translates static HTML + dynamic portfolio-data.js cards (projects, tools, bots, ventures)
    ============================================================ */
@@ -21,16 +22,19 @@
   let bnFontLoaded = false;
 
   function detectInitialLang() {
-    // 1. Explicit URL prefix (/bn or /en)
+    // 1. Explicit query parameter (?lang=bn or ?lang=en)
+    try {
+      const q = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+      if (q === 'bn' || q === 'en') {
+        try { localStorage.setItem(LANG_KEY, q); } catch (e) {}
+        return q;
+      }
+    } catch (e) {}
+
+    // 2. Explicit URL prefix (/bn or /en)
     const p = (window.location.pathname || '').toLowerCase();
     if (p === '/bn' || p.startsWith('/bn/')) return 'bn';
     if (p === '/en' || p.startsWith('/en/')) return 'en';
-
-    // 2. Explicit query parameter (?lang=bn or ?lang=en)
-    try {
-      const q = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
-      if (q === 'bn' || q === 'en') return q;
-    } catch (e) {}
 
     // 3. Saved manual preference on this device (always honored!)
     try {
@@ -119,59 +123,38 @@
     const tr = (s) => (typeof s === 'string' && dict[s.trim()]) ? dict[s.trim()] : s;
     const trArr = (arr) => Array.isArray(arr) ? arr.map(tr) : arr;
 
-    if (Array.isArray(d.skills)) {
-      d.skills.forEach((s) => { s.desc = tr(s.desc); });
-    }
+    if (Array.isArray(d.skills)) d.skills.forEach((s) => { s.desc = tr(s.desc); });
     if (Array.isArray(d.tools)) {
       d.tools.forEach((t) => {
-        t.title = tr(t.title);
-        t.category = tr(t.category);
-        t.statusLabel = tr(t.statusLabel);
-        t.badgeText = tr(t.badgeText);
-        t.description = tr(t.description);
-        t.btnText = tr(t.btnText);
+        t.title = tr(t.title); t.category = tr(t.category);
+        t.statusLabel = tr(t.statusLabel); t.badgeText = tr(t.badgeText);
+        t.description = tr(t.description); t.btnText = tr(t.btnText);
       });
     }
     if (Array.isArray(d.projects)) {
       d.projects.forEach((p) => {
-        p.title = tr(p.title);
-        p.category = tr(p.category);
-        p.badge = tr(p.badge);
-        p.description = tr(p.description);
-        p.challenges = tr(p.challenges);
-        p.solutions = tr(p.solutions);
-        p.features = trArr(p.features);
+        p.title = tr(p.title); p.category = tr(p.category); p.badge = tr(p.badge);
+        p.description = tr(p.description); p.challenges = tr(p.challenges);
+        p.solutions = tr(p.solutions); p.features = trArr(p.features);
       });
     }
     if (Array.isArray(d.bots)) {
       d.bots.forEach((b) => {
-        b.name = tr(b.name);
-        b.category = tr(b.category);
-        b.statusText = tr(b.statusText);
-        b.description = tr(b.description);
-        b.features = trArr(b.features);
-        b.roadmap = tr(b.roadmap);
+        b.name = tr(b.name); b.category = tr(b.category); b.statusText = tr(b.statusText);
+        b.description = tr(b.description); b.features = trArr(b.features); b.roadmap = tr(b.roadmap);
       });
     }
     if (Array.isArray(d.businesses)) {
       d.businesses.forEach((v) => {
-        v.category = tr(v.category);
-        v.status = tr(v.status);
-        v.overview = tr(v.overview);
-        v.services = trArr(v.services);
+        v.category = tr(v.category); v.status = tr(v.status);
+        v.overview = tr(v.overview); v.services = trArr(v.services);
         if (Array.isArray(v.stats)) {
-          v.stats.forEach((st) => {
-            st.label = tr(st.label);
-            st.val = tr(st.val);
-          });
+          v.stats.forEach((st) => { st.label = tr(st.label); st.val = tr(st.val); });
         }
       });
     }
     if (Array.isArray(d.terminalTools)) {
-      d.terminalTools.forEach((t) => {
-        t.name = tr(t.name);
-        t.summary = tr(t.summary);
-      });
+      d.terminalTools.forEach((t) => { t.name = tr(t.name); t.summary = tr(t.summary); });
     }
   }
 
@@ -193,44 +176,26 @@
     });
   }
 
-  function syncUrlOnLoad(lang) {
-    if (!window.history || !window.history.replaceState) return;
-    if (window.location.protocol === 'file:') return;
-    const path = window.location.pathname || '/';
-    const stripped = path.replace(/^\/(en|bn)(?=\/|$)/i, '') || '/';
-    const clean = stripped.replace(/\.html$/i, '') || '/';
-    const nextPath = clean === '/' ? `/${lang}` : `/${lang}${clean}`;
-    if (window.location.pathname !== nextPath) {
-      try {
-        window.history.replaceState(null, '', `${nextPath}${window.location.search || ''}${window.location.hash || ''}`);
-      } catch (e) {}
-    }
-  }
-
   function navigateToLang(target) {
     const lang = target === 'bn' ? 'bn' : 'en';
     try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+
     if (window.location.protocol === 'file:') {
       window.location.reload();
       return;
     }
-    const path = window.location.pathname || '/';
-    const stripped = path.replace(/^\/(en|bn)(?=\/|$)/i, '') || '/';
-    const clean = stripped.replace(/\.html$/i, '') || '/';
-    const nextPath = clean === '/' ? `/${lang}` : `/${lang}${clean}`;
-    window.location.href = `${nextPath}${window.location.search || ''}${window.location.hash || ''}`;
+
+    // Strip any accidental /bn or /en path prefix so we ALWAYS land on a real 200 OK page!
+    let cleanPath = (window.location.pathname || '/').replace(/^\/(en|bn)(?=\/|$)/i, '') || '/';
+    const params = new URLSearchParams(window.location.search || '');
+    params.set('lang', lang);
+    const nextUrl = `${cleanPath}?${params.toString()}${window.location.hash || ''}`;
+    window.location.href = nextUrl;
   }
 
   // Public API
   window.getSiteLang = () => window.OMAR_LANG || detectInitialLang();
-  window.setSiteLang = (lang) => {
-    const target = lang === 'bn' ? 'bn' : 'en';
-    if (target === window.OMAR_LANG && window.location.protocol === 'file:') {
-      document.querySelectorAll('.lang-dropdown.is-open').forEach((d) => d.classList.remove('is-open'));
-      return;
-    }
-    navigateToLang(target);
-  };
+  window.setSiteLang = (lang) => navigateToLang(lang);
   window.OMAR_APPLY_I18N = () => {
     const l = window.OMAR_LANG || detectInitialLang();
     updateControls(l);
@@ -262,16 +227,13 @@
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
-      syncUrlOnLoad(initial);
       runPass();
-      // Two lightweight targeted passes for deferred portfolio-data.js / script.js hydration (NO continuous observer lag!)
       if (initial === 'bn') {
         setTimeout(runPass, 140);
         setTimeout(runPass, 420);
       }
     });
   } else {
-    syncUrlOnLoad(initial);
     runPass();
     if (initial === 'bn') {
       setTimeout(runPass, 140);
