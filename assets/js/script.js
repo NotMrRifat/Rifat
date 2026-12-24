@@ -1803,9 +1803,87 @@
       },
       {
         id: 'thanks',
-        keys: ['thank', 'thanks', 'thx', 'dhonnobad', 'ধন্যবাদ', 'awesome', 'cool', 'nice', 'great', 'love', 'wow', 'bye', 'goodbye'],
-        reply: "Appreciate that! Feel free to explore the Live Theme Engine, spin the 3D core, or drop a message on /contact anytime. Learn · Build · Grow!",
-        next: ['Top projects & tools', 'Contact details', 'Who is Omar / Rifat?']
+        keys: ['thank', 'thanks', 'thx', 'dhonnobad', 'ধন্যবাদ', 'awesome', 'cool', 'nice', 'great', 'love', 'wow', 'bye', 'goodbye', 'good', 'super'],
+        reply: "Appreciate that! Feel free to explore the portfolio, check out live projects, or drop a message on /contact anytime. Learn · Build · Grow!",
+        next: ['Top projects & tools', 'Achievements & certificates', 'Contact details']
+      },
+      {
+        id: 'wellbeing',
+        keys: ['how are you', 'kemon acho', 'kemon achen', 'whats up', 'sup', 'কেমন আছো', 'কেমন আছেন', 'কি খবর', 'কি অবস্থা'],
+        reply: "I'm doing great and running smoothly offline! Ready to help you explore Omar's projects, ventures, certificates, bots, or how to work with him.",
+        next: ['Top projects & tools', 'His business ventures', 'Achievements & certificates']
+      },
+      {
+        id: 'achievements',
+        keys: ['achievement', 'achievements', 'certificate', 'certificates', 'award', 'awards', 'honor', 'honour', 'olympiad', 'medal', 'credential', 'verify', 'সার্টিফিকেট', 'অ্যাচিভমেন্ট', 'অ্যাওয়ার্ড', 'অলিম্পিয়াড', 'পুরস্কার', 'সম্মাননা'],
+        reply: "Omar holds 9+ certificates & honors including international STEM olympiads (IPhyC 2026 & IYMC 2026 with verifiable QR IDs), Canva AI Essentials 2026, and Grameenphone Academy credentials.",
+        next: ['IPhyC 2026 Olympiad', 'IYMC 2026 Math', 'Canva AI Essentials']
+      },
+      {
+        id: 'iphyc',
+        keys: ['iphyc', 'physics competition', 'physics olympiad', 'ফিজিক্স', 'পদার্থবিজ্ঞান'],
+        reply: "IPhyC 2026 (International Physics Competition) — Qualification Round Special Honour Certificate with online QR verification.",
+        next: ['IYMC 2026 Math', 'Achievements & certificates', 'Education background']
+      },
+      {
+        id: 'iymc',
+        keys: ['iymc', 'math challenge', 'math olympiad', 'ম্যাথ', 'গণিত'],
+        reply: "IYMC 2026 (International Youth Math Challenge) — Qualification Round Special Honour Certificate with online QR verification.",
+        next: ['IPhyC 2026 Olympiad', 'Achievements & certificates', 'Education background']
+      },
+      {
+        id: 'canva',
+        keys: ['canva', 'ai essentials', 'design school', 'ক্যানভা'],
+        reply: "Canva Design School — AI Essentials 2026 Certified Course Completion covering practical AI workflows and creative productivity.",
+        next: ['Achievements & certificates', 'Core tech stack', 'Top projects & tools']
+      },
+      {
+        id: 'languages',
+        keys: ['spoken language', 'bilingual', 'bangla', 'bengali', 'english', 'hindi', 'kotha', 'ভাষা', 'বাংলা', 'ইংরেজি', 'হিন্দি'],
+        reply: "Omar speaks Bengali (native), English (fluent for global client work), and Hindi (conversational). This portfolio also switches cleanly between English & Bangla!",
+        next: ['Who is Omar / Rifat?', 'Availability & hiring', 'Contact details']
+      },
+      {
+        id: 'services',
+        keys: ['service', 'services', 'what do you do', 'what can you build', 'offer', 'ki koro', 'ki kaj', 'সার্ভিস', 'সেবা', 'কি কাজ'],
+        reply: "Core services: Full-stack web apps & SaaS, high-converting landing pages, e-commerce storefronts, custom Telegram bots, n8n AI automation pipelines, UI/UX redesigns, and privacy-first browser utilities.",
+        next: ['Pricing & engagement', 'Top projects & tools', 'How to hire him?']
+      },
+      {
+        id: 'uiux',
+        keys: ['uiux', 'figma', 'redesign', 'interface', 'landing page', 'responsive', 'mobile friendly', 'ডিজাইন', 'ল্যান্ডিং পেজ', 'ওয়েবসাইট ডিজাইন'],
+        reply: "Omar designs crisp, editorial, mobile-first interfaces with dark/light mode systems, kinetic micro-interactions, custom SVG assets, and accessible typography.",
+        next: ['About the 3D & themes', 'Top projects & tools', 'Pricing & engagement']
+      },
+      {
+        id: 'seo',
+        keys: ['seo', 'geo', 'schema', 'json-ld', 'performance', 'speed', 'lighthouse', 'vercel', 'hosting', 'domain', 'ssl', 'এসইও', 'স্পিড', 'হোস্টিং', 'ডোমেইন'],
+        reply: "Every production site ships with semantic HTML, SEO/GEO structured JSON-LD schema, OpenGraph cards, sitemap/robots setup, clean Vercel/custom-domain hosting, and tuned performance for fast mobile loads.",
+        next: ['Services offered', 'Top projects & tools', 'How to hire him?']
+      },
+      {
+        id: 'stytronics',
+        keys: ['stytronics', 'gadget', 'gadgets', 'electronics', 'accessories', 'গ্যাজেট', 'ইলেকট্রনিক্স'],
+        reply: "StyTronics (@StyTronics) is Omar's tech gadgets & smart accessories venture operating via modern social-commerce channels.",
+        next: ['His business ventures', 'StyMetics Shop', 'Ruh-e-Khushbu brand']
+      },
+      {
+        id: 'cybervision',
+        keys: ['cybervision', 'elite progen', 'progen', 'media', 'content', 'video', 'youtube', 'nontechrifat', 'ইউটিউব', 'ভিডিও', 'কনটেন্ট'],
+        reply: "Omar also runs CyberVision Media / Elite ProGen and creates tech explainers & AI tutorials on YouTube (@NonTechRifat).",
+        next: ['His business ventures', 'Contact details', 'Top projects & tools']
+      },
+      {
+        id: 'collaboration',
+        keys: ['collab', 'collaborate', 'partner', 'partnership', 'team', 'agency work', 'remote', 'internship', 'job', 'কোলাবরেশন', 'পার্টনারশিপ', 'রিমোট', 'চাকরি'],
+        reply: "Omar is open to remote collaborations, agency partnerships, freelance sprints, and innovative product ideas worldwide. Reach out via /contact or Telegram to discuss!",
+        next: ['How to hire him?', 'Contact details', 'Resume / CV']
+      },
+      {
+        id: 'experience',
+        keys: ['experience', 'years', 'history', 'background', 'journey', 'অভিজ্ঞতা', 'এক্সপেরিয়েন্স'],
+        reply: "Omar builds actively across full-stack web dev, AI automation, Telegram bots, and entrepreneurship — shipping live products (Studious AI, Elite QR, StyResizer, TukiVault), managing Rifat Industry ventures, and competing in international STEM olympiads.",
+        next: ['Top projects & tools', 'Achievements & certificates', 'Resume / CV']
       }
     ];
 
@@ -1838,12 +1916,212 @@
       };
     }
 
+    const isBn = () => ((typeof window.getSiteLang === 'function') ? window.getSiteLang() : (window.OMAR_LANG || 'en')) === 'bn';
+
+    const NOLA_BN = {
+      greet: "হাই! আমি নোলা, ওমর ফারুকের (রিফাত হাসান) অফলাইন পোর্টফোলিও অ্যাসিস্ট্যান্ট। তাঁর প্রজেক্ট, টেলিগ্রাম বট, n8n অটোমেশন, ব্যবসা, প্রাইসিং, সময়সীমা বা কীভাবে হায়ার করবেন—যেকোনো কিছু জিজ্ঞাসা করতে পারেন!",
+      identity: "ওমর ফারুক মিয়া (অনলাইনে রিফাত হাসান নামে পরিচিত) বাংলাদেশের টঙ্গী, গাজীপুরের একজন ফুল-স্ট্যাক ডেভেলপার ও এআই অটোমেশন ইঞ্জিনিয়ার। Vibe Coding-এর মাধ্যমে তিনি দ্রুতগতির ওয়েব অ্যাপ, 3D ইন্টারফেস, টেলিগ্রাম বট এবং n8n অটোমেশন পাইপলাইন তৈরি করেন।",
+      location: "ওমর বাংলাদেশের টঙ্গী, গাজীপুরে (Asia/Dhaka · BST টাইমজোন) থাকেন এবং টেলিগ্রাম, হোয়াটসঅ্যাপ ও ইমেইলের মাধ্যমে দেশ-বিদেশের ক্লায়েন্টদের সাথে কাজ করেন।",
+      education: "শিক্ষাগত যোগ্যতা: টঙ্গী সরকারি কলেজ থেকে এইচএসসি (বিজ্ঞান) এবং তামীরুল মিল্লাত কামিল মাদ্রাসা থেকে দাখিল (বিজ্ঞান)। তাঁর মূল দক্ষতা এসেছে বাস্তব প্রজেক্ট তৈরি ও লঞ্চ করার অভিজ্ঞতা থেকে।",
+      skills: "মূল টেক স্ট্যাক: HTML5, CSS3/Grid, JavaScript, React ও Vite, Python, C++, Three.js, GSAP, Lenis Scroll, Firebase, UI/UX সিস্টেম, LLM প্রম্পট ইঞ্জিনিয়ারিং, Telegram Bot API এবং n8n ওয়ার্কফ্লো অটোমেশন।",
+      tukivault: "TukiVault (TechyTuki-এর তৈরি) একটি অ্যান্ড্রয়েড টেলিগ্রাম-চালিত ক্লাউড স্টোরেজ ও লোকাল ফাইল ম্যানেজার—দ্রুত ব্যাকআপ, ফোরাম-গ্রুপ টপিক অর্গানাইজেশন এবং প্রাইভেট অ্যাপ-লক সিকিউরিটির জন্য বানানো।",
+      studious: "Studious AI হলো একটি এআই-চালিত স্টাডি ট্র্যাকার ও ডিপ-ওয়ার্ক সঙ্গী, যেখানে লাইভ সেশন টাইমার, স্ট্রিক ট্র্যাকিং, সিলেবাস প্ল্যানিং এবং স্মার্ট ফোকাস প্রম্পট রয়েছে।",
+      eliteqr: "Elite QR Generator দিয়ে নানা ডিজাইন ও প্রিসেটে কাস্টম QR কোড তৈরি করা যায়—ওয়েবে এবং কানেক্টেড টেলিগ্রাম বটের মাধ্যমেও ব্যবহার করা যায়।",
+      styresizer: "StyResizer (StyPhoto Resizer) একটি জিরো-আপলোড, প্রাইভেসি-ফার্স্ট ব্রাউজার টুল যা ছবি রিসাইজ করে প্রিন্ট-রেডি 300 DPI-তে এক্সপোর্ট করে—দ্রুত, অফলাইন-বান্ধব এবং /tools/StyResizer-এ সম্পূর্ণ ফ্রি।",
+      stymetics: "StyMetics Shop (@StyMetics) একটি ই-কমার্স ফ্যাশন স্টোরফ্রন্ট ও রিসেলার প্ল্যাটফর্ম—মোবাইল-ফার্স্ট শপিং, ভ্যারিয়েন্ট সিলেকশন ও স্মুথ অর্ডার ফ্লোর জন্য তৈরি।",
+      billing: "ভাড়াটিয়া বিলিং জেনারেটর হলো একটি কার্যকরী টুল, যা দিয়ে অটোমেটেড টোটাল ও প্রিন্ট-রেডি ফরম্যাটে পরিষ্কার মাসিক ভাড়ার ইনভয়েস ও লেজার তৈরি করা যায়।",
+      routine: "PLO রুটিন হাব একটি পরিষ্কার, মনোযোগ-নষ্ট-না-করা ব্রাউজার ড্যাশবোর্ডে প্রতিদিনের স্টাডি ব্লক, রুটিন ও সিলেবাসের মাইলস্টোন সাজিয়ে রাখে।",
+      focus: "ফোকাস ক্লক ও রেজাল্ট কাউন্টডাউন-এ আছে পমোডোরো-স্টাইলের ডিপ-ওয়ার্ক টাইমার এবং লাইভ পরীক্ষা বা রেজাল্টের কাউন্টডাউন ট্র্যাকিং।",
+      projects: "উল্লেখযোগ্য লাইভ প্রজেক্টগুলো হলো: Studious AI, Elite QR Generator, StyResizer (300 DPI ইমেজ টুল), TukiVault, StyMetics স্টোরফ্রন্ট, ভাড়াটিয়া বিলিং জেনারেটর, PLO রুটিন হাব এবং ফোকাস ক্লক। বিস্তারিত জানতে যেকোনো কার্ডের 'Case Study' বাটনে ক্লিক করুন!",
+      bots: "ওমর কাস্টম টেলিগ্রাম বট (ইনলাইন মেনু, ফোরাম-টপিক লিড রাউটিং, ব্রডকাস্ট, লাইভ অ্যালার্ট, ডেটাবেস সিঙ্ক), ওয়েবসাইট এআই চ্যাট উইজেট এবং ওয়েবভুক, Gemini/OpenAI নোড ও তাৎক্ষণিক নোটিফিকেশনযুক্ত n8n অটোমেশন পাইপলাইন তৈরি করেন।",
+      github: "ওমরের পাবলিক রিপোজিটরি ও সাম্প্রতিক আপডেটগুলো তাঁর GitHub প্রোফাইলে (@NotMrRifat) আছে। Bots পেজে /api/github-এর মাধ্যমে লাইভ GitHub তথ্য (রিপো সংখ্যা, স্টার, ফলোয়ার ও শেষ কমিট) দেখানো হয়।",
+      ventures: "Rifat Industry-এর অধীনে তাঁর উদ্যোগগুলো হলো: TechyTuki (আইটি ও সফটওয়্যার সমাধান), রুহ-ই-খুশবু (লাক্সারি পারফিউম অয়েল ও আতর), Elite ProGen, StyMetics Shop (@StyMetics), StyTronics (@StyTronics) এবং CyberVision Media।",
+      khushbu: "রুহ-ই-খুশবু একটি অনলাইন লাক্সারি পারফিউম অয়েল ব্র্যান্ড—খাঁটি ও দীর্ঘস্থায়ী সুগন্ধি, পরিচ্ছন্ন ব্র্যান্ডিং এবং সহজ অনলাইন অর্ডারিং এর মূল লক্ষ্য।",
+      techytuki: "TechyTuki হলো ওমরের আইটি ও সফটওয়্যার সলিউশনস ব্র্যান্ড, যেখান থেকে আধুনিক ওয়েব অ্যাপ, ক্লাউড/মোবাইল ইউটিলিটি (যেমন TukiVault), অটোমেশন সিস্টেম ও ডিজিটাল প্রোডাক্ট তৈরি হয়।",
+      pricing: "প্রজেক্টের জটিলতা, ইন্টিগ্রেশন এবং সময়সীমা অনুযায়ী প্রাইসিং নির্ধারণ করা হয়। সাধারণত সিঙ্গেল-পেজ ল্যান্ডিং সাইট, ফুল-স্ট্যাক ওয়েব অ্যাপ, কাস্টম টেলিগ্রাম বট / n8n পাইপলাইন এবং মাসিক মেইনটেন্যান্সে কাজ করা হয়। আপনার প্রজেক্ট সম্পর্কে /contact পেজে লিখে জানালে সঠিক কোটেশন পাবেন!",
+      timeline: "সাধারণ কাজের ধাপ: আলোচনা -> প্রোটোটাইপ -> বিল্ড ও অটোমেশন -> টেস্টিং ও লঞ্চ। ল্যান্ডিং পেজ ও টেলিগ্রাম বটে সাধারণত ৩–৭ দিন লাগে, আর কাস্টম ফুল-স্ট্যাক অ্যাপ বা ই-কমার্স সাইটে ২–৪ সপ্তাহ সময় লাগে।",
+      payment: "দেশের ক্লায়েন্টদের জন্য বিকাশ, নগদ বা লোকাল ব্যাংক ট্রান্সফার এবং বিদেশি ক্লায়েন্টদের জন্য আন্তর্জাতিক পেমেন্ট মেথড সাপোর্ট করা হয়। মাইলস্টোন-ভিত্তিক বিলিং (শুরুতে অগ্রিম + ডেলিভারির সময় বাকি) পুরো প্রক্রিয়াটিকে স্বচ্ছ রাখে।",
+      support: "প্রতিটি প্রজেক্ট লঞ্চের পর বাগ সাপোর্ট, ক্লিন ডিপ্লয়মেন্ট সেটআপ (Vercel/কাস্টম ডোমেইন) এবং প্রয়োজনে নতুন ফিচার, বট আপটাইম ও সিকিউরিটি আপডেটের জন্য মাসিক মেইনটেন্যান্স সাপোর্ট দেওয়া হয়।",
+      contact: "ওমরের সাথে সরাসরি যোগাযোগ: টেলিগ্রাম @NotMrRifat · হোয়াটসঅ্যাপ/ফোন +880 1814-892163 · ইমেইল md.rifat@myself.com · GitHub/LinkedIn/Facebook/Instagram @NotMrRifat · YouTube @NonTechRifat। /contact পেজের ফর্ম পূরণ করলেও সাথে সাথে টেলিগ্রামে নোটিফিকেশন চলে যায়!",
+      hire: "ফ্রিল্যান্স ওয়েব অ্যাপ, ল্যান্ডিং পেজ, কাস্টম টেলিগ্রাম বট, n8n এআই পাইপলাইন এবং ই-কমার্স সাইটের জন্য আমি এখন অ্যাভেইলেবল! /contact পেজে ফর্ম পূরণ করুন (সরাসরি ওমরের টেলিগ্রামে যাবে) অথবা হোয়াটসঅ্যাপে (+880 1814-892163) মেসেজ দিন।",
+      cv: "ওমরের ইন্টারঅ্যাক্টিভ রেজ্যুমে দেখতে পারবেন /resume পেজে—Print/Download বাটনে ক্লিক করলেই এক পৃষ্ঠার পরিষ্কার সাদা A4 PDF পাবেন!",
+      meta: "এই পোর্টফোলিওতে আছে লাইভ থিম ইঞ্জিন (Sapphire, Sage Lime, Violet, Emerald, Coral + ডার্ক/লাইট + সফট/শার্প কর্নার), কাস্টম 3D নিউরাল কোর, স্মুথ স্ক্রল অ্যানিমেশন এবং এই অফলাইন নোলা (NOLA) অ্যাসিস্ট্যান্ট!",
+      thanks: "অনেক ধন্যবাদ! লাইভ থিম ইঞ্জিন ও 3D কোর ঘুরে দেখুন, আর যেকোনো প্রয়োজনে /contact পেজে মেসেজ দিন। শিখুন · বানান · এগিয়ে যান!",
+      wellbeing: "আমি দারুণ আছি এবং স্মুথলি অফলাইনে কাজ করছি! ওমরের প্রজেক্ট, ব্যবসা, সার্টিফিকেট, বট বা কীভাবে কাজ শুরু করবেন—যেটা জানতে চান বলুন।",
+      achievements: "ওমরের ৯+ সার্টিফিকেট ও সম্মাননা রয়েছে—এর মধ্যে আন্তর্জাতিক STEM অলিম্পিয়াড (ভেরিফায়েবল QR আইডিসহ IPhyC 2026 ও IYMC 2026), Canva AI Essentials 2026 এবং গ্রামীণফোন একাডেমির সার্টিফিকেট উল্লেখযোগ্য।",
+      iphyc: "IPhyC 2026 (International Physics Competition) — কোয়ালিফিকেশন রাউন্ডে অনলাইন QR ভেরিফিকেশনসহ স্পেশাল অনার সার্টিফিকেট অর্জন।",
+      iymc: "IYMC 2026 (International Youth Math Challenge) — কোয়ালিফিকেশন রাউন্ডে অনলাইন QR ভেরিফিকেশনসহ স্পেশাল অনার সার্টিফিকেট অর্জন।",
+      canva: "Canva Design School — AI Essentials 2026 সার্টিফায়েড কোর্স সম্পন্ন, যেখানে প্র্যাকটিক্যাল এআই ওয়ার্কফ্লো ও ক্রিয়েটিভ প্রোডাক্টিভিটি কভার করা হয়েছে।",
+      languages: "ওমর বাংলায় (মাতৃভাষা), ইংরেজিতে (গ্লোবাল ক্লায়েন্টদের জন্য সাবলীল) এবং হিন্দিতে কথা বলতে পারেন। এই পোর্টফোলিওটিও বাংলা ও ইংরেজি দুই ভাষাতেই চলে!",
+      services: "মূল সার্ভিসগুলো: ফুল-স্ট্যাক ওয়েব অ্যাপ ও SaaS, ল্যান্ডিং পেজ, ই-কমার্স স্টোরফ্রন্ট, কাস্টম টেলিগ্রাম বট, n8n এআই অটোমেশন পাইপলাইন, UI/UX রিডিজাইন এবং প্রাইভেসি-ফার্স্ট ব্রাউজার টুলস।",
+      uiux: "ওমর ডার্ক/লাইট মোড সিস্টেম, স্মুথ মাইক্রো-অ্যানিমেশন, কাস্টম SVG এবং মোবাইল-ফার্স্ট পরিচ্ছন্ন UI/UX ডিজাইন করেন।",
+      seo: "প্রতিটি লাইভ সাইটে সিমান্টিক HTML, SEO/GEO JSON-LD স্কিমা, OpenGraph কার্ড, সাইটম্যাপ/রোবটস সেটআপ, Vercel/কাস্টম ডোমেইন হোস্টিং এবং দ্রুত লোডিং পারফরম্যান্স নিশ্চিত করা হয়।",
+      stytronics: "StyTronics (@StyTronics) হলো ওমরের স্মার্ট গ্যাজেটস ও টেক অ্যাক্সেসরিজ উদ্যোগ, যা আধুনিক সোশ্যাল-কমার্সের মাধ্যমে পরিচালিত হয়।",
+      cybervision: "ওমর CyberVision Media ও Elite ProGen পরিচালনা করেন এবং YouTube (@NonTechRifat)-এ টেক এক্সপ্লেইনার ও এআই টিউটোরিয়াল তৈরি করেন।",
+      collaboration: "ওমর রিমোট কোলাবরেশন, এজেন্সি পার্টনারশিপ, ফ্রিল্যান্স প্রজেক্ট ও নতুন প্রোডাক্ট আইডিয়ায় কাজ করতে আগ্রহী। /contact পেজ বা টেলিগ্রামে যোগাযোগ করুন!",
+      experience: "ওমর ফুল-স্ট্যাক ওয়েব ডেভেলপমেন্ট, এআই অটোমেশন, টেলিগ্রাম বট ও উদ্যোক্তা হিসেবে নিয়মিত লাইভ প্রজেক্ট (Studious AI, Elite QR, StyResizer, TukiVault) তৈরি করছেন, Rifat Industry-এর উদ্যোগ পরিচালনা করছেন এবং আন্তর্জাতিক STEM অলিম্পিয়াডে অংশগ্রহণ করছেন।"
+    };
+
+    const NOLA_CHIPS_BN = {
+      'Achievements & certificates': 'অ্যাচিভমেন্ট ও সার্টিফিকেট',
+      'IPhyC 2026 Olympiad': 'IPhyC 2026 অলিম্পিয়াড',
+      'IYMC 2026 Math': 'IYMC 2026 ম্যাথ',
+      'Canva AI Essentials': 'Canva AI Essentials',
+      'Services offered': 'সার্ভিসসমূহ'
+    };
+
+    function escHtml(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function mkBtn(label, href, primary, ext) {
+      const target = ext ? ' target="_blank" rel="noopener noreferrer"' : '';
+      return `<a class="nola-btn${primary ? ' primary' : ''}" href="${escHtml(href)}"${target}>${escHtml(label)}</a>`;
+    }
+
+    function renderProjectCard(p, bn) {
+      if (!p) return '';
+      const img = p.screenshot ? `<div class="nola-card-media"><img src="${escHtml(p.screenshot)}" alt="${escHtml(p.title)}" loading="lazy"/></div>` : '';
+      const tags = (p.tags || []).slice(0, 3).map((t) => `<span>${escHtml(t)}</span>`).join('');
+      const isExt = /^https?:\/\//i.test(p.liveUrl || '');
+      const openBtn = p.liveUrl ? mkBtn(bn ? 'ওপেন করুন ↗' : 'Open ↗', p.liveUrl, true, isExt) : '';
+      return `<div class="nola-card">${img}<div class="nola-card-body">
+        <span class="nola-card-badge">${escHtml(p.badge || p.category || (bn ? 'প্রজেক্ট' : 'Project'))}</span>
+        <h4 class="nola-card-title">${escHtml(p.title)}</h4>
+        <p class="nola-card-desc">${escHtml(p.description || '')}</p>
+        ${tags ? `<div class="nola-card-tags">${tags}</div>` : ''}
+        <div class="nola-card-btns">${openBtn}${mkBtn(bn ? 'সব প্রজেক্ট →' : 'All Projects →', 'projects.html', false, false)}</div>
+      </div></div>`;
+    }
+
+    function renderVentureCard(v, bn) {
+      if (!v) return '';
+      const tags = (v.services || []).slice(0, 3).map((t) => `<span>${escHtml(t)}</span>`).join('');
+      const isExt = /^https?:\/\//i.test(v.contactUrl || '');
+      const visitBtn = v.contactUrl ? mkBtn(isExt ? (bn ? 'ভিজিট ↗' : 'Visit ↗') : (bn ? 'বিস্তারিত →' : 'Details →'), v.contactUrl, true, isExt) : '';
+      return `<div class="nola-card"><div class="nola-card-body">
+        <span class="nola-card-badge">${escHtml(v.status || v.category || (bn ? 'উদ্যোগ' : 'Venture'))}</span>
+        <h4 class="nola-card-title">${escHtml(v.name)}</h4>
+        <p class="nola-card-desc">${escHtml(v.overview || '')}</p>
+        ${tags ? `<div class="nola-card-tags">${tags}</div>` : ''}
+        <div class="nola-card-btns">${visitBtn}${mkBtn(bn ? 'সব ব্যবসা →' : 'All Ventures →', 'business.html', false, false)}</div>
+      </div></div>`;
+    }
+
+    function renderCertCard(c, bn) {
+      if (!c) return '';
+      const loc = (bn ? c.bn : c.en) || c.en || {};
+      const img = c.image ? `<div class="nola-card-media"><img src="${escHtml(c.image)}" alt="${escHtml(loc.shortTitle || loc.title)}" loading="lazy"/></div>` : '';
+      const verBtn = c.verifyUrl ? mkBtn(bn ? 'ভেরিফাই ↗' : 'Verify ↗', c.verifyUrl, true, true) : '';
+      return `<div class="nola-card">${img}<div class="nola-card-body">
+        <span class="nola-card-badge">${escHtml(loc.type || (bn ? 'সার্টিফিকেট' : 'Certificate'))}</span>
+        <h4 class="nola-card-title">${escHtml(loc.shortTitle || loc.title)}</h4>
+        <p class="nola-card-desc">${escHtml(loc.issuer || '')}${c.credentialId ? ' · ID: ' + escHtml(c.credentialId) : ''}</p>
+        <div class="nola-card-btns">${verBtn}${mkBtn(bn ? 'সব সার্টিফিকেট →' : 'All Certificates →', 'achievements.html', !verBtn, false)}</div>
+      </div></div>`;
+    }
+
+    function buildRichHtml(matchId) {
+      const bn = isBn();
+      const pd = window.PORTFOLIO_DATA || {};
+      const projects = pd.projects || [];
+      const businesses = pd.businesses || [];
+      const bots = pd.bots || [];
+      const certs = (window.ACHIEVEMENTS_DATA && window.ACHIEVEMENTS_DATA.items) || [];
+      const prof = pd.profile || {};
+
+      const findProj = (id) => projects.find((p) => p.id === id);
+      const findBiz = (id) => businesses.find((b) => b.id === id);
+      const findCert = (id) => certs.find((c) => c.id === id);
+
+      if (matchId === 'projects') {
+        const picks = ['proj-studious', 'proj-elite-qr', 'proj-styresizer'].map(findProj).filter(Boolean);
+        if (!picks.length) return `<div class="nola-action-row">${mkBtn(bn ? 'সব প্রজেক্ট দেখুন →' : 'View All Projects →', 'projects.html', true, false)}</div>`;
+        return `<div class="nola-rich-wrap"><div class="nola-card-scroll">${picks.map((p) => renderProjectCard(p, bn)).join('')}</div></div>`;
+      }
+      const singleProjMap = {
+        studious: 'proj-studious', eliteqr: 'proj-elite-qr', stymetics: 'proj-stymetics',
+        styresizer: 'proj-styresizer', billing: 'proj-billing', routine: 'proj-routine', focus: 'proj-focus'
+      };
+      if (singleProjMap[matchId]) {
+        const p = findProj(singleProjMap[matchId]);
+        return p ? `<div class="nola-rich-wrap">${renderProjectCard(p, bn)}</div>` : '';
+      }
+      if (matchId === 'tukivault') {
+        return `<div class="nola-rich-wrap"><div class="nola-action-row">${mkBtn(bn ? 'সব প্রজেক্ট →' : 'All Projects →', 'projects.html', true, false)}${mkBtn(bn ? 'TechyTuki দেখুন →' : 'View Ventures →', 'business.html', false, false)}</div></div>`;
+      }
+      if (matchId === 'ventures') {
+        const picks = ['biz-rifat-industry', 'biz-techytuki', 'biz-ruh-e-khushbu'].map(findBiz).filter(Boolean);
+        if (!picks.length) return `<div class="nola-action-row">${mkBtn(bn ? 'ব্যবসায়িক উদ্যোগ →' : 'Explore Business →', 'business.html', true, false)}</div>`;
+        return `<div class="nola-rich-wrap"><div class="nola-card-scroll">${picks.map((v) => renderVentureCard(v, bn)).join('')}</div></div>`;
+      }
+      const singleBizMap = { techytuki: 'biz-techytuki', khushbu: 'biz-ruh-e-khushbu' };
+      if (singleBizMap[matchId]) {
+        const v = findBiz(singleBizMap[matchId]);
+        return v ? `<div class="nola-rich-wrap">${renderVentureCard(v, bn)}</div>` : '';
+      }
+      if (matchId === 'stytronics' || matchId === 'cybervision') {
+        return `<div class="nola-rich-wrap"><div class="nola-action-row">${mkBtn(bn ? 'সব ব্যবসা দেখুন →' : 'Explore Ventures →', 'business.html', true, false)}${matchId === 'cybervision' && prof.youtube ? mkBtn('YouTube ↗', prof.youtube, false, true) : ''}</div></div>`;
+      }
+      if (matchId === 'bots') {
+        const picks = bots.slice(0, 2);
+        const cards = picks.map((b) => `<div class="nola-card"><div class="nola-card-body">
+          <span class="nola-card-badge">${escHtml(b.statusText || b.category || 'Bot')}</span>
+          <h4 class="nola-card-title">${escHtml(b.name)}</h4>
+          <p class="nola-card-desc">${escHtml(b.description || '')}</p>
+          <div class="nola-card-btns">${mkBtn(bn ? 'সব বট দেখুন →' : 'All Bots →', 'bots.html', true, false)}</div>
+        </div></div>`).join('');
+        return `<div class="nola-rich-wrap">${cards}</div>`;
+      }
+      if (matchId === 'achievements') {
+        const picks = ['iphyc-2026', 'iymc-2026', 'canva-ai-essentials-2026'].map(findCert).filter(Boolean);
+        if (!picks.length) return `<div class="nola-action-row">${mkBtn(bn ? 'সব সার্টিফিকেট →' : 'All Certificates →', 'achievements.html', true, false)}</div>`;
+        return `<div class="nola-rich-wrap">${picks.map((c) => renderCertCard(c, bn)).join('')}</div>`;
+      }
+      const singleCertMap = { iphyc: 'iphyc-2026', iymc: 'iymc-2026', canva: 'canva-ai-essentials-2026' };
+      if (singleCertMap[matchId]) {
+        const c = findCert(singleCertMap[matchId]);
+        return c ? `<div class="nola-rich-wrap">${renderCertCard(c, bn)}</div>` : '';
+      }
+      if (matchId === 'contact' || matchId === 'hire' || matchId === 'pricing' || matchId === 'timeline' || matchId === 'payment' || matchId === 'collaboration' || matchId === 'services') {
+        const btns = [mkBtn(bn ? 'কন্টাক্ট পেজ →' : 'Contact Page →', 'contact.html', true, false)];
+        if (prof.telegram) btns.push(mkBtn('Telegram ↗', prof.telegram, false, true));
+        if (prof.whatsapp) btns.push(mkBtn('WhatsApp ↗', prof.whatsapp, false, true));
+        return `<div class="nola-rich-wrap"><div class="nola-action-row">${btns.join('')}</div></div>`;
+      }
+      if (matchId === 'cv') {
+        return `<div class="nola-rich-wrap"><div class="nola-action-row">${mkBtn(bn ? 'রেজ্যুমে খুলুন (PDF) →' : 'Open Resume (PDF) →', 'resume.html', true, false)}${mkBtn(bn ? 'কন্টাক্ট পেজ →' : 'Contact →', 'contact.html', false, false)}</div></div>`;
+      }
+      if (matchId === 'github') {
+        const btns = [];
+        if (prof.github) btns.push(mkBtn(bn ? 'GitHub প্রোফাইল ↗' : 'GitHub Profile ↗', prof.github, true, true));
+        btns.push(mkBtn(bn ? 'বট ও স্ট্যাটাস →' : 'Bots & Status →', 'bots.html', false, false));
+        return `<div class="nola-rich-wrap"><div class="nola-action-row">${btns.join('')}</div></div>`;
+      }
+      if (matchId === 'experience') {
+        return `<div class="nola-rich-wrap"><div class="nola-action-row">${mkBtn(bn ? 'প্রজেক্ট →' : 'Projects →', 'projects.html', true, false)}${mkBtn(bn ? 'সার্টিফিকেট →' : 'Certificates →', 'achievements.html', false, false)}${mkBtn(bn ? 'রেজ্যুমে →' : 'Resume →', 'resume.html', false, false)}</div></div>`;
+      }
+      if (matchId === 'fallback') {
+        return `<div class="nola-rich-wrap"><div class="nola-fallback-card">
+          <p>${bn ? 'সরাসরি ওমরের সাথে কথা বলতে চাইলে নিচের বাটনে ক্লিক করে কন্টাক্ট পেজ থেকে মেসেজ পাঠাতে পারেন।' : 'Want to ask Omar directly? Send a quick message through the contact page below.'}</p>
+          <div class="nola-action-row">
+            ${mkBtn(bn ? 'কন্টাক্ট পেজ →' : 'Go to Contact Page →', 'contact.html', true, false)}
+            ${prof.telegram ? mkBtn('Telegram ↗', prof.telegram, false, true) : ''}
+            ${mkBtn(bn ? 'সব প্রজেক্ট →' : 'All Projects →', 'projects.html', false, false)}
+          </div>
+        </div></div>`;
+      }
+      return '';
+    }
+
     function formatTimeNow() {
       const d = new Date();
       return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     }
 
-    function appendMsg(text, who) {
+    function appendMsg(text, who, richHtml) {
       const isUser = who === 'user';
       const row = document.createElement('div');
       row.className = `chat-row ${isUser ? 'user' : 'bot'}`;
@@ -1859,7 +2137,7 @@
       const meta = document.createElement('div');
       meta.className = 'chat-meta';
       const sender = document.createElement('span');
-      sender.textContent = isUser ? 'You' : 'NOLA';
+      sender.textContent = isUser ? (isBn() ? 'আপনি' : 'You') : 'NOLA';
       const tm = document.createElement('time');
       tm.textContent = formatTimeNow();
       meta.appendChild(sender);
@@ -1869,6 +2147,11 @@
       bubble.textContent = text;
       col.appendChild(meta);
       col.appendChild(bubble);
+      if (!isUser && richHtml) {
+        const wrap = document.createElement('div');
+        wrap.innerHTML = richHtml;
+        while (wrap.firstChild) col.appendChild(wrap.firstChild);
+      }
       row.appendChild(col);
       msgs.appendChild(row);
       msgs.scrollTo({ top: msgs.scrollHeight, behavior: 'smooth' });
@@ -1877,9 +2160,9 @@
 
     function trChip(label) {
       try {
-        const lang = (typeof window.getSiteLang === 'function') ? window.getSiteLang() : (window.OMAR_LANG || 'en');
-        if (lang === 'bn' && window.OMAR_I18N_BN && window.OMAR_I18N_BN[label]) {
-          return window.OMAR_I18N_BN[label];
+        if (isBn()) {
+          if (NOLA_CHIPS_BN[label]) return NOLA_CHIPS_BN[label];
+          if (window.OMAR_I18N_BN && window.OMAR_I18N_BN[label]) return window.OMAR_I18N_BN[label];
         }
       } catch (e) {}
       return label;
@@ -1913,9 +2196,13 @@
       msgs.scrollTo({ top: msgs.scrollHeight, behavior: 'smooth' });
 
       const match = findBestAnswer(matchQuery || text);
+      const replyText = isBn()
+        ? (NOLA_BN[match.id] || `"${text}" এর জন্য সরাসরি উত্তর পাইনি—তবে নিচের কন্টাক্ট পেজ থেকে ওমরকে মেসেজ পাঠাতে পারেন, অথবা তাঁর প্রজেক্ট, সার্টিফিকেট, বট ও সার্ভিস সম্পর্কে জিজ্ঞাসা করুন!`)
+        : match.reply;
+      const richHtml = buildRichHtml(match.id);
       setTimeout(() => {
         typing.remove();
-        appendMsg(match.reply, 'bot');
+        appendMsg(replyText, 'bot', richHtml);
         renderQuickChips(match.next);
       }, 340);
     }
@@ -1928,12 +2215,17 @@
     if (clearBtn) {
       clearBtn.addEventListener('click', () => {
         msgs.innerHTML = '';
-        appendMsg("Chat cleared! Hi, I'm NOLA — ask anything about Omar Faruk (Rifat Hassan): skills, projects, bots, pricing, timeline, or contact.", 'bot');
-        renderQuickChips(['Who is Omar / Rifat?', 'Top projects & tools', 'Telegram Bots & n8n']);
+        appendMsg(
+          isBn()
+            ? "চ্যাট ক্লিয়ার হয়েছে! হাই, আমি নোলা—ওমর ফারুক (রিফাত হাসান) সম্পর্কে যা জানতে চান জিজ্ঞাসা করুন: স্কিল, প্রজেক্ট, ব্যবসা, সার্টিফিকেট, বট, প্রাইসিং বা যোগাযোগ।"
+            : "Chat cleared! Hi, I'm NOLA — ask anything about Omar Faruk (Rifat Hassan): skills, projects, ventures, certificates, bots, pricing, or contact.",
+          'bot'
+        );
+        renderQuickChips(['Who is Omar / Rifat?', 'Top projects & tools', 'Achievements & certificates']);
       });
     }
 
-    renderQuickChips(['Who is Omar / Rifat?', 'Top projects & tools', 'How to hire him?']);
+    renderQuickChips(['Who is Omar / Rifat?', 'Top projects & tools', 'Achievements & certificates']);
   }
 
   /* ── 4. Filterable Work Showcase (6 Unique Visual Mockups) ── */

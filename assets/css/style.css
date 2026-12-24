@@ -5599,6 +5599,191 @@ html[data-radius="sharp"] .cmdk-modal {
   }
 }
 
+/* ── NOLA Rich Cards & Action Buttons (EN + BN, Dark + Light) ── */
+.nola-rich-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 7px;
+  width: 100%;
+  max-width: 100%;
+}
+.nola-card-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nola-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 13px;
+  border: 1px solid var(--border-strong);
+  background: rgba(15, 23, 42, 0.72);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.nola-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+[data-mode="light"] .nola-card {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.14);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+[data-radius="sharp"] .nola-card,
+[data-radius="sharp"] .nola-btn {
+  border-radius: 4px !important;
+}
+.nola-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 112px;
+  overflow: hidden;
+  background: rgba(2, 6, 23, 0.65);
+  border-bottom: 1px solid var(--border);
+}
+.nola-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.nola-card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  font-family: var(--fmono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-bright, var(--accent));
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+}
+[data-mode="light"] .nola-card-badge {
+  color: var(--accent);
+}
+.nola-card-body {
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.nola-card-title {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+[data-mode="light"] .nola-card-title {
+  color: #0f172a;
+}
+.nola-card-desc {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.42;
+  color: var(--ink-dim);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+[data-mode="light"] .nola-card-desc {
+  color: #475569;
+}
+.nola-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.nola-card-tags span {
+  font-family: var(--fmono);
+  font-size: 0.58rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--ink-dim);
+  background: rgba(255, 255, 255, 0.03);
+}
+[data-mode="light"] .nola-card-tags span {
+  background: #f1f5f9;
+  color: #334155;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+.nola-card-btns,
+.nola-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+.nola-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink);
+  font-family: var(--fmono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+.nola-btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.nola-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #050911;
+}
+.nola-btn.primary:hover {
+  filter: brightness(1.08);
+}
+[data-mode="light"] .nola-btn {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.18);
+}
+[data-mode="light"] .nola-btn.primary {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+.nola-fallback-card {
+  padding: 10px 11px;
+  border-radius: 13px;
+  border: 1px dashed var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.nola-fallback-card p {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.42;
+  color: var(--ink-dim);
+}
+[data-mode="light"] .nola-fallback-card p {
+  color: #334155;
+}
+.mini-chat-shell .chat-row.bot .chat-msg-col {
+  max-width: 88%;
+}
+
 /* ── Zero-Flash Bilingual Switcher (EN / বাংলা) ────────────── */
 html.i18n-pending body { opacity: 0 !important; }
 html[data-lang="bn"],
