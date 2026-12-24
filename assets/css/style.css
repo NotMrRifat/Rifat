@@ -5746,6 +5746,24 @@ html[data-mode="light"] .lang-dd-menu {
   background: var(--accent, #38bdf8);
   color: #050911;
 }
+
+
+/* ── Mobile Header Dropdown + Boxy Bengali Hero Wordmark ───── */
 @media (max-width: 900px) {
-  .site-header .lang-dropdown { display: none; }
+  .site-header .lang-dropdown { display: inline-flex !important; }
+  .site-header .lang-dd-btn { padding: 4px 8px; font-size: 11px; gap: 3px; }
+}
+html[data-lang="bn"] .hero-wordmark,
+html[data-lang="bn"] .hero-wordmark span {
+  font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.02;
+  display: inline-block;
+  transform: scaleX(1.06);
+  text-shadow: 0 2px 0 rgba(56, 189, 248, 0.2), 0 0 28px rgba(56, 189, 248, 0.16);
+}
+html[data-lang="bn"] .hero-wordmark::before,
+html[data-lang="bn"] .hero-wordmark::after {
+  letter-spacing: 0.04em;
 }

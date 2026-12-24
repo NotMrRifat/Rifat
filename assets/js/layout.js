@@ -49,14 +49,8 @@
         if (savedLang === 'bn' || savedLang === 'en') {
           initialLang = savedLang;
         } else {
-          const navLangs = Array.isArray(navigator.languages) && navigator.languages.length
-            ? navigator.languages : [navigator.language || ''];
-          let foundBn = false;
-          for (let i = 0; i < navLangs.length; i++) {
-            if (String(navLangs[i] || '').toLowerCase().startsWith('bn')) { foundBn = true; break; }
-          }
-          const tz = (window.Intl && Intl.DateTimeFormat().resolvedOptions().timeZone) || '';
-          if (foundBn || tz === 'Asia/Dhaka') initialLang = 'bn';
+          const primary = (navigator.language || '').toLowerCase();
+          if (primary === 'bn' || primary.startsWith('bn-')) initialLang = 'bn';
         }
       }
     }
@@ -157,7 +151,16 @@
         </ul>
       </nav>
       <div class="header-actions">
-        <div class="lang-dropdown" id="header-lang-dd">
+        <a href="resume.html" class="nav-resume-btn">Resume</a>
+        <button type="button" class="icon-btn" id="motion-toggle" aria-label="Pause background motion" title="Pause / Resume motion">
+          <svg id="motion-icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+          <svg id="motion-icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none"><polygon points="6,4 20,12 6,20"/></svg>
+        </button>
+        <a href="contact.html" class="pill-cta header-cta-hide">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Let's talk
+        </a>
+                <div class="lang-dropdown" id="header-lang-dd">
           <button type="button" class="lang-dd-btn" id="header-lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Change language">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             <span data-lang-current>${activeLang === 'bn' ? 'বাংলা' : 'EN'}</span>
@@ -168,15 +171,6 @@
             <button type="button" class="lang-dd-item${activeLang === 'bn' ? ' is-active' : ''}" data-set-lang="bn" role="menuitem"><span>বাংলা</span><span>BN</span></button>
           </div>
         </div>
-        <a href="resume.html" class="nav-resume-btn">Resume</a>
-        <button type="button" class="icon-btn" id="motion-toggle" aria-label="Pause background motion" title="Pause / Resume motion">
-          <svg id="motion-icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
-          <svg id="motion-icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none"><polygon points="6,4 20,12 6,20"/></svg>
-        </button>
-        <a href="contact.html" class="pill-cta header-cta-hide">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          Let's talk
-        </a>
         <button type="button" class="menu-toggle" onclick="tMM()" aria-label="Open menu">
           <span></span><span></span><span></span>
         </button>
@@ -205,10 +199,6 @@
         <button type="button" class="mmenu-quick-btn mmenu-mode-btn" id="mmenu-mode-btn" aria-label="Toggle Light/Dark Mode" title="Toggle Theme Mode">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         </button>
-      </div>
-      <div class="mmenu-lang-bar" role="group" aria-label="Language switch" style="padding:0 16px 4px">
-        <button type="button" class="lang-btn${activeLang === 'en' ? ' is-active' : ''}" data-set-lang="en" aria-pressed="${activeLang === 'en'}">English</button>
-        <button type="button" class="lang-btn${activeLang === 'bn' ? ' is-active' : ''}" data-set-lang="bn" aria-pressed="${activeLang === 'bn'}">বাংলা</button>
       </div>
 
       <div class="mmenu-groups">
