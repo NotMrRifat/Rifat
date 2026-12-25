@@ -2127,9 +2127,105 @@
       },
       {
         id: 'greet',
-        keys: ['hi', 'hello', 'hey', 'salam', 'assalam', 'yo', 'hola', 'start', 'হ্যালো', 'হাই', 'সালাম', 'আসসালামু'],
-        reply: "Hi! I'm NURA, Omar Faruk's (Rifat Hassan) personal portfolio assistant.",
+        keys: ['hi', 'hello', 'hey', 'hy', 'hlo', 'helo', 'salam', 'assalam', 'assalamu alaikum', 'salaam', 'yo', 'start', 'ohey', 'shuno', 'bhai', 'bro', 'friend', 'হ্যালো', 'হাই', 'সালাম', 'আসসালামু', 'আসসালামু আলাইকুম', 'ওহে', 'শোনো', 'ভাই', 'বন্ধু'],
+        reply: "Hi! I'm NURA, Omar Faruk's (Rifat Hassan) personal portfolio assistant. Ask me anything!",
         next: ['Who is Omar / Rifat?', 'Top projects & tools', 'Contact details']
+      },
+      {
+        id: 'nomoskar',
+        keys: ['nomoskar', 'nomoshkar', 'namaste', 'namaskar', 'adab', 'adaab', 'bonjour', 'hola', 'konnichiwa', 'marhaba', 'ciao', 'hallo', 'guten tag', 'salut', 'wa alaikum', 'walaikum', 'নমস্কার', 'নমস্তে', 'আদাব', 'ওয়ালাইকুম'],
+        reply: "Warm greetings from Bangladesh! I'm NURA — Omar Faruk's (Rifat Hassan) portfolio AI assistant. Feel free to chat in English, বাংলা, or Banglish!",
+        next: ['Who is Omar / Rifat?', 'Top projects & tools', 'Contact details']
+      },
+      {
+        id: 'morning',
+        keys: ['good morning', 'morning', 'gm', 'suprobhat', 'shuvo sokal', 'shubho sokal', 'sokal', 'শুভ সকাল', 'সুপ্রভাত'],
+        reply: "Good morning! Hope your day is off to a great start. I'm NURA — how can I help you explore Omar's portfolio today?",
+        next: ['Top projects & tools', 'Services offered', 'Contact details']
+      },
+      {
+        id: 'afternoon',
+        keys: ['good afternoon', 'afternoon', 'shuvo dupur', 'shubho dupur', 'dupur', 'শুভ দুপুর', 'শুভ অপরাহ্ণ'],
+        reply: "Good afternoon! Welcome to Omar Faruk's portfolio. Ask me about his projects, ventures, bots, or how to get in touch.",
+        next: ['Top projects & tools', 'TechyTuki & ventures', 'Contact details']
+      },
+      {
+        id: 'evening',
+        keys: ['good evening', 'evening', 'shuvo shondha', 'shubho shondha', 'shondha', 'শুভ সন্ধ্যা'],
+        reply: "Good evening! Glad you stopped by. What would you like to know about Omar Faruk (Rifat Hassan)?",
+        next: ['Who is Omar / Rifat?', 'Achievements & certificates', 'Contact details']
+      },
+      {
+        id: 'night',
+        keys: ['good night', 'goodnight', 'gn', 'sweet dreams', 'shuvo ratri', 'shubho ratri', 'ghumate jacchi', 'ghum', 'শুভ রাত্রি', 'ঘুমাবো', 'ঘুমাতে যাচ্ছি'],
+        reply: "Good night and sweet dreams! Whenever you're back, I'll be right here with Omar's projects, bots, and contact details.",
+        next: ['Contact details', 'Top projects & tools', 'View Resume / CV']
+      },
+      {
+        id: 'bye',
+        keys: ['bye', 'goodbye', 'good bye', 'see you', 'cya', 'later', 'take care', 'tc', 'farewell', 'tata', 'allah hafez', 'allah hafiz', 'khoda hafez', 'biday', 'abar kotha hobe', 'pore kotha hobe', 'বাই', 'গুড বাই', 'বিদায়', 'আল্লাহ হাফেজ', 'খোদা হাফেজ', 'টাটা', 'পরে কথা হবে', 'আবার কথা হবে'],
+        reply: "Goodbye and take care! Thanks for visiting Omar Faruk's portfolio. Feel free to drop by anytime or reach out directly on Telegram @NotMrRifat.",
+        next: ['Contact details', 'Top projects & tools', 'View Resume / CV']
+      },
+      {
+        id: 'doing',
+        keys: ['what are you doing', 'what r u doing', 'wyd', 'ki koro', 'ki korcho', 'ki korso', 'ki korteso', 'ki cholche', 'ki obostha', 'buesto', 'busy', 'কি করো', 'কী করো', 'কি করছো', 'কী করছো', 'কি করছিস', 'কী চলছে', 'ব্যস্ত নাকি'],
+        reply: "Just hanging out in Omar's portfolio, helping visitors explore his projects, ventures, bots, and certificates! What are you looking to build or check out?",
+        next: ['Top projects & tools', 'Telegram & AI bots', 'Contact details']
+      },
+      {
+        id: 'rifat_status',
+        keys: ['how is rifat', 'how is omar', 'rifat kemon', 'omar kemon', 'rifat bhai kemon', 'omar bhai kemon', 'rifat ki korche', 'rifat ki kortese', 'রিফাত কেমন', 'ওমর কেমন', 'রিফাত ভাই কেমন', 'ওমর ভাই কেমন', 'রিফাত কি করছে'],
+        reply: "Omar (Rifat Hassan) is doing great and actively shipping web apps, AI automation tools, and TechyTuki projects from Tongi, Bangladesh! Want his direct contact to say hi?",
+        next: ['Contact details', 'Top projects & tools', 'TechyTuki & ventures']
+      },
+      {
+        id: 'wellbeing',
+        keys: ['how are you', 'how r u', 'hru', 'how do you do', 'kemon acho', 'kemon aso', 'kemon achen', 'kemon asen', 'ki khobor', 'what is up', 'whats up', 'wassup', 'sup', 'valo acho', 'valoto', 'কেমন আছো', 'কেমন আছেন', 'কী খবর', 'কি খবর', 'ভালো আছো', 'ভালো আছেন', 'কী অবস্থা', 'কি অবস্থা'],
+        reply: "I'm doing great and running super smoothly! Thanks for asking. How are you doing? Ask me anything about Omar Faruk (Rifat Hassan)!",
+        next: ['Who is Omar / Rifat?', 'Top projects & tools', 'Contact details']
+      },
+      {
+        id: 'compliment',
+        keys: ['awesome', 'nice', 'cool', 'great', 'amazing', 'brilliant', 'superb', 'excellent', 'impressive', 'beautiful', 'love it', 'love your work', 'good job', 'well done', 'darun', 'oshadharon', 'sundor', 'shundor', 'joss', 'jos', 'sera', 'shera', 'fataphati', 'fatafati', 'bhalo', 'valo lagche', 'দারুণ', 'অসাধারণ', 'সুন্দর', 'জোস', 'সেরা', 'ফাটাফাটি', 'ভালো লাগছে', 'দারুন'],
+        reply: "Thank you so much! That really means a lot — Omar puts real care into every detail, animation, and tool here. Let me know if you'd like to collaborate or explore more!",
+        next: ['Top projects & tools', 'How to hire him?', 'Contact details']
+      },
+      {
+        id: 'human',
+        keys: ['are you human', 'are you real', 'are you a bot', 'are you ai', 'bot naki', 'manush naki', 'ai naki', 'robot', 'who made you', 'who built you', 'ke banaiyse', 'ke baniyeche', 'তুমি কি মানুষ', 'মানুষ নাকি', 'রোবট', 'বট নাকি', 'তোমাকে কে বানিয়েছে', 'কে বানিয়েছে'],
+        reply: "I'm NURA — a custom lightweight AI assistant built by Omar Faruk (Rifat Hassan) right inside his portfolio. Not human, just fast, helpful, and always awake!",
+        next: ['Who is Omar / Rifat?', 'Top projects & tools', 'Contact details']
+      },
+      {
+        id: 'ack',
+        keys: ['ok', 'okay', 'oky', 'okk', 'alright', 'thik ache', 'thk ache', 'accha', 'acha', 'hmm', 'hm', 'got it', 'noted', 'understood', 'fine', 'sure', 'bujhte parchi', 'bujhlam', 'ঠিক আছে', 'আচ্ছা', 'হুঁ', 'হুম', 'বুঝতে পেরেছি', 'বুঝলাম', 'ওকে'],
+        reply: "Sounds good! Anytime you want to check Omar's projects, certificates, bots, or contact info, just type away.",
+        next: ['Top projects & tools', 'Achievements & certificates', 'Contact details']
+      },
+      {
+        id: 'sorry',
+        keys: ['sorry', 'my bad', 'apologies', 'excuse me', 'maaf koro', 'maf koro', 'dukkhito', 'সরি', 'মাফ করো', 'দুঃখিত', 'ক্ষমা'],
+        reply: "No worries at all! Everything's cool. How can I help you next?",
+        next: ['Who is Omar / Rifat?', 'Top projects & tools', 'Contact details']
+      },
+      {
+        id: 'help_chat',
+        keys: ['help', 'help me', 'guide', 'commands', 'options', 'what can you do', 'ki korte paro', 'ki jiggesh korbo', 'সাহায্য', 'হেল্প', 'কি জিজ্ঞেস করব', 'কী করতে পারো'],
+        reply: "I can help you explore Omar's profile, live projects & free tools, TechyTuki & ventures, Telegram/AI bots, verified certificates, resume (PDF), or direct contact details — just type naturally in English, বাংলা, or Banglish!",
+        next: ['Who is Omar / Rifat?', 'Top projects & tools', 'Contact details']
+      },
+      {
+        id: 'joke',
+        keys: ['joke', 'funny', 'make me laugh', 'koutuk', 'moja', 'hasao', 'জোক', 'কৌতুক', 'মজা', 'হাসাও'],
+        reply: "Why do programmers prefer dark mode? Because light attracts bugs! Lucky for you, this portfolio supports both dark and light mode cleanly.",
+        next: ['Top projects & tools', 'Telegram & AI bots', 'Contact details']
+      },
+      {
+        id: 'international',
+        keys: ['international', 'global', 'worldwide', 'foreign', 'remote', 'abroad', 'overseas', 'usa', 'uk', 'europe', 'canada', 'india', 'dubai', 'bidesh', 'bideshi', 'bairer desh', 'বিদেশ', 'বিদেশি', 'বাইরের দেশ', 'রিমোট', 'ইন্টারন্যাশনাল', 'গ্লোবাল', 'ফ্রিল্যান্স'],
+        reply: "Yes! Omar works smoothly with both Bangladeshi and international clients worldwide (remote, BST UTC+6). Reach out via Telegram @NotMrRifat, WhatsApp, or email md.rifat@myself.com to discuss your project!",
+        next: ['How to hire him?', 'Services offered', 'Contact details']
       },
       {
         id: 'identity',
@@ -2405,8 +2501,23 @@
     const isBn = () => ((typeof window.getSiteLang === 'function') ? window.getSiteLang() : (window.OMAR_LANG || 'en')) === 'bn';
 
     const NOLA_BN = {
-      greet: "হাই! আমি নোলা, ওমর ফারুকের (রিফাত হাসান) অফলাইন পোর্টফোলিও অ্যাসিস্ট্যান্ট। তাঁর প্রজেক্ট, টেলিগ্রাম বট, n8n অটোমেশন, ব্যবসা, প্রাইসিং, সময়সীমা বা কীভাবে হায়ার করবেন—যেকোনো কিছু জিজ্ঞাসা করতে পারেন!",
-      identity: "ওমর ফারুক মিয়া (অনলাইনে রিফাত হাসান নামে পরিচিত) বাংলাদেশের টঙ্গী, গাজীপুরের একজন ফুল-স্ট্যাক ডেভেলপার ও এআই অটোমেশন ইঞ্জিনিয়ার। Vibe Coding-এর মাধ্যমে তিনি দ্রুতগতির ওয়েব অ্যাপ, 3D ইন্টারফেস, টেলিগ্রাম বট এবং n8n অটোমেশন পাইপলাইন তৈরি করেন।",
+      greet: "হাই! আমি নুরা (NURA), ওমর ফারুকের (রিফাত হাসান) ব্যক্তিগত পোর্টফোলিও এআই অ্যাসিস্ট্যান্ট। তাঁর প্রজেক্ট, টেলিগ্রাম বট, n8n অটোমেশন, ব্যবসা, প্রাইসিং বা কীভাবে যোগাযোগ করবেন—যেকোনো কিছু জিজ্ঞাসা করতে পারেন!",
+      nomoskar: "বাংলাদেশ থেকে আন্তরিক শুভেচ্ছা! আমি নুরা (NURA)—ওমর ফারুকের (রিফাত হাসান) পোর্টফোলিও এআই অ্যাসিস্ট্যান্ট। আপনি বাংলা, ইংরেজি বা বাংলিশ—যেকোনো ভাষায় কথা বলতে পারেন!",
+      morning: "শুভ সকাল! আশা করি আপনার দিনটি দারুণ শুরু হয়েছে। আমি নুরা—আজ ওমরের পোর্টফোলিও থেকে কীভাবে সাহায্য করতে পারি?",
+      afternoon: "শুভ দুপুর! ওমর ফারুকের পোর্টফোলিওতে স্বাগতম। তাঁর প্রজেক্ট, ব্যবসা, বট বা যোগাযোগের তথ্য সম্পর্কে জিজ্ঞাসা করতে পারেন।",
+      evening: "শুভ সন্ধ্যা! এখানে আসার জন্য ধন্যবাদ। ওমর ফারুক (রিফাত হাসান) সম্পর্কে কী জানতে চান বলুন।",
+      night: "শুভ রাত্রি! ভালো ঘুম হোক। আবার যখনই আসবেন, ওমরের প্রজেক্ট, বট ও যোগাযোগের তথ্য নিয়ে আমি এখানেই আছি।",
+      bye: "আল্লাহ হাফেজ, ভালো থাকবেন! ওমর ফারুকের পোর্টফোলিও ভিজিট করার জন্য ধন্যবাদ। যেকোনো প্রয়োজনে Telegram @NotMrRifat-এ নক করতে পারেন।",
+      doing: "আমি ওমরের পোর্টফোলিওতেই আছি—ভিজিটরদের তাঁর প্রজেক্ট, ব্যবসা, বট ও সার্টিফিকেট ঘুরে দেখতে সাহায্য করছি! আপনি কী জানতে বা তৈরি করতে চান?",
+      rifat_status: "ওমর (রিফাত হাসান) ভালো আছেন এবং টঙ্গী, বাংলাদেশ থেকে নিয়মিত নতুন ওয়েব অ্যাপ, এআই অটোমেশন টুল ও TechyTuki-এর প্রজেক্টে কাজ করছেন! তাঁর সাথে সরাসরি কথা বলতে চান?",
+      compliment: "অনেক ধন্যবাদ! কথাটা শুনে খুব ভালো লাগলো—ওমর প্রতিটি ডিজাইন, অ্যানিমেশন ও টুলে বেশ যত্ন নিয়ে কাজ করেন। কোনো প্রজেক্টের ব্যাপারে কথা বলতে চাইলে জানাবেন!",
+      human: "আমি নুরা (NURA)—ওমর ফারুক (রিফাত হাসান)-এর তৈরি একটি লাইটওয়েট এআই অ্যাসিস্ট্যান্ট। মানুষ নই, তবে সবসময় দ্রুত উত্তর দেওয়ার জন্য প্রস্তুত আছি!",
+      ack: "ঠিক আছে! যেকোনো সময় ওমরের প্রজেক্ট, সার্টিফিকেট, বট বা যোগাযোগের তথ্য জানতে চাইলে মেসেজ করবেন।",
+      sorry: "কোনো সমস্যা নেই! একদমই ঠিক আছে। এখন আপনাকে কীভাবে সাহায্য করতে পারি?",
+      help_chat: "আমি আপনাকে ওমরের পরিচয়, লাইভ প্রজেক্ট ও ফ্রি টুলস, TechyTuki ও অন্যান্য উদ্যোগ, টেলিগ্রাম/এআই বট, ভেরিফায়েড সার্টিফিকেট, রেজ্যুমে (PDF) ও সরাসরি যোগাযোগের তথ্য দিতে পারি—বাংলা, ইংরেজি বা বাংলিশে স্বাভাবিকভাবে লিখলেই হবে!",
+      joke: "প্রোগ্রামাররা ডার্ক মোড কেন পছন্দ করে? কারণ আলোতে পোকামাকড় (bugs) বেশি আসে! ভাগ্যিস এই পোর্টফোলিওতে ডার্ক ও লাইট দুই মোডই দারুণভাবে কাজ করে।",
+      international: "হ্যাঁ! ওমর বাংলাদেশি ও বিদেশি (ইন্টারন্যাশনাল) দুই ধরনের ক্লায়েন্টের সাথেই রিমোটলি কাজ করেন (BST, UTC+6)। Telegram @NotMrRifat, WhatsApp অথবা md.rifat@myself.com ইমেইলে যোগাযোগ করতে পারেন!",
+      identity: "ওমর ফারুক (অনলাইনে রিফাত হাসান নামে পরিচিত) বাংলাদেশের টঙ্গী, গাজীপুরের একজন ফুল-স্ট্যাক ডেভেলপার ও এআই অটোমেশন ইঞ্জিনিয়ার। Vibe Coding-এর মাধ্যমে তিনি দ্রুতগতির ওয়েব অ্যাপ, 3D ইন্টারফেস, টেলিগ্রাম বট এবং n8n অটোমেশন পাইপলাইন তৈরি করেন।",
       location: "ওমর বাংলাদেশের টঙ্গী, গাজীপুরে (Asia/Dhaka · BST টাইমজোন) থাকেন এবং টেলিগ্রাম, হোয়াটসঅ্যাপ ও ইমেইলের মাধ্যমে দেশ-বিদেশের ক্লায়েন্টদের সাথে কাজ করেন।",
       education: "শিক্ষাগত যোগ্যতা: টঙ্গী সরকারি কলেজ থেকে এইচএসসি (বিজ্ঞান) এবং তামীরুল মিল্লাত কামিল মাদ্রাসা থেকে দাখিল (বিজ্ঞান)। তাঁর মূল দক্ষতা এসেছে বাস্তব প্রজেক্ট তৈরি ও লঞ্চ করার অভিজ্ঞতা থেকে।",
       skills: "মূল টেক স্ট্যাক: HTML5, CSS3/Grid, JavaScript, React ও Vite, Python, C++, Three.js, GSAP, Lenis Scroll, Firebase, UI/UX সিস্টেম, LLM প্রম্পট ইঞ্জিনিয়ারিং, Telegram Bot API এবং n8n ওয়ার্কফ্লো অটোমেশন।",
@@ -2431,9 +2542,9 @@
       contact: "ওমরের সাথে সরাসরি যোগাযোগ: টেলিগ্রাম @NotMrRifat · হোয়াটসঅ্যাপ/ফোন +880 1814-892163 · ইমেইল md.rifat@myself.com · GitHub/LinkedIn/Facebook/Instagram @NotMrRifat · YouTube @NonTechRifat। /contact পেজের ফর্ম পূরণ করলেও সাথে সাথে টেলিগ্রামে নোটিফিকেশন চলে যায়!",
       hire: "ফ্রিল্যান্স ওয়েব অ্যাপ, ল্যান্ডিং পেজ, কাস্টম টেলিগ্রাম বট, n8n এআই পাইপলাইন এবং ই-কমার্স সাইটের জন্য আমি এখন অ্যাভেইলেবল! /contact পেজে ফর্ম পূরণ করুন (সরাসরি ওমরের টেলিগ্রামে যাবে) অথবা হোয়াটসঅ্যাপে (+880 1814-892163) মেসেজ দিন।",
       cv: "ওমরের ইন্টারঅ্যাক্টিভ রেজ্যুমে দেখতে পারবেন /resume পেজে—Print/Download বাটনে ক্লিক করলেই এক পৃষ্ঠার পরিষ্কার সাদা A4 PDF পাবেন!",
-      meta: "এই পোর্টফোলিওতে আছে লাইভ থিম ইঞ্জিন (Sapphire, Sage Lime, Violet, Emerald, Coral + ডার্ক/লাইট + সফট/শার্প কর্নার), কাস্টম 3D নিউরাল কোর, স্মুথ স্ক্রল অ্যানিমেশন এবং এই অফলাইন নোলা (NOLA) অ্যাসিস্ট্যান্ট!",
-      thanks: "অনেক ধন্যবাদ! লাইভ থিম ইঞ্জিন ও 3D কোর ঘুরে দেখুন, আর যেকোনো প্রয়োজনে /contact পেজে মেসেজ দিন। শিখুন · বানান · এগিয়ে যান!",
-      wellbeing: "আমি দারুণ আছি এবং স্মুথলি অফলাইনে কাজ করছি! ওমরের প্রজেক্ট, ব্যবসা, সার্টিফিকেট, বট বা কীভাবে কাজ শুরু করবেন—যেটা জানতে চান বলুন।",
+      meta: "এই পোর্টফোলিওতে আছে লাইভ থিম ইঞ্জিন (Sapphire, Sage Lime, Violet, Emerald, Coral + ডার্ক/লাইট + সফট/শার্প কর্নার), কাস্টম 3D নিউরাল কোর, স্মুথ স্ক্রল অ্যানিমেশন এবং এই নুরা (NURA) অ্যাসিস্ট্যান্ট!",
+      thanks: "অনেক ধন্যবাদ! লাইভ থিম ইঞ্জিন ঘুরে দেখুন, আর যেকোনো প্রয়োজনে /contact পেজে মেসেজ দিন। শিখুন · বানান · এগিয়ে যান!",
+      wellbeing: "আমি দারুণ আছি এবং স্মুথলি কাজ করছি! ধন্যবাদ জিজ্ঞাসা করার জন্য। আপনি কেমন আছেন? ওমরের প্রজেক্ট, ব্যবসা, সার্টিফিকেট, বট বা যোগাযোগ—যা জানতে চান বলুন।",
       achievements: "ওমরের ৯+ সার্টিফিকেট ও সম্মাননা রয়েছে—এর মধ্যে আন্তর্জাতিক STEM অলিম্পিয়াড (ভেরিফায়েবল QR আইডিসহ IPhyC 2026 ও IYMC 2026), Canva AI Essentials 2026 এবং গ্রামীণফোন একাডেমির সার্টিফিকেট উল্লেখযোগ্য।",
       iphyc: "IPhyC 2026 (International Physics Competition) — কোয়ালিফিকেশন রাউন্ডে অনলাইন QR ভেরিফিকেশনসহ স্পেশাল অনার সার্টিফিকেট অর্জন।",
       iymc: "IYMC 2026 (International Youth Math Challenge) — কোয়ালিফিকেশন রাউন্ডে অনলাইন QR ভেরিফিকেশনসহ স্পেশাল অনার সার্টিফিকেট অর্জন।",
