@@ -3221,23 +3221,65 @@ html:not([data-mode="light"]) .globe-pill {
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+.footer-updated {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-family: var(--fmono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-dim);
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  vertical-align: middle;
+}
+[data-radius="sharp"] .footer-updated {
+  border-radius: 3px;
+}
+[data-mode="light"] .footer-updated {
+  color: #475569;
+  background: rgba(15, 23, 42, 0.04);
+  border-color: rgba(15, 23, 42, 0.12);
+}
 .footer-tagline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
   font-family: var(--fmono);
   font-size: 0.78rem;
-  letter-spacing: 0.14em;
+  font-weight: 700;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--accent-bright);
-  padding: 5px 12px;
+  padding: 6px 15px;
   border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background: var(--accent-glow);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  background: linear-gradient(90deg, var(--accent), #a78bfa, var(--accent-ice), var(--accent));
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 26%, transparent), inset 0 0 12px color-mix(in srgb, var(--accent) 10%, transparent);
+  animation: footerTagFlow 5s linear infinite, footerTagGlow 3.2s ease-in-out infinite;
+}
+@keyframes footerTagFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 260% 50%; }
+}
+@keyframes footerTagGlow {
+  0%, 100% { box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 22%, transparent), inset 0 0 8px color-mix(in srgb, var(--accent) 8%, transparent); }
+  50% { box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 48%, transparent), inset 0 0 14px color-mix(in srgb, var(--accent) 16%, transparent); }
 }
 [data-radius="sharp"] .footer-tagline {
   border-radius: 3px !important;
 }
 [data-mode="light"] .footer-tagline {
-  color: var(--accent) !important;
-  background: rgba(255, 255, 255, 0.85);
+  background: linear-gradient(90deg, var(--accent), #6d28d9, #0284c7, var(--accent));
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
 /* Live typing indicator for offline knowledge assistant */
@@ -3984,7 +4026,6 @@ html:not([data-mode="light"]) .chat-chip:hover {
   overflow: hidden !important;
 }
 .mini-chat-shell .chat-head,
-.mini-chat-shell .chat-quick,
 .mini-chat-shell .chat-form {
   flex: 0 0 auto !important;
 }
@@ -5863,46 +5904,62 @@ html[data-mode="light"] .lang-switch {
 .lang-dd-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 10px;
+  gap: 7px;
+  padding: 7px 14px;
+  min-height: 36px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(56, 189, 248, 0.07));
   color: inherit;
-  font-size: 11.5px;
-  font-weight: 600;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   cursor: pointer;
   line-height: 1.2;
-  transition: border-color 0.18s ease, background 0.18s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.18s ease;
   font-family: 'Hind Siliguri', 'Inter', sans-serif;
 }
-html[data-mode="light"] .lang-dd-btn {
-  border-color: rgba(15, 23, 42, 0.14);
-  background: rgba(15, 23, 42, 0.04);
+.lang-dd-btn svg:last-child {
+  transition: transform 0.2s ease;
 }
-.lang-dd-btn:hover {
+.lang-dropdown.is-open .lang-dd-btn svg:last-child {
+  transform: rotate(180deg);
+}
+html[data-mode="light"] .lang-dd-btn {
+  border-color: rgba(15, 23, 42, 0.18);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(241, 245, 249, 0.92));
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
+}
+.lang-dd-btn:hover,
+.lang-dropdown.is-open .lang-dd-btn {
   border-color: var(--accent, #38bdf8);
-  background: rgba(56, 189, 248, 0.1);
+  background: color-mix(in srgb, var(--accent, #38bdf8) 14%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #38bdf8) 18%, transparent), 0 6px 18px rgba(0, 0, 0, 0.22);
+  transform: translateY(-1px);
+}
+[data-radius="sharp"] .lang-dd-btn {
+  border-radius: 5px !important;
 }
 .lang-dd-menu {
   position: absolute;
-  top: calc(100% + 8px);
+  top: calc(100% + 9px);
   right: 0;
-  min-width: 132px;
-  padding: 6px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(8, 13, 24, 0.94);
+  min-width: 146px;
+  padding: 7px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(8, 13, 24, 0.96);
   backdrop-filter: blur(14px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
   display: none;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
   z-index: 1200;
 }
 html[data-mode="light"] .lang-dd-menu {
   border-color: rgba(15, 23, 42, 0.12);
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.97);
   box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
 }
 .lang-dropdown.is-open .lang-dd-menu {
@@ -5916,9 +5973,9 @@ html[data-mode="light"] .lang-dd-menu {
   border: 0;
   background: transparent;
   color: inherit;
-  padding: 7px 10px;
-  border-radius: 8px;
-  font-size: 12.5px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   text-align: left;
@@ -5932,11 +5989,10 @@ html[data-mode="light"] .lang-dd-menu {
   color: #050911;
 }
 
-
 /* ── Mobile Header Dropdown + Boxy Bengali Hero Wordmark ───── */
 @media (max-width: 900px) {
   .site-header .lang-dropdown { display: inline-flex !important; }
-  .site-header .lang-dd-btn { padding: 4px 8px; font-size: 11px; gap: 3px; }
+  .site-header .lang-dd-btn { padding: 6px 11px; min-height: 33px; font-size: 11.5px; gap: 5px; }
 }
 html[data-lang="bn"] .hero-wordmark,
 html[data-lang="bn"] .hero-wordmark span {
@@ -5951,4 +6007,602 @@ html[data-lang="bn"] .hero-wordmark span {
 html[data-lang="bn"] .hero-wordmark::before,
 html[data-lang="bn"] .hero-wordmark::after {
   letter-spacing: 0.04em;
+}
+
+/* ============================================================
+   v17.0 — GLOBAL FLOATING NOLA INBOX + DINO RUNNER + COMPACT BBALL
+   ============================================================ */
+
+/* Stack Back-to-Top neatly above the NOLA FAB */
+.back-to-top {
+  bottom: 88px !important;
+  right: 22px !important;
+}
+@media (max-width: 640px) {
+  .back-to-top {
+    bottom: 76px !important;
+    right: 16px !important;
+  }
+}
+
+/* Floating NOLA Messaging Icon Button */
+.nola-fab {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  z-index: 95;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 68%, #020617));
+  color: #050911;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.44), 0 0 22px var(--accent-glow);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.2s ease;
+}
+.nola-fab:hover {
+  transform: translateY(-3px) scale(1.06);
+  filter: brightness(1.08);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), 0 0 28px var(--accent-glow);
+}
+[data-mode="light"] .nola-fab {
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22), 0 0 20px var(--accent-glow);
+}
+[data-radius="sharp"] .nola-fab {
+  border-radius: 8px !important;
+}
+.nola-fab .nola-fab-ic-close { display: none; }
+.nola-fab.is-open .nola-fab-ic-open { display: none; }
+.nola-fab.is-open .nola-fab-ic-close { display: block; }
+.nola-fab-dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 2px solid #050911;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.75);
+}
+[data-mode="light"] .nola-fab-dot {
+  border-color: #ffffff;
+}
+.nola-fab.is-open .nola-fab-dot,
+.nola-fab.is-seen .nola-fab-dot {
+  display: none;
+}
+
+/* Floating Spacious NOLA Inbox Panel */
+.nola-panel.mini-chat-shell {
+  position: fixed !important;
+  right: 22px !important;
+  bottom: 88px !important;
+  z-index: 9400 !important;
+  width: min(410px, calc(100vw - 32px)) !important;
+  height: min(580px, calc(100vh - 118px)) !important;
+  min-height: 360px !important;
+  max-height: calc(100vh - 118px) !important;
+  margin: 0 !important;
+  border-radius: 22px !important;
+  border: 1px solid var(--border-strong) !important;
+  background: rgba(7, 13, 25, 0.96) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.05) inset !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(18px) scale(0.95);
+  transform-origin: bottom right;
+  transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.nola-panel.mini-chat-shell.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+[data-mode="light"] .nola-panel.mini-chat-shell {
+  background: rgba(255, 255, 255, 0.97) !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.18) !important;
+}
+[data-radius="sharp"] .nola-panel.mini-chat-shell {
+  border-radius: 8px !important;
+}
+.nola-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.nola-close-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink-dim);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+.nola-close-btn:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.1);
+}
+[data-mode="light"] .nola-close-btn {
+  background: rgba(15, 23, 42, 0.05);
+  color: #475569;
+  border-color: rgba(15, 23, 42, 0.14);
+}
+.nola-panel .chat-messages {
+  flex: 1 1 auto !important;
+  padding: 14px !important;
+  overflow-y: auto !important;
+}
+.nola-panel .nola-card-media {
+  max-height: 150px;
+}
+.nola-panel .nola-card-desc {
+  -webkit-line-clamp: 3;
+}
+.nola-panel .chat-quick {
+  padding: 8px 12px !important;
+  min-height: 44px;
+}
+.nola-panel .chat-form {
+  padding: 10px 12px !important;
+  min-height: 58px;
+}
+@media (max-width: 640px) {
+  .nola-fab {
+    right: 16px;
+    bottom: 18px;
+    width: 48px;
+    height: 48px;
+  }
+  .nola-panel.mini-chat-shell {
+    left: 10px !important;
+    right: 10px !important;
+    bottom: 76px !important;
+    width: auto !important;
+    height: min(74vh, 560px) !important;
+    max-height: calc(100vh - 96px) !important;
+    border-radius: 20px !important;
+    transform-origin: bottom center;
+  }
+}
+
+/* Chrome Dino Runner Card (#dino-stage) */
+.dino-stage {
+  position: relative;
+  margin-top: 14px;
+  width: 100%;
+  height: 258px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: radial-gradient(circle at 75% 22%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 55%), rgba(5, 10, 20, 0.72);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  outline: none;
+}
+.dino-stage:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+[data-mode="light"] .dino-stage {
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
+  border-color: rgba(15, 23, 42, 0.14);
+}
+[data-radius="sharp"] .dino-stage {
+  border-radius: 6px !important;
+}
+.dino-stage canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.dino-hud {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(5, 9, 17, 0.62);
+  font-family: var(--fmono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+  pointer-events: none;
+}
+[data-mode="light"] .dino-hud {
+  background: rgba(255, 255, 255, 0.88);
+  color: #475569;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+.dino-hud strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+.dino-hud .dino-cur strong {
+  color: var(--accent);
+}
+.dino-sep { opacity: 0.45; }
+.dino-overlay-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(5, 9, 17, 0.58);
+  font-family: var(--fmono);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-dim);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.dino-overlay-hint.is-hidden {
+  opacity: 0;
+}
+[data-mode="light"] .dino-overlay-hint {
+  background: rgba(255, 255, 255, 0.9);
+  color: #334155;
+}
+
+/* Compact Basketball Stage inside Card 5 (span-4) */
+.bball-card-compact .three-stage.bball-stage {
+  height: 290px !important;
+  min-height: 260px !important;
+  margin-top: 12px;
+}
+
+/* ============================================================
+   v18.0 — NURA PORTRAIT AVATAR, RICH FORMATTING, ANIMATIONS
+           & DESKTOP HORIZONTAL CHIP SCROLL
+   ============================================================ */
+.nura-fab {
+  padding: 2px !important;
+  overflow: visible !important;
+  background: linear-gradient(135deg, #38bdf8, var(--accent), #818cf8) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48), 0 0 24px color-mix(in srgb, var(--accent) 55%, transparent) !important;
+}
+.nura-fab-media {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #050911;
+}
+[data-radius="sharp"] .nura-fab-media {
+  border-radius: 6px !important;
+}
+.nura-fab.is-open .nura-fab-media {
+  display: none;
+}
+.nura-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+  border-radius: 50%;
+}
+.nura-avatar-fallback {
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  font-family: var(--fdisplay);
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #38bdf8;
+  background: #06101e;
+  border-radius: 50%;
+}
+.nura-head-avatar {
+  overflow: visible !important;
+  padding: 0 !important;
+  border: 1.5px solid var(--accent) !important;
+  background: #050911 !important;
+  box-shadow: 0 0 14px var(--accent-glow) !important;
+}
+.nura-head-avatar .nura-avatar-img {
+  border-radius: 50%;
+}
+.nura-msg-avatar {
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent) !important;
+  background: #050911 !important;
+}
+.nura-msg-avatar .nura-avatar-fallback {
+  font-size: 0.72rem;
+}
+
+/* Open / Close & Message Animations */
+.nura-panel.mini-chat-shell {
+  transition: opacity 0.26s ease, transform 0.34s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.26s ease !important;
+  visibility: hidden;
+}
+.nola-panel.mini-chat-shell.is-open {
+  visibility: visible;
+  animation: nuraPanelOpen 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes nuraPanelOpen {
+  0% { opacity: 0; transform: translateY(22px) scale(0.92); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes nuraReplyIn {
+  0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes nuraSendPop {
+  0% { opacity: 0; transform: translate(12px, 10px) scale(0.9); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+.chat-row.bot.nura-msg-in {
+  animation: nuraReplyIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.chat-row.user.nura-send-in {
+  animation: nuraSendPop 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+#chat-send-btn.is-pulse {
+  transform: scale(0.86);
+  filter: brightness(1.18);
+}
+
+/* Rich Formatted Text inside NURA Bubbles */
+.nura-panel .chat-bubble.bot {
+  line-height: 1.56 !important;
+  font-size: 0.84rem !important;
+}
+.nura-panel .chat-bubble.bot strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+[data-mode="light"] .nura-panel .chat-bubble.bot strong {
+  color: #0f172a;
+}
+.nura-panel .chat-bubble.bot em {
+  font-style: italic;
+  opacity: 0.9;
+}
+.nura-panel .chat-bubble.bot u {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+}
+.nura-hl {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: var(--accent-bright, var(--accent));
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-weight: 600;
+}
+[data-mode="light"] .nura-hl {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: #0f172a;
+}
+.nura-list {
+  margin: 6px 0 2px;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.nura-list li {
+  line-height: 1.45;
+}
+.nura-more-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 11px;
+  border: 1px dashed var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent-bright, var(--accent));
+  font-family: var(--fmono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.16s ease;
+}
+.nura-more-btn:hover {
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  transform: translateY(-1px);
+}
+[data-mode="light"] .nura-more-btn {
+  color: var(--accent);
+}
+
+/* Desktop Suggested Chips Horizontal Scroll Bar */
+.chat-quick-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 0 6px;
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg, #050911) 70%, transparent);
+  flex: 0 0 auto;
+}
+[data-mode="light"] .chat-quick-bar {
+  background: rgba(248, 250, 252, 0.96);
+  border-top-color: rgba(15, 23, 42, 0.1);
+}
+.chat-quick-bar .chat-quick {
+  flex: 1 1 0% !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 6px;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  border-top: none !important;
+  background: transparent !important;
+  padding: 8px 4px !important;
+  min-height: 44px;
+  cursor: grab;
+  scroll-behavior: smooth;
+}
+.chat-quick-bar .chat-quick::-webkit-scrollbar {
+  display: none;
+}
+.chat-quick-bar .chat-quick button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.chat-quick-bar .chat-quick:active {
+  cursor: grabbing;
+}
+/* Clean chevron-only arrows; circle appears only on hover */
+.chat-quick-arrow {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-dim);
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease, opacity 0.2s ease, transform 0.18s ease;
+}
+.chat-quick-arrow:hover,
+.chat-quick-arrow:focus-visible {
+  color: var(--accent-bright, var(--accent));
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  outline: none;
+}
+.chat-quick-arrow:active {
+  transform: scale(0.94);
+}
+.chat-quick-bar:not(.can-scroll) .chat-quick-arrow {
+  opacity: 0.22;
+  pointer-events: none;
+}
+.chat-quick-bar.at-start #chat-quick-prev,
+.chat-quick-bar.at-end #chat-quick-next {
+  opacity: 0.24;
+  pointer-events: none;
+}
+[data-mode="light"] .chat-quick-arrow {
+  background: transparent;
+  color: #475569;
+  border-color: transparent;
+}
+[data-mode="light"] .chat-quick-arrow:hover,
+[data-mode="light"] .chat-quick-arrow:focus-visible {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+[data-radius="sharp"] .chat-quick-arrow {
+  border-radius: 4px;
+}
+/* Mobile: full-width finger swipe; subtle floating arrows only while actively scrolling */
+@media (max-width: 640px) {
+  .chat-quick-bar {
+    padding: 0 2px;
+    gap: 0;
+  }
+  .chat-quick-bar .chat-quick {
+    padding: 8px 10px !important;
+  }
+  .chat-quick-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    background: color-mix(in srgb, var(--bg, #050911) 72%, transparent);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  #chat-quick-prev { left: 4px; }
+  #chat-quick-next { right: 4px; }
+  .chat-quick-bar.is-scrolling.can-scroll:not(.at-start) #chat-quick-prev,
+  .chat-quick-bar.is-scrolling.can-scroll:not(.at-end) #chat-quick-next {
+    opacity: 0.92 !important;
+  }
+  [data-mode="light"] .chat-quick-arrow {
+    background: rgba(255, 255, 255, 0.88);
+    color: var(--accent);
+  }
+}
+/* Theme-adaptive chat shell & bubbles */
+.nola-panel .chat-head {
+  border-bottom: 1px solid var(--border);
+}
+.nola-panel .chat-form {
+  border-top: 1px solid var(--border);
+}
+.nola-panel .chat-bubble.user {
+  background: var(--accent-glow);
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  color: var(--ink);
+}
+[data-mode="light"] .nola-panel .chat-bubble.user {
+  background: color-mix(in srgb, var(--accent) 12%, #ffffff);
+  color: #0f172a;
+}
+[data-mode="light"] .nola-panel .chat-bubble.bot {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+[data-mode="light"] .nola-panel .chat-form {
+  background: #ffffff;
+}
+[data-mode="light"] .nola-panel .chat-form input {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.16);
 }

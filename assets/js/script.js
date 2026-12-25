@@ -1627,6 +1627,343 @@
     }
   }
 
+  /* ── 3B. Chrome Dino-Style Inline Endless Runner Game ───── */
+  function initDinoGame() {
+    const stage = document.getElementById('dino-stage');
+    const canvas = document.getElementById('dino-canvas');
+    const scoreEl = document.getElementById('dino-score');
+    const bestEl = document.getElementById('dino-best');
+    const hintEl = document.getElementById('dino-hint');
+    if (!stage || !canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const BEST_KEY = 'omar_dino_best';
+    let best = 0;
+    try { best = parseInt(localStorage.getItem(BEST_KEY) || '0', 10) || 0; } catch (e) {}
+
+    const fmt = (n) => String(Math.max(0, Math.floor(n))).padStart(5, '0');
+    const isBn = () => ((typeof window.getSiteLang === 'function') ? window.getSiteLang() : (window.OMAR_LANG || 'en')) === 'bn';
+
+    function syncHud() {
+      if (scoreEl) scoreEl.textContent = fmt(score);
+      if (bestEl) bestEl.textContent = fmt(best);
+    }
+
+    let W = 600, H = 258, DPR = 1;
+    function resize() {
+      DPR = Math.min(2, window.devicePixelRatio || 1);
+      const r = stage.getBoundingClientRect();
+      W = Math.max(260, Math.floor(r.width));
+      H = Math.max(190, Math.floor(r.height));
+      canvas.width = Math.floor(W * DPR);
+      canvas.height = Math.floor(H * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    resize();
+
+    const groundOffset = 42;
+    const gY = () => H - groundOffset;
+
+    let state = 'idle'; // idle | running | over
+    let score = 0;
+    let speed = 5.4;
+    let frame = 0;
+    let spawnTimer = 65;
+    let ducking = false;
+    let clouds = [
+      { x: 110, y: 54, w: 46 },
+      { x: 320, y: 38, w: 58 },
+      { x: 520, y: 66, w: 40 }
+    ];
+    let groundDots = [];
+    for (let i = 0; i < 28; i++) groundDots.push({ x: Math.random() * 800, s: 1 + Math.random() * 2.5, dy: 6 + Math.random() * 14 });
+    let obstacles = [];
+
+    const dino = {
+      x: 56, y: 0, w: 32, h: 38, vy: 0, grounded: true, runTick: 0
+    };
+    dino.y = gY() - dino.h;
+
+    function getThemeColors() {
+      const rootStyle = getComputedStyle(document.documentElement);
+      const accent = (rootStyle.getPropertyValue('--accent') || '#38bdf8').trim() || '#38bdf8';
+      const light = document.documentElement.getAttribute('data-mode') === 'light';
+      return {
+        accent,
+        dino: light ? '#1e293b' : '#f1f5f9',
+        eye: light ? '#f8fafc' : '#050911',
+        ground: light ? 'rgba(15, 23, 42, 0.34)' : 'rgba(226, 232, 240, 0.3)',
+        cloud: light ? 'rgba(15, 23, 42, 0.12)' : 'rgba(226, 232, 240, 0.16)',
+        text: light ? '#0f172a' : '#f8fafc',
+        sub: light ? '#475569' : '#94a3b8'
+      };
+    }
+
+    function resetGame() {
+      score = 0;
+      speed = 5.4;
+      frame = 0;
+      spawnTimer = 60;
+      obstacles = [];
+      ducking = false;
+      dino.h = 38;
+      dino.y = gY() - dino.h;
+      dino.vy = 0;
+      dino.grounded = true;
+      state = 'running';
+      if (hintEl) hintEl.classList.add('is-hidden');
+      syncHud();
+    }
+
+    function jump() {
+      if (state === 'idle' || state === 'over') {
+        resetGame();
+        return;
+      }
+      if (dino.grounded) {
+        dino.vy = -12.4;
+        dino.grounded = false;
+      }
+    }
+
+    function spawnObstacle() {
+      const useBird = score > 220 && Math.random() < 0.24;
+      if (useBird) {
+        const flyHigh = Math.random() < 0.5;
+        obstacles.push({
+          type: 'bird',
+          x: W + 24,
+          y: flyHigh ? gY() - 64 : gY() - 36,
+          w: 36,
+          h: 22,
+          flap: 0
+        });
+      } else {
+        const tall = Math.random() < 0.45;
+        const multi = Math.random() < 0.28;
+        const cw = multi ? 34 : 18;
+        const ch = tall ? 46 : 34;
+        obstacles.push({
+          type: 'cactus',
+          x: W + 24,
+          y: gY() - ch,
+          w: cw,
+          h: ch,
+          multi
+        });
+      }
+    }
+
+    function drawDino(col) {
+      const x = Math.round(dino.x);
+      const y = Math.round(dino.y);
+      ctx.fillStyle = col.dino;
+
+      if (ducking && dino.grounded) {
+        // Ducking silhouette
+        ctx.fillRect(x, y + 6, 36, 16);
+        ctx.fillRect(x + 28, y, 16, 14);
+        ctx.fillStyle = col.eye;
+        ctx.fillRect(x + 36, y + 4, 3, 3);
+        ctx.fillStyle = col.dino;
+        const legOff = (Math.floor(frame / 6) % 2 === 0) ? 0 : 8;
+        ctx.fillRect(x + 6 + legOff, y + 22, 6, 8);
+        ctx.fillRect(x + 20 - legOff, y + 22, 6, 8);
+        return;
+      }
+
+      // Crisp modern geometric Chrome-style T-Rex
+      ctx.fillRect(x + 12, y, 20, 14);        // head
+      ctx.fillRect(x + 18, y + 10, 14, 5);    // jaw
+      ctx.fillStyle = col.accent;
+      ctx.fillRect(x + 23, y + 3, 3.5, 3.5);  // glowing eye
+      ctx.fillStyle = col.dino;
+      ctx.fillRect(x + 6, y + 13, 18, 17);    // torso
+      ctx.fillRect(x, y + 17, 7, 6);          // tail
+      ctx.fillRect(x + 24, y + 17, 6, 4);     // arm
+      // Animated running legs
+      const stride = (state === 'running' && dino.grounded) ? (Math.floor(frame / 6) % 2) : 0;
+      if (stride === 0) {
+        ctx.fillRect(x + 8, y + 30, 5, 9);
+        ctx.fillRect(x + 18, y + 30, 5, 6);
+      } else {
+        ctx.fillRect(x + 8, y + 30, 5, 6);
+        ctx.fillRect(x + 18, y + 30, 5, 9);
+      }
+      if (state === 'over') {
+        ctx.fillStyle = '#ef4444';
+        ctx.fillRect(x + 22, y + 2, 5, 5);
+      }
+    }
+
+    function drawCactus(o, col) {
+      ctx.fillStyle = col.accent;
+      const x = Math.round(o.x);
+      const y = Math.round(o.y);
+      if (o.multi) {
+        // Double cactus cluster
+        ctx.fillRect(x + 4, y + 6, 8, o.h - 6);
+        ctx.fillRect(x, y + 16, 4, 4);
+        ctx.fillRect(x + 12, y + 14, 4, 4);
+        ctx.fillRect(x + 21, y, 8, o.h);
+        ctx.fillRect(x + 17, y + 14, 4, 4);
+        ctx.fillRect(x + 29, y + 11, 5, 4);
+      } else {
+        ctx.fillRect(x + 5, y, 8, o.h);
+        ctx.fillRect(x, y + 12, 5, 4);
+        ctx.fillRect(x, y + 6, 4, 8);
+        ctx.fillRect(x + 13, y + 10, 5, 4);
+        ctx.fillRect(x + 14, y + 5, 4, 7);
+      }
+    }
+
+    function drawBird(o, col) {
+      ctx.fillStyle = col.dino;
+      const x = Math.round(o.x);
+      const y = Math.round(o.y);
+      const up = Math.floor(frame / 8) % 2 === 0;
+      ctx.fillRect(x + 4, y + 8, 26, 8);
+      ctx.fillRect(x, y + 10, 6, 4);
+      ctx.fillStyle = col.accent;
+      if (up) ctx.fillRect(x + 12, y, 10, 9);
+      else ctx.fillRect(x + 12, y + 15, 10, 8);
+    }
+
+    function hit(o) {
+      const pad = 6;
+      return (
+        dino.x + pad < o.x + o.w - pad &&
+        dino.x + dino.w - pad > o.x + pad &&
+        dino.y + pad < o.y + o.h - pad &&
+        dino.y + dino.h - pad > o.y + pad
+      );
+    }
+
+    function step() {
+      const col = getThemeColors();
+      ctx.clearRect(0, 0, W, H);
+
+      // Clouds
+      ctx.fillStyle = col.cloud;
+      clouds.forEach((c) => {
+        if (state === 'running') c.x -= speed * 0.22;
+        if (c.x + c.w < -10) { c.x = W + 20; c.y = 32 + Math.random() * 56; }
+        ctx.beginPath();
+        ctx.roundRect(c.x, c.y, c.w, 12, 6);
+        ctx.fill();
+      });
+
+      // Ground line & pebbles
+      const gy = gY();
+      ctx.strokeStyle = col.ground;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, gy);
+      ctx.lineTo(W, gy);
+      ctx.stroke();
+
+      ctx.fillStyle = col.ground;
+      groundDots.forEach((d) => {
+        if (state === 'running') d.x -= speed;
+        if (d.x < -8) d.x = W + Math.random() * 40;
+        ctx.fillRect(d.x, gy + d.dy, d.s * 2, 2);
+      });
+
+      if (state === 'running') {
+        frame++;
+        score += 0.16;
+        speed = Math.min(11.5, 5.4 + score * 0.0042);
+
+        // Physics
+        const targetH = (ducking && dino.grounded) ? 28 : 38;
+        dino.h = targetH;
+        dino.vy += 0.68;
+        dino.y += dino.vy;
+        if (dino.y >= gy - dino.h) {
+          dino.y = gy - dino.h;
+          dino.vy = 0;
+          dino.grounded = true;
+        }
+
+        // Obstacles
+        spawnTimer--;
+        if (spawnTimer <= 0) {
+          spawnObstacle();
+          spawnTimer = Math.max(40, Math.floor(78 + Math.random() * 48 - speed * 2.2));
+        }
+
+        for (let i = obstacles.length - 1; i >= 0; i--) {
+          const o = obstacles[i];
+          o.x -= speed;
+          if (o.type === 'bird') drawBird(o, col);
+          else drawCactus(o, col);
+
+          if (hit(o)) {
+            state = 'over';
+            if (score > best) {
+              best = Math.floor(score);
+              try { localStorage.setItem(BEST_KEY, String(best)); } catch (e) {}
+            }
+            syncHud();
+            break;
+          }
+          if (o.x + o.w < -20) obstacles.splice(i, 1);
+        }
+
+        if (frame % 3 === 0) syncHud();
+      } else {
+        obstacles.forEach((o) => {
+          if (o.type === 'bird') drawBird(o, col);
+          else drawCactus(o, col);
+        });
+      }
+
+      drawDino(col);
+
+      if (state === 'over') {
+        ctx.fillStyle = col.text;
+        ctx.font = '700 18px "Orbitron", "Inter", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(isBn() ? 'গেম ওভার' : 'GAME OVER', W / 2, H / 2 - 14);
+        ctx.fillStyle = col.sub;
+        ctx.font = '600 12px "Share Tech Mono", monospace';
+        ctx.fillText(isBn() ? 'আবার খেলতে ক্লিক করুন বা Space চাপুন' : 'Click or press Space to restart', W / 2, H / 2 + 10);
+      }
+
+      rafId = requestAnimationFrame(step);
+    }
+
+    let rafId = requestAnimationFrame(step);
+
+    stage.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      stage.focus({ preventScroll: true });
+      jump();
+    });
+    window.addEventListener('keydown', (e) => {
+      const activeTag = (document.activeElement && document.activeElement.tagName) || '';
+      if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+      if (document.activeElement === stage || state === 'running') {
+        if (e.code === 'Space' || e.code === 'ArrowUp') {
+          e.preventDefault();
+          jump();
+        } else if (e.code === 'ArrowDown') {
+          ducking = true;
+        }
+      }
+    });
+    window.addEventListener('keyup', (e) => {
+      if (e.code === 'ArrowDown') ducking = false;
+    });
+    window.addEventListener('resize', () => {
+      resize();
+      if (dino.grounded) dino.y = gY() - dino.h;
+    }, { passive: true });
+    syncHud();
+  }
+
   /* ── 3C. FULL In-Built Knowledge AI Assistant ────────────── */
   function initMiniChat() {
     const msgs = document.getElementById('chat-messages');
@@ -1634,16 +1971,165 @@
     const input = document.getElementById('chat-input');
     const quick = document.getElementById('chat-quick');
     const clearBtn = document.getElementById('chat-clear-btn');
+    const fab = document.getElementById('nola-fab');
+    const panel = document.getElementById('nola-panel');
+    const closeBtn = document.getElementById('nola-close-btn');
     if (!msgs || !form || !input) return;
 
-    const NOLA_AVATAR_SVG = `<svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><polygon points="18,2 32,10 32,26 18,34 4,26 4,10" stroke="currentColor" stroke-width="1.6" fill="rgba(5,9,17,0.72)"/><polygon points="18,7 27,12.5 27,23.5 18,29 9,23.5 9,12.5" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.55" fill="none"/><circle cx="18" cy="18" r="4.2" fill="currentColor"/><path d="M18 7V13.8M18 22.2V29M9 12.5L14.4 15.8M21.6 20.2L27 23.5M27 12.5L21.6 15.8M14.4 20.2L9 23.5" stroke="currentColor" stroke-width="1" stroke-opacity="0.75"/><circle cx="18" cy="7" r="1.4" fill="currentColor"/><circle cx="18" cy="29" r="1.4" fill="currentColor"/><circle cx="9" cy="12.5" r="1.2" fill="currentColor"/><circle cx="27" cy="12.5" r="1.2" fill="currentColor"/><circle cx="9" cy="23.5" r="1.2" fill="currentColor"/><circle cx="27" cy="23.5" r="1.2" fill="currentColor"/></svg>`;
+    const NURA_OPEN_KEY = 'omar_nura_open_v1';
+    const NURA_HIST_KEY = 'omar_nura_history_v1';
+    const NURA_CHIPS_KEY = 'omar_nura_chips_v1';
+
+    function saveNuraOpen(open) {
+      try { localStorage.setItem(NURA_OPEN_KEY, open ? '1' : '0'); } catch (e) {}
+    }
+
+    function saveNuraHistory(currentChips) {
+      try {
+        if (!msgs) return;
+        const clone = msgs.cloneNode(true);
+        // Remove transient typing rows before persisting
+        clone.querySelectorAll('.chat-typing-row').forEach((n) => n.remove());
+        // Cap HTML size safely (drop oldest rows if very large)
+        while (clone.innerHTML.length > 45000 && clone.children.length > 2) {
+          clone.removeChild(clone.firstElementChild);
+        }
+        localStorage.setItem(NURA_HIST_KEY, clone.innerHTML);
+        if (Array.isArray(currentChips) && currentChips.length) {
+          localStorage.setItem(NURA_CHIPS_KEY, JSON.stringify(currentChips));
+        }
+      } catch (e) {}
+    }
+
+    function restoreNuraState() {
+      try {
+        const savedHtml = localStorage.getItem(NURA_HIST_KEY);
+        if (savedHtml && savedHtml.trim()) {
+          msgs.innerHTML = savedHtml;
+          msgs.scrollTop = msgs.scrollHeight;
+        }
+        const savedOpen = localStorage.getItem(NURA_OPEN_KEY);
+        if (savedOpen === '1') {
+          setOpen(true, true);
+        }
+      } catch (e) {}
+    }
+
+    function setOpen(open, silent) {
+      if (!panel || !fab) return;
+      panel.classList.toggle('is-open', open);
+      fab.classList.toggle('is-open', open);
+      if (open) fab.classList.add('is-seen');
+      fab.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+      saveNuraOpen(open);
+      if (open && !silent && window.innerWidth > 640) {
+        setTimeout(() => { try { input.focus(); } catch (e) {} }, 120);
+      }
+    }
+
+    if (fab && panel) {
+      fab.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(!panel.classList.contains('is-open'));
+      });
+      if (closeBtn) closeBtn.addEventListener('click', () => setOpen(false));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && panel.classList.contains('is-open')) setOpen(false);
+      });
+      // Keep NURA marked open when user clicks any internal link inside chat
+      panel.addEventListener('click', (e) => {
+        const link = e.target.closest('a[href]');
+        if (link && panel.classList.contains('is-open')) {
+          saveNuraOpen(true);
+          saveNuraHistory();
+        }
+      });
+    }
+
+    const isErr404 = !!document.querySelector('.err-shell');
+    const assetPrefix = isErr404 ? '/' : '';
+    const NURA_AVATAR_HTML = `<img src="${assetPrefix}assets/images/nura.jpeg" alt="NURA" class="nura-avatar-img" loading="eager" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='grid';"/><span class="nura-avatar-fallback" style="display:none" aria-hidden="true">N</span>`;
+
+    // Desktop horizontal scroll for suggested chips (mouse wheel + drag + arrows)
+    if (quick && !quick.dataset.deskScrollBound) {
+      quick.dataset.deskScrollBound = '1';
+      quick.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          quick.scrollLeft += e.deltaY * 1.15;
+        }
+      }, { passive: false });
+
+      let isDown = false, startX = 0, scrollStart = 0;
+      quick.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        isDown = true;
+        startX = e.pageX - quick.offsetLeft;
+        scrollStart = quick.scrollLeft;
+      });
+      window.addEventListener('pointerup', () => { isDown = false; });
+      quick.addEventListener('pointermove', (e) => {
+        if (!isDown || e.pointerType !== 'mouse') return;
+        const x = e.pageX - quick.offsetLeft;
+        if (Math.abs(x - startX) > 4) quick.scrollLeft = scrollStart - (x - startX);
+      });
+
+      const prevArrow = document.getElementById('chat-quick-prev');
+      const nextArrow = document.getElementById('chat-quick-next');
+      const quickBar = quick.closest('.chat-quick-bar');
+      if (prevArrow) prevArrow.addEventListener('click', () => { quick.scrollLeft -= 160; });
+      if (nextArrow) nextArrow.addEventListener('click', () => { quick.scrollLeft += 160; });
+
+      let scrollHintTimer = null;
+      const syncQuickArrows = () => {
+        if (!quickBar) return;
+        const maxScroll = Math.max(0, quick.scrollWidth - quick.clientWidth);
+        const atStart = quick.scrollLeft <= 2;
+        const atEnd = quick.scrollLeft >= (maxScroll - 2);
+        quickBar.classList.toggle('can-scroll', maxScroll > 4);
+        quickBar.classList.toggle('at-start', atStart);
+        quickBar.classList.toggle('at-end', atEnd);
+      };
+      quick.addEventListener('scroll', () => {
+        syncQuickArrows();
+        if (quickBar) {
+          quickBar.classList.add('is-scrolling');
+          if (scrollHintTimer) clearTimeout(scrollHintTimer);
+          scrollHintTimer = setTimeout(() => {
+            quickBar.classList.remove('is-scrolling');
+          }, 900);
+        }
+      }, { passive: true });
+      window.addEventListener('resize', syncQuickArrows, { passive: true });
+      quick._syncArrows = syncQuickArrows;
+      setTimeout(syncQuickArrows, 80);
+    }
 
     const KB = [
       {
+        id: 'nura',
+        keys: ['nura', 'nola', 'assistant', 'who made you', 'who are you', 'তুমিকে', 'তুমি কে', 'নুরা', 'অ্যাসিস্ট্যান্ট'],
+        reply: "I'm NURA, Rifat Hassan's personal AI portfolio assistant.",
+        next: ['Who is Omar / Rifat?', 'Top projects & tools', 'Contact details']
+      },
+      {
+        id: 'hours',
+        keys: ['response time', 'reply time', 'when online', 'working hours', 'timezone', 'bst', 'meeting', 'call me', 'কখন রিপ্লাই', 'সময়সূচি', 'মিটিং', 'কল'],
+        reply: "Omar operates on Asia/Dhaka (BST, UTC+6) and usually replies within a few hours on Telegram or WhatsApp.",
+        next: ['Contact details', 'How to hire him?', 'Availability & hiring']
+      },
+      {
+        id: 'freetools',
+        keys: ['free tool', 'free tools', 'utility', 'utilities', 'privacy tool', 'browser tool', 'ফ্রি টুল', 'টুলস'],
+        reply: "Free privacy-first browser utilities built by Omar include StyResizer, Elite QR Generator, Focus Clock, and PLO Routine Hub.",
+        next: ['Top projects & tools', 'StyResizer tool', 'Elite QR Generator']
+      },
+      {
         id: 'greet',
         keys: ['hi', 'hello', 'hey', 'salam', 'assalam', 'yo', 'hola', 'start', 'হ্যালো', 'হাই', 'সালাম', 'আসসালামু'],
-        reply: "Hi! I'm NOLA, Omar Faruk's (Rifat Hassan) offline portfolio assistant. Ask me anything about his projects, Telegram bots, n8n automations, ventures, pricing, timeline, or how to hire him!",
-        next: ['Who is Omar / Rifat?', 'Top projects & tools', 'How to hire him?']
+        reply: "Hi! I'm NURA, Omar Faruk's (Rifat Hassan) personal portfolio assistant.",
+        next: ['Who is Omar / Rifat?', 'Top projects & tools', 'Contact details']
       },
       {
         id: 'identity',
@@ -1962,13 +2448,64 @@
       experience: "ওমর ফুল-স্ট্যাক ওয়েব ডেভেলপমেন্ট, এআই অটোমেশন, টেলিগ্রাম বট ও উদ্যোক্তা হিসেবে নিয়মিত লাইভ প্রজেক্ট (Studious AI, Elite QR, StyResizer, TukiVault) তৈরি করছেন, Rifat Industry-এর উদ্যোগ পরিচালনা করছেন এবং আন্তর্জাতিক STEM অলিম্পিয়াডে অংশগ্রহণ করছেন।"
     };
 
-    const NOLA_CHIPS_BN = {
+    const NURA_CHIPS_BN = {
+      'Who is Omar / Rifat?': 'ওমর / রিফাত কে?',
+      'Top projects & tools': 'টপ প্রজেক্ট ও টুলস',
+      'How to hire him?': 'কীভাবে হায়ার করবেন?',
       'Achievements & certificates': 'অ্যাচিভমেন্ট ও সার্টিফিকেট',
       'IPhyC 2026 Olympiad': 'IPhyC 2026 অলিম্পিয়াড',
       'IYMC 2026 Math': 'IYMC 2026 ম্যাথ',
       'Canva AI Essentials': 'Canva AI Essentials',
-      'Services offered': 'সার্ভিসসমূহ'
+      'Services offered': 'সার্ভিসসমূহ',
+      'Contact details': 'কন্টাক্ট ডিটেইলস',
+      'TechyTuki & ventures': 'TechyTuki ও ব্যবসা',
+      'Free web tools': 'ফ্রি ওয়েব টুলস',
+      'Working hours & location': 'সময় ও লোকেশন',
+      'Telegram & AI bots': 'টেলিগ্রাম ও এআই বট',
+      'View Resume / CV': 'রেজ্যুমে / সিভি দেখুন'
     };
+
+    const RICH_EN = {
+      greet: `Hi! I'm <strong>NURA</strong> — Omar Faruk's <em>(Rifat Hassan)</em> AI portfolio assistant.<br><br>Ask me anything about:<ul class="nura-list"><li><strong>Projects &amp; free tools</strong> he built</li><li><u>Ventures &amp; TechyTuki</u> ecosystem</li><li><strong>Certificates, skills &amp; bots</strong></li><li>Direct <mark class="nura-hl">contact details</mark> &amp; hiring</li></ul>`,
+      nura: `I'm <strong>NURA</strong> — <em>a fast, lightweight AI assistant</em> built right into Omar Faruk's portfolio.<br><br>I run completely client-side so answers, <mark class="nura-hl">live project cards</mark>, and verified links pop in instantly in both <strong>English &amp; বাংলা</strong>.`,
+      contact: `Here are Omar Faruk's <u>verified direct contacts</u>:<ul class="nura-list"><li><strong>Telegram:</strong> <a class="nura-inline-link" href="https://t.me/NotMrRifat" target="_blank" rel="noopener noreferrer">@NotMrRifat</a> <em>(fastest reply)</em></li><li><strong>WhatsApp / Phone:</strong> <a class="nura-inline-link" href="https://api.whatsapp.com/send?phone=%2B8801814892163" target="_blank" rel="noopener noreferrer">+880 1814-892163</a></li><li><strong>Email:</strong> <a class="nura-inline-link" href="mailto:md.rifat@myself.com">md.rifat@myself.com</a></li><li><strong>Location:</strong> <mark class="nura-hl">Tongi, Gazipur, Bangladesh</mark> <em>(BST, UTC+6)</em></li></ul>`,
+      hours: `<strong>Availability &amp; Time Zone</strong><br><ul class="nura-list"><li><strong>Location:</strong> Tongi, Gazipur, Bangladesh</li><li><strong>Time Zone:</strong> <mark class="nura-hl">Asia/Dhaka · BST (UTC+6)</mark></li><li><strong>Typical Reply:</strong> <em>Within a few hours</em> on Telegram or WhatsApp</li><li><strong>Best for urgent work:</strong> Use <u>Telegram @NotMrRifat</u></li></ul>`,
+      hire: `Want to hire Omar for a <strong>website, web app, or AI automation</strong>?<br><ul class="nura-list"><li>Share your <strong>goal, timeline, and budget</strong></li><li>He delivers clean, fast, <mark class="nura-hl">mobile-first builds</mark></li><li>Reach out via <u>Contact Page</u>, Telegram, or WhatsApp below</li></ul>`,
+      services: `Core services Omar offers through <strong>Rifat Industry &amp; TechyTuki</strong>:<ul class="nura-list"><li><strong>Full-Stack Web Apps</strong> — fast UI, responsive &amp; SEO-ready</li><li><strong>Telegram &amp; AI Bots</strong> — automation, alerts &amp; workflows</li><li><u>Free-to-use SaaS Utilities</u> &amp; custom client tools</li><li><strong>Brand &amp; Technical Consulting</strong></li></ul>`,
+      freetools: `Omar builds <strong>free, browser-first utilities</strong> you can open immediately — no signup hassle.<br><br>Tap through the <mark class="nura-hl">live project cards</mark> below to explore his top tools!`,
+      projects: `Here are Omar's <strong>featured live projects &amp; tools</strong> — swipe or tap <u>More Projects</u> below to see the rest:`,
+      ventures: `Omar leads multiple active ventures under <strong>Rifat Industry</strong> — here are the highlights:`,
+      bots: `Omar builds practical <strong>Telegram &amp; AI automation bots</strong>. Check out the featured builds below:`,
+      achievements: `Here are Omar's <strong>verified international olympiad &amp; AI certificates</strong> — each link opens official verification:`,
+      cv: `You can view, print, or save Omar's <mark class="nura-hl">ATS-friendly PDF Resume</mark> directly from the link below.`,
+      github: `Explore Omar's public code, open-source experiments, and bot updates on <strong>GitHub</strong>:`,
+      experience: `Omar blends <strong>full-stack development</strong>, <em>AI &amp; Telegram bot engineering</em>, entrepreneurship at <u>Rifat Industry</u>, and international STEM olympiads.<br><br>Jump straight into his projects, certificates, or resume below:`
+    };
+
+    const RICH_BN = {
+      greet: `হাই! আমি <strong>নুরা (NURA)</strong> — ওমর ফারুক <em>(রিফাত হাসান)</em>-এর পোর্টফোলিও এআই অ্যাসিস্ট্যান্ট।<br><br>আমার কাছে জিজ্ঞাসা করতে পারেন:<ul class="nura-list"><li><strong>প্রজেক্ট ও ফ্রি টুলস</strong> সম্পর্কে</li><li><u>ব্যবসায়িক উদ্যোগ ও TechyTuki</u></li><li><strong>সার্টিফিকেট, স্কিল ও বট</strong></li><li>সরাসরি <mark class="nura-hl">কন্টাক্ট ডিটেইলস</mark> ও হায়ারিং</li></ul>`,
+      nura: `আমি <strong>নুরা (NURA)</strong> — ওমর ফারুকের পোর্টফোলিওর নিজস্ব <em>দ্রুত ও স্মার্ট এআই অ্যাসিস্ট্যান্ট</em>।<br><br>কোনো সার্ভার অপেক্ষা ছাড়াই <mark class="nura-hl">লাইভ কার্ড</mark>, ভেরিফায়েড লিংক ও উত্তর <strong>বাংলা ও ইংলিশ</strong> উভয় ভাষায় সঙ্গে সঙ্গে দেখাতে পারি।`,
+      contact: `ওমর ফারুকের <u>সরাসরি যোগাযোগের মাধ্যমগুলো</u>:<ul class="nura-list"><li><strong>Telegram:</strong> <a class="nura-inline-link" href="https://t.me/NotMrRifat" target="_blank" rel="noopener noreferrer">@NotMrRifat</a> <em>(সবচেয়ে দ্রুত রিপ্লাই)</em></li><li><strong>WhatsApp / ফোন:</strong> <a class="nura-inline-link" href="https://api.whatsapp.com/send?phone=%2B8801814892163" target="_blank" rel="noopener noreferrer">+880 1814-892163</a></li><li><strong>ইমেইল:</strong> <a class="nura-inline-link" href="mailto:md.rifat@myself.com">md.rifat@myself.com</a></li><li><strong>লোকেশন:</strong> <mark class="nura-hl">টঙ্গী, গাজীপুর, বাংলাদেশ</mark> <em>(BST, UTC+6)</em></li></ul>`,
+      hours: `<strong>সময়সূচি ও লোকেশন</strong><br><ul class="nura-list"><li><strong>লোকেশন:</strong> টঙ্গী, গাজীপুর, বাংলাদেশ</li><li><strong>টাইম জোন:</strong> <mark class="nura-hl">Asia/Dhaka · BST (UTC+6)</mark></li><li><strong>রিপ্লাই সময়:</strong> <em>সাধারণত কয়েক ঘণ্টার মধ্যে</em></li><li><strong>জরুরি কাজের জন্য:</strong> সরাসরি <u>Telegram @NotMrRifat</u></li></ul>`,
+      hire: `<strong>ওয়েবসাইট, ওয়েব অ্যাপ বা এআই অটোমেশন</strong> তৈরি করাতে চান?<br><ul class="nura-list"><li>আপনার <strong>কাজের ধারণা, সময় ও বাজেট</strong> জানান</li><li>ফাস্ট, ক্লিন ও <mark class="nura-hl">মোবাইল-ফ্রেন্ডলি বিল্ড</mark> ডেলিভারি</li><li>নিচের <u>কন্টাক্ট পেজ</u>, Telegram বা WhatsApp-এ মেসেজ দিন</li></ul>`,
+      services: `<strong>Rifat Industry ও TechyTuki</strong>-এর মাধ্যমে ওমর যে সার্ভিসগুলো দেন:<ul class="nura-list"><li><strong>ফুল-স্ট্যাক ওয়েব অ্যাপ</strong> — ফাস্ট UI ও SEO-রেডি</li><li><strong>টেলিগ্রাম ও এআই বট</strong> — অটোমেশন ও অ্যালার্ট</li><li><u>ফ্রি ও কাস্টম ওয়েব টুলস</u> ডেভেলপমেন্ট</li><li><strong>ব্র্যান্ড ও টেকনিক্যাল কনসাল্টিং</strong></li></ul>`,
+      freetools: `ওমরের তৈরি <strong>ফ্রি ব্রাউজার-বেসড টুলস</strong> কোনো ঝামেলা ছাড়াই সরাসরি ব্যবহার করতে পারবেন।<br><br>নিচের <mark class="nura-hl">লাইভ কার্ডগুলো</mark> থেকে টুলগুলো ওপেন করে দেখুন!`,
+      projects: `ওমরের <strong>সেরা লাইভ প্রজেক্ট ও টুলস</strong> — বাকিগুলো দেখতে নিচের <u>আরও প্রজেক্ট</u> বাটনে ক্লিক করুন:`,
+      ventures: `<strong>Rifat Industry</strong>-এর অধীনে ওমরের সক্রিয় ব্যবসায়িক উদ্যোগগুলোর হাইলাইটস:`,
+      bots: `ওমরের তৈরি <strong>টেলিগ্রাম ও এআই অটোমেশন বটগুলো</strong> নিচে দেখুন:`,
+      achievements: `ওমরের <strong>ভেরিফায়েড আন্তর্জাতিক অলিম্পিয়াড ও এআই সার্টিফিকেট</strong> — প্রতিটি লিংকে অফিশিয়াল ভেরিফিকেশন আছে:`,
+      cv: `ওমরের <mark class="nura-hl">ATS-ফ্রেন্ডলি PDF রেজ্যুমে</mark> সরাসরি দেখতে বা সেভ করতে নিচের বাটনে ক্লিক করুন।`,
+      github: `ওমরের ওপেন-সোর্স কোড ও বট প্রজেক্ট দেখতে <strong>GitHub</strong> প্রোফাইল ভিজিট করুন:`,
+      experience: `ওমর <strong>ফুল-স্ট্যাক ডেভেলপমেন্ট</strong>, <em>এআই ও টেলিগ্রাম বট</em>, <u>Rifat Industry</u>-এর উদ্যোগ পরিচালনা ও আন্তর্জাতিক STEM অলিম্পিয়াডে সক্রিয়ভাবে কাজ করছেন।<br><br>সরাসরি নিচের সেকশনগুলোতে ঘুরে দেখুন:`
+    };
+
+    function fixPath(href) {
+      const s = String(href || '').trim();
+      if (!s || /^https?:\/\//i.test(s) || /^mailto:/i.test(s) || /^tel:/i.test(s) || s.startsWith('#') || s.startsWith('/')) {
+        return s;
+      }
+      return assetPrefix ? (assetPrefix + s) : s;
+    }
 
     function escHtml(s) {
       return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({
@@ -1976,14 +2513,20 @@
       }[c]));
     }
 
+    function formatRichText(text) {
+      return escHtml(text).replace(/\n/g, '<br>');
+    }
+
     function mkBtn(label, href, primary, ext) {
       const target = ext ? ' target="_blank" rel="noopener noreferrer"' : '';
-      return `<a class="nola-btn${primary ? ' primary' : ''}" href="${escHtml(href)}"${target}>${escHtml(label)}</a>`;
+      const resolved = ext ? href : fixPath(href);
+      return `<a class="nola-btn${primary ? ' primary' : ''}" href="${escHtml(resolved)}"${target}>${escHtml(label)}</a>`;
     }
 
     function renderProjectCard(p, bn) {
       if (!p) return '';
-      const img = p.screenshot ? `<div class="nola-card-media"><img src="${escHtml(p.screenshot)}" alt="${escHtml(p.title)}" loading="lazy"/></div>` : '';
+      const imgSrc = p.screenshot ? fixPath(p.screenshot) : '';
+      const img = imgSrc ? `<div class="nola-card-media"><img src="${escHtml(imgSrc)}" alt="${escHtml(p.title)}" loading="lazy"/></div>` : '';
       const tags = (p.tags || []).slice(0, 3).map((t) => `<span>${escHtml(t)}</span>`).join('');
       const isExt = /^https?:\/\//i.test(p.liveUrl || '');
       const openBtn = p.liveUrl ? mkBtn(bn ? 'ওপেন করুন ↗' : 'Open ↗', p.liveUrl, true, isExt) : '';
@@ -2013,7 +2556,8 @@
     function renderCertCard(c, bn) {
       if (!c) return '';
       const loc = (bn ? c.bn : c.en) || c.en || {};
-      const img = c.image ? `<div class="nola-card-media"><img src="${escHtml(c.image)}" alt="${escHtml(loc.shortTitle || loc.title)}" loading="lazy"/></div>` : '';
+      const imgSrc = c.image ? fixPath(c.image) : '';
+      const img = imgSrc ? `<div class="nola-card-media"><img src="${escHtml(imgSrc)}" alt="${escHtml(loc.shortTitle || loc.title)}" loading="lazy"/></div>` : '';
       const verBtn = c.verifyUrl ? mkBtn(bn ? 'ভেরিফাই ↗' : 'Verify ↗', c.verifyUrl, true, true) : '';
       return `<div class="nola-card">${img}<div class="nola-card-body">
         <span class="nola-card-badge">${escHtml(loc.type || (bn ? 'সার্টিফিকেট' : 'Certificate'))}</span>
@@ -2023,7 +2567,137 @@
       </div></div>`;
     }
 
-    function buildRichHtml(matchId) {
+    function renderBotCard(b, bn) {
+      if (!b) return '';
+      return `<div class="nola-card"><div class="nola-card-body">
+        <span class="nola-card-badge">${escHtml(b.statusText || b.category || 'Bot')}</span>
+        <h4 class="nola-card-title">${escHtml(b.name)}</h4>
+        <p class="nola-card-desc">${escHtml(b.description || '')}</p>
+        <div class="nola-card-btns">${mkBtn(bn ? 'সব বট দেখুন →' : 'All Bots →', 'bots.html', true, false)}</div>
+      </div></div>`;
+    }
+
+    function formatTimeNow() {
+      const d = new Date();
+      return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function makeMoreBtn(label, onClick) {
+      const row = document.createElement('div');
+      row.className = 'nola-action-row';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'nura-more-btn';
+      btn.textContent = label;
+      btn.addEventListener('click', () => {
+        row.remove();
+        onClick();
+      });
+      row.appendChild(btn);
+      return row;
+    }
+
+    function appendMsg(content, who, opts) {
+      const options = opts || {};
+      const isUser = who === 'user';
+      const row = document.createElement('div');
+      row.className = `chat-row ${isUser ? 'user nura-send-in' : 'bot nura-msg-in'}`;
+      if (!isUser) {
+        const av = document.createElement('div');
+        av.className = 'chat-avatar nura-msg-avatar';
+        av.setAttribute('aria-hidden', 'true');
+        av.innerHTML = NURA_AVATAR_HTML;
+        row.appendChild(av);
+      }
+      const col = document.createElement('div');
+      col.className = 'chat-msg-col';
+      if (!options.noMeta) {
+        const meta = document.createElement('div');
+        meta.className = 'chat-meta';
+        const sender = document.createElement('span');
+        sender.textContent = isUser ? (isBn() ? 'আপনি' : 'You') : 'NURA';
+        const tm = document.createElement('time');
+        tm.textContent = formatTimeNow();
+        meta.appendChild(sender);
+        meta.appendChild(tm);
+        col.appendChild(meta);
+      }
+      if (options.node) {
+        col.appendChild(options.node);
+      } else if (options.rawCardHtml) {
+        const wrap = document.createElement('div');
+        wrap.innerHTML = options.rawCardHtml;
+        while (wrap.firstChild) col.appendChild(wrap.firstChild);
+      } else {
+        const bubble = document.createElement('div');
+        bubble.className = `chat-bubble ${isUser ? 'user' : 'bot'}`;
+        if (options.isHtml) {
+          bubble.innerHTML = content;
+        } else {
+          bubble.innerHTML = formatRichText(content);
+        }
+        col.appendChild(bubble);
+      }
+      if (!isUser && options.extraHtml) {
+        const wrap = document.createElement('div');
+        wrap.innerHTML = options.extraHtml;
+        while (wrap.firstChild) col.appendChild(wrap.firstChild);
+      }
+      row.appendChild(col);
+      msgs.appendChild(row);
+      msgs.scrollTo({ top: msgs.scrollHeight, behavior: 'smooth' });
+      return row;
+    }
+
+    let activeSeq = 0;
+
+    function createTypingRow() {
+      const typing = document.createElement('div');
+      typing.className = 'chat-row bot chat-typing-row';
+      typing.innerHTML = `<div class="chat-avatar nura-msg-avatar" aria-hidden="true">${NURA_AVATAR_HTML}</div><div class="chat-msg-col"><div class="chat-bubble bot chat-typing"><i></i><i></i><i></i></div></div>`;
+      return typing;
+    }
+
+    function enqueueSteps(steps, onDone) {
+      const seqId = ++activeSeq;
+      let idx = 0;
+      const runNext = () => {
+        if (seqId !== activeSeq) return;
+        if (idx >= steps.length) {
+          if (onDone) onDone();
+          return;
+        }
+        const step = steps[idx++];
+        const delay = typeof step.delay === 'number' ? step.delay : (idx === 1 ? 320 : 280);
+        const typing = createTypingRow();
+        msgs.appendChild(typing);
+        msgs.scrollTo({ top: msgs.scrollHeight, behavior: 'smooth' });
+        setTimeout(() => {
+          if (seqId !== activeSeq) {
+            typing.remove();
+            return;
+          }
+          typing.remove();
+          if (step.fn) {
+            step.fn();
+          } else if (step.node) {
+            appendMsg('', 'bot', { node: step.node, noMeta: true });
+          } else if (step.cardHtml) {
+            appendMsg('', 'bot', { rawCardHtml: step.cardHtml, noMeta: true });
+          } else {
+            appendMsg(step.content, 'bot', {
+              isHtml: !!step.isHtml,
+              noMeta: !!step.noMeta,
+              extraHtml: step.extraHtml
+            });
+          }
+          runNext();
+        }, delay);
+      };
+      runNext();
+    }
+
+    function buildSteps(matchId, replyText, rawText) {
       const bn = isBn();
       const pd = window.PORTFOLIO_DATA || {};
       const projects = pd.projects || [];
@@ -2036,132 +2710,229 @@
       const findBiz = (id) => businesses.find((b) => b.id === id);
       const findCert = (id) => certs.find((c) => c.id === id);
 
-      if (matchId === 'projects') {
-        const picks = ['proj-studious', 'proj-elite-qr', 'proj-styresizer'].map(findProj).filter(Boolean);
-        if (!picks.length) return `<div class="nola-action-row">${mkBtn(bn ? 'সব প্রজেক্ট দেখুন →' : 'View All Projects →', 'projects.html', true, false)}</div>`;
-        return `<div class="nola-rich-wrap"><div class="nola-card-scroll">${picks.map((p) => renderProjectCard(p, bn)).join('')}</div></div>`;
+      const richIntro = bn ? RICH_BN[matchId] : RICH_EN[matchId];
+      const introStep = richIntro
+        ? { content: richIntro, isHtml: true, delay: 320 }
+        : { content: replyText, isHtml: false, delay: 320 };
+
+      const steps = [introStep];
+
+      if (matchId === 'projects' || matchId === 'freetools') {
+        const orderedIds = ['proj-studious', 'proj-elite-qr', 'proj-styresizer'];
+        const firstBatch = orderedIds.map(findProj).filter(Boolean);
+        const restBatch = projects.filter((p) => !orderedIds.includes(p.id));
+        if (!firstBatch.length) {
+          steps.push({ cardHtml: `<div class="nola-rich-wrap"><div class="nola-action-row">${mkBtn(bn ? 'সব প্রজেক্ট দেখুন →' : 'View All Projects →', 'projects.html', true, false)}</div></div>`, delay: 220 });
+        } else {
+          firstBatch.forEach((p, i) => {
+            steps.push({ cardHtml: `<div class="nola-rich-wrap">${renderProjectCard(p, bn)}</div>`, delay: i === 0 ? 280 : 240 });
+          });
+          if (restBatch.length) {
+            steps.push({
+              node: makeMoreBtn(
+                bn ? `আরও প্রজেক্ট দেখুন (+${restBatch.length})` : `More Projects (+${restBatch.length})`,
+                () => {
+                  const moreSteps = restBatch.map((p, i) => ({
+                    cardHtml: `<div class="nola-rich-wrap">${renderProjectCard(p, bn)}</div>`,
+                    delay: i === 0 ? 260 : 220
+                  }));
+                  moreSteps.push({
+                    cardHtml: `<div class="nola-rich-wrap"><div class="nola-action-row">${mkBtn(bn ? 'সব প্রজেক্ট পেজ →' : 'Open Projects Page →', 'projects.html', true, false)}</div></div>`,
+                    delay: 180
+                  });
+                  enqueueSteps(moreSteps);
+                }
+              ),
+              delay: 200
+            });
+          }
+        }
+        return steps;
       }
+
       const singleProjMap = {
         studious: 'proj-studious', eliteqr: 'proj-elite-qr', stymetics: 'proj-stymetics',
         styresizer: 'proj-styresizer', billing: 'proj-billing', routine: 'proj-routine', focus: 'proj-focus'
       };
       if (singleProjMap[matchId]) {
         const p = findProj(singleProjMap[matchId]);
-        return p ? `<div class="nola-rich-wrap">${renderProjectCard(p, bn)}</div>` : '';
+        if (p) steps.push({ cardHtml: `<div class="nola-rich-wrap">${renderProjectCard(p, bn)}</div>`, delay: 260 });
+        return steps;
       }
+
       if (matchId === 'tukivault') {
-        return `<div class="nola-rich-wrap"><div class="nola-action-row">${mkBtn(bn ? 'সব প্রজেক্ট →' : 'All Projects →', 'projects.html', true, false)}${mkBtn(bn ? 'TechyTuki দেখুন →' : 'View Ventures →', 'business.html', false, false)}</div></div>`;
+        steps.push({ cardHtml: `<div class="nola-rich-wrap"><div class="nola-action-row">${mkBtn(bn ? 'সব প্রজেক্ট →' : 'All Projects →', 'projects.html', true, false)}${mkBtn(bn ? 'TechyTuki দেখুন →' : 'View Ventures →', 'business.html', false, false)}</div></div>`, delay: 220 });
+        return steps;
       }
+
       if (matchId === 'ventures') {
-        const picks = ['biz-rifat-industry', 'biz-techytuki', 'biz-ruh-e-khushbu'].map(findBiz).filter(Boolean);
-        if (!picks.length) return `<div class="nola-action-row">${mkBtn(bn ? 'ব্যবসায়িক উদ্যোগ →' : 'Explore Business →', 'business.html', true, false)}</div>`;
-        return `<div class="nola-rich-wrap"><div class="nola-card-scroll">${picks.map((v) => renderVentureCard(v, bn)).join('')}</div></div>`;
+        const orderedIds = ['biz-rifat-industry', 'biz-techytuki', 'biz-ruh-e-khushbu'];
+        const firstBatch = orderedIds.map(findBiz).filter(Boolean);
+        const restBatch = businesses.filter((b) => !orderedIds.includes(b.id));
+        if (!firstBatch.length) {
+          steps.push({ cardHtml: `<div class="nola-rich-wrap"><div class="nola-action-row">${mkBtn(bn ? 'ব্যবসায়িক উদ্যোগ →' : 'Explore Business →', 'business.html', true, false)}</div></div>`, delay: 220 });
+        } else {
+          firstBatch.forEach((v, i) => {
+            steps.push({ cardHtml: `<div class="nola-rich-wrap">${renderVentureCard(v, bn)}</div>`, delay: i === 0 ? 280 : 240 });
+          });
+          if (restBatch.length) {
+            steps.push({
+              node: makeMoreBtn(
+                bn ? `আরও উদ্যোগ দেখুন (+${restBatch.length})` : `More Ventures (+${restBatch.length})`,
+                () => {
+                  const moreSteps = restBatch.map((v, i) => ({
+                    cardHtml: `<div class="nola-rich-wrap">${renderVentureCard(v, bn)}</div>`,
+                    delay: i === 0 ? 260 : 220
+                  }));
+                  moreSteps.push({
+                    cardHtml: `<div class="nola-rich-wrap"><div class="nola-action-row">${mkBtn(bn ? 'সব ব্যবসা পেজ →' : 'All Ventures Page →', 'business.html', true, false)}</div></div>`,
+                    delay: 180
+                  });
+                  enqueueSteps(moreSteps);
+                }
+              ),
+              delay: 200
+            });
+          }
+        }
+        return steps;
       }
+
       const singleBizMap = { techytuki: 'biz-techytuki', khushbu: 'biz-ruh-e-khushbu' };
       if (singleBizMap[matchId]) {
         const v = findBiz(singleBizMap[matchId]);
-        return v ? `<div class="nola-rich-wrap">${renderVentureCard(v, bn)}</div>` : '';
+        if (v) steps.push({ cardHtml: `<div class="nola-rich-wrap">${renderVentureCard(v, bn)}</div>`, delay: 260 });
+        return steps;
       }
+
       if (matchId === 'stytronics' || matchId === 'cybervision') {
-        return `<div class="nola-rich-wrap"><div class="nola-action-row">${mkBtn(bn ? 'সব ব্যবসা দেখুন →' : 'Explore Ventures →', 'business.html', true, false)}${matchId === 'cybervision' && prof.youtube ? mkBtn('YouTube ↗', prof.youtube, false, true) : ''}</div></div>`;
+        steps.push({ cardHtml: `<div class="nola-rich-wrap"><div class="nola-action-row">${mkBtn(bn ? 'সব ব্যবসা দেখুন →' : 'Explore Ventures →', 'business.html', true, false)}${matchId === 'cybervision' && prof.youtube ? mkBtn('YouTube ↗', prof.youtube, false, true) : ''}</div></div>`, delay: 220 });
+        return steps;
       }
+
       if (matchId === 'bots') {
-        const picks = bots.slice(0, 2);
-        const cards = picks.map((b) => `<div class="nola-card"><div class="nola-card-body">
-          <span class="nola-card-badge">${escHtml(b.statusText || b.category || 'Bot')}</span>
-          <h4 class="nola-card-title">${escHtml(b.name)}</h4>
-          <p class="nola-card-desc">${escHtml(b.description || '')}</p>
-          <div class="nola-card-btns">${mkBtn(bn ? 'সব বট দেখুন →' : 'All Bots →', 'bots.html', true, false)}</div>
-        </div></div>`).join('');
-        return `<div class="nola-rich-wrap">${cards}</div>`;
+        const firstBatch = bots.slice(0, 2);
+        const restBatch = bots.slice(2);
+        if (!firstBatch.length) {
+          steps.push({ cardHtml: `<div class="nola-rich-wrap"><div class="nola-action-row">${mkBtn(bn ? 'সব বট দেখুন →' : 'All Bots →', 'bots.html', true, false)}</div></div>`, delay: 220 });
+        } else {
+          firstBatch.forEach((b, i) => {
+            steps.push({ cardHtml: `<div class="nola-rich-wrap">${renderBotCard(b, bn)}</div>`, delay: i === 0 ? 280 : 240 });
+          });
+          if (restBatch.length) {
+            steps.push({
+              node: makeMoreBtn(
+                bn ? `আরও বট দেখুন (+${restBatch.length})` : `More Bots (+${restBatch.length})`,
+                () => {
+                  const moreSteps = restBatch.map((b, i) => ({
+                    cardHtml: `<div class="nola-rich-wrap">${renderBotCard(b, bn)}</div>`,
+                    delay: i === 0 ? 260 : 220
+                  }));
+                  enqueueSteps(moreSteps);
+                }
+              ),
+              delay: 200
+            });
+          }
+        }
+        return steps;
       }
+
       if (matchId === 'achievements') {
-        const picks = ['iphyc-2026', 'iymc-2026', 'canva-ai-essentials-2026'].map(findCert).filter(Boolean);
-        if (!picks.length) return `<div class="nola-action-row">${mkBtn(bn ? 'সব সার্টিফিকেট →' : 'All Certificates →', 'achievements.html', true, false)}</div>`;
-        return `<div class="nola-rich-wrap">${picks.map((c) => renderCertCard(c, bn)).join('')}</div>`;
+        const orderedIds = ['iphyc-2026', 'iymc-2026', 'canva-ai-essentials-2026'];
+        const firstBatch = orderedIds.map(findCert).filter(Boolean);
+        const restBatch = certs.filter((c) => !orderedIds.includes(c.id));
+        if (!firstBatch.length) {
+          steps.push({ cardHtml: `<div class="nola-rich-wrap"><div class="nola-action-row">${mkBtn(bn ? 'সব সার্টিফিকেট →' : 'All Certificates →', 'achievements.html', true, false)}</div></div>`, delay: 220 });
+        } else {
+          firstBatch.forEach((c, i) => {
+            steps.push({ cardHtml: `<div class="nola-rich-wrap">${renderCertCard(c, bn)}</div>`, delay: i === 0 ? 280 : 240 });
+          });
+          if (restBatch.length) {
+            steps.push({
+              node: makeMoreBtn(
+                bn ? `আরও সার্টিফিকেট দেখুন (+${restBatch.length})` : `More Certificates (+${restBatch.length})`,
+                () => {
+                  const moreSteps = restBatch.map((c, i) => ({
+                    cardHtml: `<div class="nola-rich-wrap">${renderCertCard(c, bn)}</div>`,
+                    delay: i === 0 ? 260 : 220
+                  }));
+                  moreSteps.push({
+                    cardHtml: `<div class="nola-rich-wrap"><div class="nola-action-row">${mkBtn(bn ? 'সব সার্টিফিকেট পেজ →' : 'All Certificates Page →', 'achievements.html', true, false)}</div></div>`,
+                    delay: 180
+                  });
+                  enqueueSteps(moreSteps);
+                }
+              ),
+              delay: 200
+            });
+          }
+        }
+        return steps;
       }
+
       const singleCertMap = { iphyc: 'iphyc-2026', iymc: 'iymc-2026', canva: 'canva-ai-essentials-2026' };
       if (singleCertMap[matchId]) {
         const c = findCert(singleCertMap[matchId]);
-        return c ? `<div class="nola-rich-wrap">${renderCertCard(c, bn)}</div>` : '';
+        if (c) steps.push({ cardHtml: `<div class="nola-rich-wrap">${renderCertCard(c, bn)}</div>`, delay: 260 });
+        return steps;
       }
-      if (matchId === 'contact' || matchId === 'hire' || matchId === 'pricing' || matchId === 'timeline' || matchId === 'payment' || matchId === 'collaboration' || matchId === 'services') {
+
+      if (matchId === 'contact' || matchId === 'hire' || matchId === 'pricing' || matchId === 'timeline' || matchId === 'payment' || matchId === 'collaboration' || matchId === 'services' || matchId === 'hours') {
         const btns = [mkBtn(bn ? 'কন্টাক্ট পেজ →' : 'Contact Page →', 'contact.html', true, false)];
         if (prof.telegram) btns.push(mkBtn('Telegram ↗', prof.telegram, false, true));
         if (prof.whatsapp) btns.push(mkBtn('WhatsApp ↗', prof.whatsapp, false, true));
-        return `<div class="nola-rich-wrap"><div class="nola-action-row">${btns.join('')}</div></div>`;
+        steps.push({ cardHtml: `<div class="nola-rich-wrap"><div class="nola-action-row">${btns.join('')}</div></div>`, delay: 220 });
+        return steps;
       }
+
       if (matchId === 'cv') {
-        return `<div class="nola-rich-wrap"><div class="nola-action-row">${mkBtn(bn ? 'রেজ্যুমে খুলুন (PDF) →' : 'Open Resume (PDF) →', 'resume.html', true, false)}${mkBtn(bn ? 'কন্টাক্ট পেজ →' : 'Contact →', 'contact.html', false, false)}</div></div>`;
+        steps.push({ cardHtml: `<div class="nola-rich-wrap"><div class="nola-action-row">${mkBtn(bn ? 'রেজ্যুমে খুলুন (PDF) →' : 'Open Resume (PDF) →', 'resume.html', true, false)}${mkBtn(bn ? 'কন্টাক্ট পেজ →' : 'Contact →', 'contact.html', false, false)}</div></div>`, delay: 220 });
+        return steps;
       }
+
       if (matchId === 'github') {
         const btns = [];
         if (prof.github) btns.push(mkBtn(bn ? 'GitHub প্রোফাইল ↗' : 'GitHub Profile ↗', prof.github, true, true));
         btns.push(mkBtn(bn ? 'বট ও স্ট্যাটাস →' : 'Bots & Status →', 'bots.html', false, false));
-        return `<div class="nola-rich-wrap"><div class="nola-action-row">${btns.join('')}</div></div>`;
+        steps.push({ cardHtml: `<div class="nola-rich-wrap"><div class="nola-action-row">${btns.join('')}</div></div>`, delay: 220 });
+        return steps;
       }
+
       if (matchId === 'experience') {
-        return `<div class="nola-rich-wrap"><div class="nola-action-row">${mkBtn(bn ? 'প্রজেক্ট →' : 'Projects →', 'projects.html', true, false)}${mkBtn(bn ? 'সার্টিফিকেট →' : 'Certificates →', 'achievements.html', false, false)}${mkBtn(bn ? 'রেজ্যুমে →' : 'Resume →', 'resume.html', false, false)}</div></div>`;
+        steps.push({ cardHtml: `<div class="nola-rich-wrap"><div class="nola-action-row">${mkBtn(bn ? 'প্রজেক্ট →' : 'Projects →', 'projects.html', true, false)}${mkBtn(bn ? 'সার্টিফিকেট →' : 'Certificates →', 'achievements.html', false, false)}${mkBtn(bn ? 'রেজ্যুমে →' : 'Resume →', 'resume.html', false, false)}</div></div>`, delay: 220 });
+        return steps;
       }
+
       if (matchId === 'fallback') {
-        return `<div class="nola-rich-wrap"><div class="nola-fallback-card">
-          <p>${bn ? 'সরাসরি ওমরের সাথে কথা বলতে চাইলে নিচের বাটনে ক্লিক করে কন্টাক্ট পেজ থেকে মেসেজ পাঠাতে পারেন।' : 'Want to ask Omar directly? Send a quick message through the contact page below.'}</p>
-          <div class="nola-action-row">
-            ${mkBtn(bn ? 'কন্টাক্ট পেজ →' : 'Go to Contact Page →', 'contact.html', true, false)}
-            ${prof.telegram ? mkBtn('Telegram ↗', prof.telegram, false, true) : ''}
-            ${mkBtn(bn ? 'সব প্রজেক্ট →' : 'All Projects →', 'projects.html', false, false)}
-          </div>
-        </div></div>`;
+        steps[0] = {
+          content: bn
+            ? `<strong>"${escHtml(rawText)}"</strong> সম্পর্কে আমার কাছে সরাসরি তথ্য নেই।<br><br>তবে ওমরকে সরাসরি মেসেজ পাঠাতে নিচের <mark class="nura-hl">কন্টাক্ট পেজ</mark> ব্যবহার করতে পারেন:`
+            : `I don't have a direct answer for <strong>"${escHtml(rawText)}"</strong>.<br><br>You can reach Omar directly via the <mark class="nura-hl">Contact Page</mark> below:`,
+          isHtml: true,
+          delay: 300
+        };
+        steps.push({
+          cardHtml: `<div class="nola-rich-wrap"><div class="nola-fallback-card">
+            <p>${bn ? 'সরাসরি ওমরের সাথে কথা বলতে চাইলে নিচের বাটনে ক্লিক করে কন্টাক্ট পেজ থেকে মেসেজ পাঠাতে পারেন।' : 'Want to ask Omar directly? Send a quick message through the contact page below.'}</p>
+            <div class="nola-action-row">
+              ${mkBtn(bn ? 'কন্টাক্ট পেজ →' : 'Go to Contact Page →', 'contact.html', true, false)}
+              ${prof.telegram ? mkBtn('Telegram ↗', prof.telegram, false, true) : ''}
+              ${mkBtn(bn ? 'সব প্রজেক্ট →' : 'All Projects →', 'projects.html', false, false)}
+            </div>
+          </div></div>`,
+          delay: 240
+        });
+        return steps;
       }
-      return '';
-    }
 
-    function formatTimeNow() {
-      const d = new Date();
-      return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    }
-
-    function appendMsg(text, who, richHtml) {
-      const isUser = who === 'user';
-      const row = document.createElement('div');
-      row.className = `chat-row ${isUser ? 'user' : 'bot'}`;
-      if (!isUser) {
-        const av = document.createElement('div');
-        av.className = 'chat-avatar';
-        av.setAttribute('aria-hidden', 'true');
-        av.innerHTML = NOLA_AVATAR_SVG;
-        row.appendChild(av);
-      }
-      const col = document.createElement('div');
-      col.className = 'chat-msg-col';
-      const meta = document.createElement('div');
-      meta.className = 'chat-meta';
-      const sender = document.createElement('span');
-      sender.textContent = isUser ? (isBn() ? 'আপনি' : 'You') : 'NOLA';
-      const tm = document.createElement('time');
-      tm.textContent = formatTimeNow();
-      meta.appendChild(sender);
-      meta.appendChild(tm);
-      const bubble = document.createElement('div');
-      bubble.className = `chat-bubble ${isUser ? 'user' : 'bot'}`;
-      bubble.textContent = text;
-      col.appendChild(meta);
-      col.appendChild(bubble);
-      if (!isUser && richHtml) {
-        const wrap = document.createElement('div');
-        wrap.innerHTML = richHtml;
-        while (wrap.firstChild) col.appendChild(wrap.firstChild);
-      }
-      row.appendChild(col);
-      msgs.appendChild(row);
-      msgs.scrollTo({ top: msgs.scrollHeight, behavior: 'smooth' });
-      return row;
+      return steps;
     }
 
     function trChip(label) {
       try {
         if (isBn()) {
-          if (NOLA_CHIPS_BN[label]) return NOLA_CHIPS_BN[label];
+          if (NURA_CHIPS_BN[label]) return NURA_CHIPS_BN[label];
           if (window.OMAR_I18N_BN && window.OMAR_I18N_BN[label]) return window.OMAR_I18N_BN[label];
         }
       } catch (e) {}
@@ -2170,7 +2941,7 @@
 
     function renderQuickChips(items) {
       if (!quick) return;
-      const list = (items && items.length) ? items : ['Who is Omar / Rifat?', 'Top projects & tools', 'How to hire him?'];
+      const list = (items && items.length) ? items : ['Who is Omar / Rifat?', 'Top projects & tools', 'Contact details', 'Achievements & certificates'];
       quick.innerHTML = '';
       list.forEach((label) => {
         const display = trChip(label);
@@ -2181,6 +2952,10 @@
         b.addEventListener('click', () => ask(display, label));
         quick.appendChild(b);
       });
+      quick.scrollLeft = 0;
+      if (typeof quick._syncArrows === 'function') {
+        setTimeout(quick._syncArrows, 40);
+      }
     }
 
     function ask(raw, matchQuery) {
@@ -2188,23 +2963,23 @@
       if (!text) return;
       appendMsg(text, 'user');
       input.value = '';
-
-      const typing = document.createElement('div');
-      typing.className = 'chat-row bot chat-typing-row';
-      typing.innerHTML = `<div class="chat-avatar" aria-hidden="true">${NOLA_AVATAR_SVG}</div><div class="chat-msg-col"><div class="chat-bubble bot chat-typing"><i></i><i></i><i></i></div></div>`;
-      msgs.appendChild(typing);
-      msgs.scrollTo({ top: msgs.scrollHeight, behavior: 'smooth' });
+      const sendBtn = document.getElementById('chat-send-btn');
+      if (sendBtn) {
+        sendBtn.classList.remove('is-pulse');
+        void sendBtn.offsetWidth;
+        sendBtn.classList.add('is-pulse');
+      }
 
       const match = findBestAnswer(matchQuery || text);
       const replyText = isBn()
         ? (NOLA_BN[match.id] || `"${text}" এর জন্য সরাসরি উত্তর পাইনি—তবে নিচের কন্টাক্ট পেজ থেকে ওমরকে মেসেজ পাঠাতে পারেন, অথবা তাঁর প্রজেক্ট, সার্টিফিকেট, বট ও সার্ভিস সম্পর্কে জিজ্ঞাসা করুন!`)
         : match.reply;
-      const richHtml = buildRichHtml(match.id);
-      setTimeout(() => {
-        typing.remove();
-        appendMsg(replyText, 'bot', richHtml);
+      saveNuraHistory();
+      const steps = buildSteps(match.id, replyText, text);
+      enqueueSteps(steps, () => {
         renderQuickChips(match.next);
-      }, 340);
+        saveNuraHistory(match.next);
+      });
     }
 
     form.addEventListener('submit', (e) => {
@@ -2214,18 +2989,29 @@
 
     if (clearBtn) {
       clearBtn.addEventListener('click', () => {
+        activeSeq++;
         msgs.innerHTML = '';
-        appendMsg(
-          isBn()
-            ? "চ্যাট ক্লিয়ার হয়েছে! হাই, আমি নোলা—ওমর ফারুক (রিফাত হাসান) সম্পর্কে যা জানতে চান জিজ্ঞাসা করুন: স্কিল, প্রজেক্ট, ব্যবসা, সার্টিফিকেট, বট, প্রাইসিং বা যোগাযোগ।"
-            : "Chat cleared! Hi, I'm NOLA — ask anything about Omar Faruk (Rifat Hassan): skills, projects, ventures, certificates, bots, pricing, or contact.",
-          'bot'
-        );
-        renderQuickChips(['Who is Omar / Rifat?', 'Top projects & tools', 'Achievements & certificates']);
+        appendMsg(isBn() ? RICH_BN.greet : RICH_EN.greet, 'bot', { isHtml: true });
+        const initChips = ['Who is Omar / Rifat?', 'Top projects & tools', 'Contact details', 'Achievements & certificates'];
+        renderQuickChips(initChips);
+        try {
+          localStorage.removeItem(NURA_HIST_KEY);
+          localStorage.removeItem(NURA_CHIPS_KEY);
+        } catch (e) {}
       });
     }
 
-    renderQuickChips(['Who is Omar / Rifat?', 'Top projects & tools', 'Achievements & certificates']);
+    let restoredChips = null;
+    try {
+      const rawChips = localStorage.getItem(NURA_CHIPS_KEY);
+      if (rawChips) {
+        const parsed = JSON.parse(rawChips);
+        if (Array.isArray(parsed) && parsed.length) restoredChips = parsed;
+      }
+    } catch (e) {}
+
+    renderQuickChips(restoredChips || ['Who is Omar / Rifat?', 'Top projects & tools', 'Contact details', 'Achievements & certificates']);
+    restoreNuraState();
   }
 
   /* ── 4. Filterable Work Showcase (6 Unique Visual Mockups) ── */
@@ -4201,6 +4987,7 @@
     safeInit(initHeroSwirl, 'initHeroSwirl');
     safeInit(initManifestoReveal, 'initManifestoReveal');
     safeInit(initThreeProofCard, 'initThreeProofCard');
+    safeInit(initDinoGame, 'initDinoGame');
     safeInit(initCodePreviewToggle, 'initCodePreviewToggle');
     safeInit(initUxThemeLab, 'initUxThemeLab');
     safeInit(initMiniChat, 'initMiniChat');

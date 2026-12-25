@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="assets/css/style.css?v=16.6"/>
+  <link rel="stylesheet" href="assets/css/style.css?v=20.0"/>
   <link rel="stylesheet" href="assets/css/achievements.css?v=2.1"/>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Omar Faruk · Rifat Hassan">
@@ -32,9 +32,9 @@
   <meta name="twitter:title" content="Omar Faruk (Rifat Hassan) — Full-Stack Developer &amp; AI Automation Engineer">
   <meta name="twitter:description" content="Omar Faruk Miah, known as Rifat Hassan, builds web applications, interactive 3D experiences, Telegram bots, free browser tools, and AI automation pipelines in Bangladesh.">
   <meta name="twitter:image" content="https://omarfaruk.dev.bd/assets/images/og-preview.jpg">
-  <script src="assets/js/layout.js?v=16.2"></script>
-  <script src="assets/js/i18n-bn.js?v=2.1"></script>
-  <script src="assets/js/i18n.js?v=3.1"></script>
+  <script src="assets/js/layout.js?v=19.0"></script>
+  <script src="assets/js/i18n-bn.js?v=19.0"></script>
+  <script src="assets/js/i18n.js?v=19.0"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -331,20 +331,21 @@
         <p class="section-sub">Interact directly with live demos — real 3D geometry, toggleable HTML/CSS code, a contrasting light UI card, zero-scroll n8n flow, and an in-built AI assistant that knows my full profile.</p>
 
         <div class="proof-grid">
-          <!-- Card 1: Interactive Basketball Mini-Game -->
-          <article class="proof-card span-7 bball-card">
+          <!-- Card 1: Chrome Dino-Style Endless Runner Game -->
+          <article class="proof-card span-7 dino-card">
             <div>
-              <span class="proof-badge">Interactive Physics</span>
-              <h3 style="margin-top:12px">Grab, drag &amp; dunk the basketball.</h3>
-              <p style="margin-top:6px">Click or hold the ball to pull it right off the card — move it freely, drop it straight into the hoop, or flick-throw it to score.</p>
+              <span class="proof-badge">Arcade Canvas · 60 FPS</span>
+              <h3 style="margin-top:12px">Tap, jump &amp; dodge the cacti.</h3>
+              <p style="margin-top:6px">A classic Chrome Dino-style runner built inline with smooth canvas physics, speed ramps, and saved high score. Click or press Space to jump.</p>
             </div>
-            <div class="three-stage bball-stage" id="three-proof-stage">
-              <div class="bball-score-pill" id="bball-score-pill">
-                <span>SCORE <strong id="bball-score">0</strong></span>
-                <span class="bball-sep">&middot;</span>
-                <span>BEST <strong id="bball-best">0</strong></span>
+            <div class="dino-stage" id="dino-stage" tabindex="0" role="application" aria-label="Dino runner mini game">
+              <canvas id="dino-canvas"></canvas>
+              <div class="dino-hud" id="dino-hud">
+                <span>HI <strong id="dino-best">00000</strong></span>
+                <span class="dino-sep">&middot;</span>
+                <span class="dino-cur"><strong id="dino-score">00000</strong></span>
               </div>
-              <div class="three-hint" id="bball-hint">Grab &amp; drag the ball</div>
+              <div class="dino-overlay-hint" id="dino-hint">Click or press Space to play</div>
             </div>
           </article>
 
@@ -446,39 +447,20 @@
             </div>
           </article>
 
-          <!-- Card 5: NOLA — Rifat's Personal Assistant (Messenger UI) -->
-          <article class="proof-card span-4">
+          <!-- Card 5: Interactive Basketball Physics (moved from Card 1) -->
+          <article class="proof-card span-4 bball-card bball-card-compact">
             <div>
-              <span class="proof-badge">Personal AI Assistant</span>
-              <h3 style="margin-top:10px">Ask NOLA about Rifat.</h3>
+              <span class="proof-badge">Interactive Physics</span>
+              <h3 style="margin-top:10px">Grab, drag &amp; dunk the basketball.</h3>
+              <p style="margin-top:6px">Hold the ball to pull it off the card — drop it into the hoop or flick-throw to score.</p>
             </div>
-            <div class="mini-chat-shell" id="mini-chat-shell">
-              <div class="chat-head">
-                <div class="chat-head-left">
-                  <span class="chat-head-avatar" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><polygon points="18,2 32,10 32,26 18,34 4,26 4,10" stroke="currentColor" stroke-width="1.6" fill="rgba(5,9,17,0.72)"/><polygon points="18,7 27,12.5 27,23.5 18,29 9,23.5 9,12.5" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.55" fill="none"/><circle cx="18" cy="18" r="4.2" fill="currentColor"/><path d="M18 7V13.8M18 22.2V29M9 12.5L14.4 15.8M21.6 20.2L27 23.5M27 12.5L21.6 15.8M14.4 20.2L9 23.5" stroke="currentColor" stroke-width="1" stroke-opacity="0.75"/><circle cx="18" cy="7" r="1.4" fill="currentColor"/><circle cx="18" cy="29" r="1.4" fill="currentColor"/><circle cx="9" cy="12.5" r="1.2" fill="currentColor"/><circle cx="27" cy="12.5" r="1.2" fill="currentColor"/><circle cx="9" cy="23.5" r="1.2" fill="currentColor"/><circle cx="27" cy="23.5" r="1.2" fill="currentColor"/></svg><span class="online-dot"></span></span>
-                  <div class="chat-head-info">
-                    <strong>NOLA</strong>
-                    <span class="chat-sub">Active now · Rifat's Assistant</span>
-                  </div>
-                </div>
-                <button type="button" class="chat-clear-btn" id="chat-clear-btn" title="Clear chat">Clear</button>
+            <div class="three-stage bball-stage" id="three-proof-stage">
+              <div class="bball-score-pill" id="bball-score-pill">
+                <span>SCORE <strong id="bball-score">0</strong></span>
+                <span class="bball-sep">&middot;</span>
+                <span>BEST <strong id="bball-best">0</strong></span>
               </div>
-              <div class="chat-messages" id="chat-messages" role="log" aria-live="polite">
-                <div class="chat-row bot">
-                  <div class="chat-avatar" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><polygon points="18,2 32,10 32,26 18,34 4,26 4,10" stroke="currentColor" stroke-width="1.6" fill="rgba(5,9,17,0.72)"/><polygon points="18,7 27,12.5 27,23.5 18,29 9,23.5 9,12.5" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.55" fill="none"/><circle cx="18" cy="18" r="4.2" fill="currentColor"/><path d="M18 7V13.8M18 22.2V29M9 12.5L14.4 15.8M21.6 20.2L27 23.5M27 12.5L21.6 15.8M14.4 20.2L9 23.5" stroke="currentColor" stroke-width="1" stroke-opacity="0.75"/><circle cx="18" cy="7" r="1.4" fill="currentColor"/><circle cx="18" cy="29" r="1.4" fill="currentColor"/><circle cx="9" cy="12.5" r="1.2" fill="currentColor"/><circle cx="27" cy="12.5" r="1.2" fill="currentColor"/><circle cx="9" cy="23.5" r="1.2" fill="currentColor"/><circle cx="27" cy="23.5" r="1.2" fill="currentColor"/></svg></div>
-                  <div class="chat-msg-col">
-                    <div class="chat-meta"><span>NOLA</span><time>Now</time></div>
-                    <div class="chat-bubble bot">Hi! I'm NOLA, Rifat's personal assistant. Want to know anything about Rifat Hassan? Ask me about his skills, projects, bots, ventures, or how to hire him.</div>
-                  </div>
-                </div>
-              </div>
-              <div class="chat-quick" id="chat-quick" aria-label="Suggested questions"></div>
-              <form class="chat-form" id="chat-form">
-                <input type="text" id="chat-input" autocomplete="off" placeholder="Message NOLA..." aria-label="Ask NOLA about Rifat"/>
-                <button type="submit" aria-label="Send message">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                </button>
-              </form>
+              <div class="three-hint" id="bball-hint">Grab &amp; drag the ball</div>
             </div>
           </article>
         </div>
@@ -666,37 +648,6 @@
     </section>
 
     <!-- ── 9. QUICK CONTACT SECTION (With Brand SVG Icons) ────── -->
-    <!-- Now / Changelog Mini Strip -->
-    <section id="now" class="now-section" aria-label="Currently building and changelog">
-      <div class="ctr">
-        <div class="now-shell">
-          <div class="now-head">
-            <div>
-              <div class="section-kicker" style="margin-bottom:6px">// Now &amp; Changelog</div>
-              <h2 class="section-title" style="font-size:clamp(1.4rem,2.8vw,2rem);margin:0">What I'm building right now.</h2>
-            </div>
-            <span class="now-stamp">Updated &middot; Dec 2026</span>
-          </div>
-          <div class="now-grid">
-            <article class="now-card">
-              <span class="now-tag">Shipping</span>
-              <h3>TukiVault &amp; TechyTuki Tools</h3>
-              <p>Building private cloud storage &amp; free browser utilities focused on speed, clean UX, and zero-friction workflows.</p>
-            </article>
-            <article class="now-card">
-              <span class="now-tag">Automation</span>
-              <h3>Smart Lead &amp; Bot Pipelines</h3>
-              <p>Connecting web forms, Cloudflare anti-bot checks, and real-time notification routing with full session insights.</p>
-            </article>
-            <article class="now-card">
-              <span class="now-tag">Portfolio v14.8</span>
-              <h3>Ctrl + K, Live Telemetry &amp; 404</h3>
-              <p>Added command palette, project deep-links (?project=), offscreen canvas pausing, and expressive animated 404.</p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section class="section" id="contact">
       <div class="ctr">
@@ -835,6 +786,6 @@
   <script src="assets/js/portfolio-data.js?v=14.8" defer></script>
   <script src="assets/js/achievements-data.js?v=2.1" defer></script>
   <script src="assets/js/achievements.js?v=2.2" defer></script>
-  <script src="assets/js/script.js?v=16.4" defer></script>
+  <script src="assets/js/script.js?v=20.0" defer></script>
 </body>
 </html>

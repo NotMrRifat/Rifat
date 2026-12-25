@@ -42,13 +42,7 @@
       if (saved === 'bn' || saved === 'en') return saved;
     } catch (e) {}
 
-    // 4. Only auto-open Bengali if the device's PRIMARY browser language is strictly Bengali
-    try {
-      const primary = (navigator.language || '').toLowerCase();
-      if (primary === 'bn' || primary.startsWith('bn-')) return 'bn';
-    } catch (e) {}
-
-    // 5. Default to English for everyone else
+    // 4. Default to English for all first-time visitors (manual switch always respected)
     return 'en';
   }
 

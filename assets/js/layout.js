@@ -49,8 +49,7 @@
         if (savedLang === 'bn' || savedLang === 'en') {
           initialLang = savedLang;
         } else {
-          const primary = (navigator.language || '').toLowerCase();
-          if (primary === 'bn' || primary.startsWith('bn-')) initialLang = 'bn';
+          initialLang = 'en';
         }
       }
     }
@@ -83,7 +82,6 @@
     const navItems = [
       { label: 'Home',     link: isHome ? '#top' : 'index.html',       active: isHome },
       { label: 'About',    link: href('#about'),                       active: page === 'about.html' },
-      { label: 'Proof',    link: href('#proof'),                       active: false },
       { label: 'Work',     link: href('#work'),                        active: false },
       { label: 'Projects', link: 'projects.html',                      active: page === 'projects.html' },
       { label: 'Bots',     link: 'bots.html',                          active: page === 'bots.html' },
@@ -96,14 +94,10 @@
         icon: '<path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>' },
       { label: 'About',        link: href('#about'),                 active: page === 'about.html', tag: '#',
         icon: '<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/>' },
-      { label: 'Skills Proof', link: href('#proof'),                 active: false, tag: '#',
-        icon: '<polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.2 5.8 21 7.5 14 2 9.5 9 9"/>' },
       { label: 'Selected Work',link: href('#work'),                  active: false, tag: '#',
         icon: '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8"/>' },
       { label: 'CLI & Tools',  link: href('#terminal'),              active: false, tag: '#',
         icon: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>' },
-      { label: 'Toolkit',      link: href('#toolkit'),               active: false, tag: '#',
-        icon: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>' },
       { label: 'Achievements', link: href('#achievements'),          active: false, tag: '#',
         icon: '<circle cx="12" cy="9" r="5"/><path d="M9 14l-1.5 7L12 18.5 16.5 21 15 14"/>' }
     ];
@@ -117,7 +111,7 @@
         icon: '<rect x="4" y="8" width="16" height="12" rx="3"/><line x1="12" y1="4" x2="12" y2="8"/><circle cx="9" cy="14" r="1.2"/><circle cx="15" cy="14" r="1.2"/>' },
       { label: 'Ventures',        link: 'business.html',     active: page === 'business.html',     tag: 'Page',
         icon: '<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 11h6M9 15h6"/>' },
-      { label: 'Resume (A4 PDF)', link: 'resume.html',       active: page === 'resume.html',       tag: 'PDF',
+      { label: 'Resume',          link: 'resume.html',       active: page === 'resume.html',       tag: 'PDF',
         icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>' },
       { label: 'Contact Page',    link: 'contact.html',      active: page === 'contact.html',      tag: 'Page',
         icon: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>' }
@@ -333,14 +327,14 @@
               <h4>Connect</h4>
               <ul>
                 <li><a href="contact.html">Contact Page</a></li>
-                <li><a href="resume.html">Resume (PDF)</a></li>
+                <li><a href="resume.html">Resume</a></li>
                 <li><a href="https://github.com/NotMrRifat" target="_blank" rel="noopener">GitHub</a></li>
                 <li><a href="https://t.me/NotMrRifat" target="_blank" rel="noopener">Telegram</a></li>
               </ul>
             </div>
           </div>
           <div class="footer-bottom">
-            <span>&copy; <span id="footer-year">${year}</span> <strong class="footer-highlight">Omar Faruk Miah</strong> <span class="footer-subname">(Rifat Hassan)</span> &middot; Crafted in Bangladesh.</span>
+            <span>&copy; <span id="footer-year">${year}</span> <strong class="footer-highlight">Omar Faruk</strong> <span class="footer-subname">(Rifat Hassan)</span> &middot; Crafted in Bangladesh. <span class="footer-updated">Updated Dec 2026</span></span>
             <span class="footer-tagline">Learn &middot; Build &middot; Grow</span>
           </div>
         </div>
@@ -392,6 +386,83 @@
     }
 
     renderBackToTop();
+    renderNolaWidget();
+  }
+
+  function renderNolaWidget() {
+    if (document.getElementById('nola-fab')) return;
+    const isBn = (window.OMAR_LANG === 'bn');
+    const isErr404 = !!document.querySelector('.err-shell');
+    const nuraImg = (isErr404 ? '/' : '') + 'assets/images/nura.jpeg';
+    const nuraAvatarHtml = `<img src="${nuraImg}" alt="NURA" class="nura-avatar-img" loading="eager" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='grid';"/><span class="nura-avatar-fallback" style="display:none" aria-hidden="true">N</span>`;
+
+    const fab = document.createElement('button');
+    fab.type = 'button';
+    fab.id = 'nola-fab';
+    fab.className = 'nola-fab nura-fab';
+    fab.setAttribute('aria-label', isBn ? 'নুরা এআই অ্যাসিস্ট্যান্ট খুলুন' : 'Open NURA AI Assistant');
+    fab.setAttribute('aria-expanded', 'false');
+    fab.setAttribute('aria-controls', 'nola-panel');
+    fab.title = isBn ? 'নুরাকে জিজ্ঞাসা করুন' : 'Ask NURA';
+    fab.innerHTML = `
+      <span class="nola-fab-dot" aria-hidden="true"></span>
+      <span class="nura-fab-media">
+        ${nuraAvatarHtml}
+      </span>
+      <svg class="nola-fab-ic-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    `;
+
+    const panel = document.createElement('section');
+    panel.id = 'nola-panel';
+    panel.className = 'nola-panel mini-chat-shell nura-panel';
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-label', isBn ? 'নুরা এআই অ্যাসিস্ট্যান্ট' : 'NURA AI Assistant');
+    panel.setAttribute('aria-hidden', 'true');
+    panel.setAttribute('data-no-i18n', '1');
+    panel.innerHTML = `
+      <div class="chat-head">
+        <div class="chat-head-left">
+          <span class="chat-head-avatar nura-head-avatar">${nuraAvatarHtml}<span class="online-dot"></span></span>
+          <div class="chat-head-info">
+            <strong>NURA</strong>
+            <span class="chat-sub">${isBn ? 'সক্রিয় · রিফাতের এআই অ্যাসিস্ট্যান্ট' : "Active now · Rifat's AI Assistant"}</span>
+          </div>
+        </div>
+        <div class="nola-head-actions">
+          <button type="button" class="chat-clear-btn" id="chat-clear-btn" title="${isBn ? 'চ্যাট ক্লিয়ার করুন' : 'Clear chat'}">${isBn ? 'ক্লিয়ার' : 'Clear'}</button>
+          <button type="button" class="nola-close-btn" id="nola-close-btn" aria-label="${isBn ? 'বন্ধ করুন' : 'Close chat'}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="chat-messages" id="chat-messages" role="log" aria-live="polite">
+        <div class="chat-row bot nura-msg-in">
+          <div class="chat-avatar nura-msg-avatar">${nuraAvatarHtml}</div>
+          <div class="chat-msg-col">
+            <div class="chat-meta"><span>NURA</span><time>${isBn ? 'এখন' : 'Now'}</time></div>
+            <div class="chat-bubble bot">${isBn
+              ? 'হাই! আমি <strong>নুরা (NURA)</strong> — <em>রিফাত হাসানের ব্যক্তিগত এআই অ্যাসিস্ট্যান্ট</em>।<br><br>তাঁর <mark class="nura-hl">প্রজেক্ট</mark>, <strong>ব্যবসা</strong>, <strong>সার্টিফিকেট</strong>, <strong>টেলিগ্রাম বট</strong> বা <u>যোগাযোগের তথ্য</u> — যেকোনো কিছু জিজ্ঞাসা করতে পারেন!'
+              : 'Hi! I\'m <strong>NURA</strong> — <em>Rifat Hassan\'s personal AI assistant</em>.<br><br>Ask me about his <mark class="nura-hl">projects</mark>, <strong>ventures</strong>, <strong>certificates</strong>, <strong>bots</strong>, or <u>how to contact &amp; hire him</u>!'}</div>
+          </div>
+        </div>
+      </div>
+      <div class="chat-quick-bar">
+        <button type="button" class="chat-quick-arrow" id="chat-quick-prev" aria-label="${isBn ? 'বামে স্ক্রল করুন' : 'Scroll suggestions left'}">&#8249;</button>
+        <div class="chat-quick" id="chat-quick" aria-label="${isBn ? 'প্রস্তাবিত প্রশ্ন' : 'Suggested questions'}"></div>
+        <button type="button" class="chat-quick-arrow" id="chat-quick-next" aria-label="${isBn ? 'ডানে স্ক্রল করুন' : 'Scroll suggestions right'}">&#8250;</button>
+      </div>
+      <form class="chat-form" id="chat-form">
+        <input type="text" id="chat-input" autocomplete="off" placeholder="${isBn ? 'নুরাকে মেসেজ লিখুন...' : 'Message NURA...'}" aria-label="${isBn ? 'নুরাকে প্রশ্ন করুন' : 'Ask NURA about Rifat'}"/>
+        <button type="submit" id="chat-send-btn" aria-label="${isBn ? 'মেসেজ পাঠান' : 'Send message'}">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </form>
+    `;
+
+    document.body.appendChild(panel);
+    document.body.appendChild(fab);
   }
 
   function renderBackToTop() {

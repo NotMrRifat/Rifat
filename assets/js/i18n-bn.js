@@ -46,6 +46,7 @@ window.OMAR_I18N_BN = {
   "Skip to main content": "মূল কন্টেন্টে যান",
   "Full-Stack Developer & AI Automation Engineer (Rifat Hassan) based in Tongi, Gazipur, Bangladesh — building web apps, bots, and smart digital products.": "টঙ্গী, গাজীপুর, বাংলাদেশে অবস্থিত ফুল-স্ট্যাক ডেভেলপার ও এআই অটোমেশন ইঞ্জিনিয়ার (রিফাত হাসান)—ওয়েব অ্যাপ, বট ও স্মার্ট ডিজিটাল পণ্য তৈরি করি।",
   "Crafted in Bangladesh.": "বাংলাদেশে তৈরি।",
+  "Updated Dec 2026": "সর্বশেষ আপডেট: ডিসেম্বর ২০২৬",
   "Learn · Build · Grow": "শিখি · গড়ি · এগিয়ে যাই",
   "StyResizer Tool": "StyResizer টুল",
 
