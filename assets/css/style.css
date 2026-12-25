@@ -6150,6 +6150,12 @@ html[data-lang="bn"] .hero-wordmark::after {
   flex: 1 1 auto !important;
   padding: 14px !important;
   overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+.nola-panel.mini-chat-shell {
+  overscroll-behavior: contain !important;
 }
 .nola-panel .nola-card-media {
   max-height: 150px;
@@ -6197,12 +6203,22 @@ html[data-lang="bn"] .hero-wordmark::after {
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
-  touch-action: manipulation;
-  outline: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y;
+  outline: none !important;
 }
-.dino-stage:focus-visible {
+.dino-stage.is-running {
+  touch-action: manipulation;
+}
+.dino-stage.is-holding {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+.dino-stage:focus,
+.dino-stage:focus-visible,
+.dino-stage:active {
+  outline: none !important;
+  box-shadow: none !important;
 }
 [data-mode="light"] .dino-stage {
   background: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
@@ -6215,6 +6231,20 @@ html[data-lang="bn"] .hero-wordmark::after {
   width: 100%;
   height: 100%;
   display: block;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+/* Basketball Overlay Touch Lock (prevents scroll/slip when dragging ball upward) */
+.bball-overlay,
+#bball-overlay,
+.bball-overlay canvas {
+  touch-action: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  overscroll-behavior: none !important;
 }
 .dino-hud {
   position: absolute;

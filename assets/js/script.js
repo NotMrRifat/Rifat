@@ -1295,6 +1295,8 @@
       arenaRaf = requestAnimationFrame(drawArena);
     }
 
+    let activeDragPid = null;
+
     // ── Pointer & Touch Events (Press-and-Hold Ring Loader + 1:1 Drag) ──
     stage.addEventListener('pointerdown', (e) => {
       if (arenaOpen || ballDroppedByScroll || scrollAnim !== 'none') return;
@@ -1321,6 +1323,7 @@
         if (moved > HOLD_MOVE_LIMIT) cancelHold();
       }
       if (!arenaOpen || phase !== 'drag') return;
+      if (activeDragPid !== null && e.pointerId !== activeDragPid) return;
       const w = window.innerWidth;
       const h = window.innerHeight;
       const nx = Math.max(ball.r, Math.min(w - ball.r, e.clientX));
@@ -1337,26 +1340,47 @@
       if (e.target.closest('#bball-close-btn')) return;
       e.preventDefault();
       const dist = Math.hypot(e.clientX - ball.x, e.clientY - ball.y);
-      if (dist <= ball.r * 2.8 || phase === 'parked' || phase === 'idle') {
+      if (dist <= ball.r * 3.0 || phase === 'parked' || phase === 'idle') {
+        activeDragPid = e.pointerId;
+        try { overlay.setPointerCapture(e.pointerId); } catch (err) {}
         startDrag(e.clientX, e.clientY);
       }
     });
 
-    window.addEventListener('pointerup', () => {
-      cancelHold();
-      if (!arenaOpen || phase !== 'drag') return;
-      releaseDrag();
-    });
+    // Block native mobile page scroll/pull-to-refresh while dragging ball upward
+    overlay.addEventListener('touchmove', (e) => {
+      if (arenaOpen && phase === 'drag') {
+        e.preventDefault();
+      }
+    }, { passive: false });
 
-    window.addEventListener('pointercancel', () => {
+    const finishDragPointer = (e) => {
       cancelHold();
       if (!arenaOpen || phase !== 'drag') return;
+      if (e && activeDragPid !== null && e.pointerId !== activeDragPid) return;
+      if (e && activeDragPid !== null) {
+        try { overlay.releasePointerCapture(activeDragPid); } catch (err) {}
+      }
+      activeDragPid = null;
       releaseDrag();
+    };
+
+    window.addEventListener('pointerup', finishDragPointer);
+
+    window.addEventListener('pointercancel', (e) => {
+      // Only cancel hold ring if arena isn't open; avoid spurious drop mid-drag on touch
+      cancelHold();
+      if (arenaOpen && phase === 'drag' && e && activeDragPid !== null && e.pointerId === activeDragPid) {
+        return;
+      }
     });
 
     window.addEventListener('blur', () => {
       cancelHold();
-      if (arenaOpen && phase === 'drag') releaseDrag();
+      if (arenaOpen && phase === 'drag') {
+        activeDragPid = null;
+        releaseDrag();
+      }
     });
 
     // Bring Back Ball button click (respawns with soft drop-in bounce)
@@ -1937,11 +1961,55 @@
 
     let rafId = requestAnimationFrame(step);
 
+    let dinoHoldTimer = null;
+    let dinoHoldStartX = 0;
+    let dinoHoldStartY = 0;
+
+    function clearDinoHold() {
+      if (dinoHoldTimer) {
+        clearTimeout(dinoHoldTimer);
+        dinoHoldTimer = null;
+      }
+      stage.classList.remove('is-holding');
+    }
+
+    function syncDinoRunClass() {
+      stage.classList.toggle('is-running', state === 'running');
+    }
+
     stage.addEventListener('pointerdown', (e) => {
+      syncDinoRunClass();
+      if (e.pointerType === 'touch') {
+        if (state === 'running') {
+          e.preventDefault();
+          jump();
+          syncDinoRunClass();
+          return;
+        }
+        // On mobile while idle/game-over: require brief press-and-hold so scrolling never starts the game
+        clearDinoHold();
+        dinoHoldStartX = e.clientX;
+        dinoHoldStartY = e.clientY;
+        stage.classList.add('is-holding');
+        dinoHoldTimer = setTimeout(() => {
+          dinoHoldTimer = null;
+          stage.classList.remove('is-holding');
+          jump();
+          syncDinoRunClass();
+        }, 320);
+        return;
+      }
       e.preventDefault();
-      stage.focus({ preventScroll: true });
       jump();
+      syncDinoRunClass();
     });
+    stage.addEventListener('pointermove', (e) => {
+      if (dinoHoldTimer && Math.hypot(e.clientX - dinoHoldStartX, e.clientY - dinoHoldStartY) > 10) {
+        clearDinoHold();
+      }
+    }, { passive: true });
+    stage.addEventListener('pointerup', clearDinoHold);
+    stage.addEventListener('pointercancel', clearDinoHold);
     window.addEventListener('keydown', (e) => {
       const activeTag = (document.activeElement && document.activeElement.tagName) || '';
       if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
@@ -2045,6 +2113,44 @@
           saveNuraHistory();
         }
       });
+      // Prevent scrolling on top of NURA from bleeding through to the background page
+      panel.addEventListener('wheel', (e) => {
+        if (!panel.classList.contains('is-open')) return;
+        const inQuick = e.target.closest('.chat-quick');
+        if (inQuick) return;
+        const inMsgs = e.target.closest('#chat-messages');
+        if (!inMsgs) {
+          e.preventDefault();
+          return;
+        }
+        const atTop = inMsgs.scrollTop <= 0 && e.deltaY < 0;
+        const atBottom = inMsgs.scrollTop + inMsgs.clientHeight >= inMsgs.scrollHeight - 1 && e.deltaY > 0;
+        if (inMsgs.scrollHeight <= inMsgs.clientHeight + 1 || atTop || atBottom) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+      let panelTouchY = 0;
+      panel.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches.length) panelTouchY = e.touches[0].clientY;
+      }, { passive: true });
+      panel.addEventListener('touchmove', (e) => {
+        if (!panel.classList.contains('is-open')) return;
+        if (e.target.closest('.chat-quick')) return;
+        const inMsgs = e.target.closest('#chat-messages');
+        if (!inMsgs) {
+          e.preventDefault();
+          return;
+        }
+        if (inMsgs.scrollHeight <= inMsgs.clientHeight + 1) {
+          e.preventDefault();
+          return;
+        }
+        const curY = (e.touches && e.touches.length) ? e.touches[0].clientY : panelTouchY;
+        const dy = panelTouchY - curY;
+        const atTop = inMsgs.scrollTop <= 0 && dy < 0;
+        const atBottom = inMsgs.scrollTop + inMsgs.clientHeight >= inMsgs.scrollHeight - 1 && dy > 0;
+        if (atTop || atBottom) e.preventDefault();
+      }, { passive: false });
     }
 
     const isErr404 = !!document.querySelector('.err-shell');
