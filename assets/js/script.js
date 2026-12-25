@@ -872,6 +872,7 @@
 
       overlay.classList.add('open');
       document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
       if (!arenaRaf) arenaRaf = requestAnimationFrame(drawArena);
     }
 
@@ -879,6 +880,7 @@
       if (!arenaOpen) return;
       arenaOpen = false;
       phase = 'idle';
+      activeDragPid = null;
       cancelHold();
       clearTimeout(hoopResetTimer);
       hideBanner();
@@ -890,6 +892,7 @@
       overlay.classList.remove('open');
       overlay.style.cursor = '';
       document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
       if (arenaRaf) { cancelAnimationFrame(arenaRaf); arenaRaf = 0; }
       // Clear overlay canvas cleanly so no stale frame flashes on next open
       if (actx && arenaCanvas) {
@@ -1307,20 +1310,39 @@
       const dist = Math.hypot(lx - idleBall.x, ly - idleBall.y);
       // Only start hold ring when pressing on/near the basketball itself
       if (dist <= idleBall.r * 1.95) {
+        if (e.pointerType === 'touch') e.preventDefault();
         holdActive = true;
         holdStartTime = performance.now();
         holdStartX = e.clientX;
         holdStartY = e.clientY;
         holdProgress = 0;
+        activeDragPid = e.pointerId;
+        try { stage.setPointerCapture(e.pointerId); } catch (err) {}
         if (!idleRaf) idleRaf = requestAnimationFrame(drawIdle);
       }
     });
 
+    // Block native scroll while holding/charging the basketball OR dragging it in the open arena
+    stage.addEventListener('touchmove', (e) => {
+      if (holdActive || (arenaOpen && phase === 'drag')) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    window.addEventListener('touchmove', (e) => {
+      if (holdActive || (arenaOpen && phase === 'drag')) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
     window.addEventListener('pointermove', (e) => {
-      // Cancel press-and-hold immediately if user is scrolling/dragging away
-      if (holdActive) {
+      // Cancel press-and-hold immediately if user is scrolling/dragging away before arena opens
+      if (holdActive && !arenaOpen) {
         const moved = Math.hypot(e.clientX - holdStartX, e.clientY - holdStartY);
-        if (moved > HOLD_MOVE_LIMIT) cancelHold();
+        if (moved > HOLD_MOVE_LIMIT) {
+          cancelHold();
+          activeDragPid = null;
+        }
       }
       if (!arenaOpen || phase !== 'drag') return;
       if (activeDragPid !== null && e.pointerId !== activeDragPid) return;
@@ -1675,15 +1697,19 @@
       if (bestEl) bestEl.textContent = fmt(best);
     }
 
-    let W = 600, H = 258, DPR = 1;
+    let W = 600, H = 258, DPR = 1, viewScale = 1;
     function resize() {
       DPR = Math.min(2, window.devicePixelRatio || 1);
       const r = stage.getBoundingClientRect();
-      W = Math.max(260, Math.floor(r.width));
-      H = Math.max(190, Math.floor(r.height));
-      canvas.width = Math.floor(W * DPR);
-      canvas.height = Math.floor(H * DPR);
-      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      const cssW = Math.max(260, Math.floor(r.width));
+      const cssH = Math.max(190, Math.floor(r.height));
+      // Gentle zoom-out on narrow mobile screens for wider sight distance ahead (Chrome Dino feel)
+      viewScale = cssW < 520 ? Math.max(0.68, cssW / 520) : 1;
+      W = Math.floor(cssW / viewScale);
+      H = Math.floor(cssH / viewScale);
+      canvas.width = Math.floor(cssW * DPR);
+      canvas.height = Math.floor(cssH * DPR);
+      ctx.setTransform(DPR * viewScale, 0, 0, DPR * viewScale, 0, 0);
     }
     resize();
 
