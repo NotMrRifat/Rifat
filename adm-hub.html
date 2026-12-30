@@ -31,6 +31,7 @@
     };
   </script>
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
     body { font-family: 'Hind Siliguri', sans-serif; -webkit-tap-highlight-color: transparent; }
@@ -58,8 +59,8 @@
       inset: 0;
       background-size: cover;
       background-position: center;
-      filter: blur(2.5px);
-      transform: scale(1.08);
+      filter: blur(1px);
+      transform: scale(1.05);
     }
     .uni-banner-scrim {
       position: absolute;
@@ -117,13 +118,13 @@
       inset: 0;
       background-size: cover;
       background-position: center;
-      filter: blur(2px);
-      transform: scale(1.06);
+      filter: blur(0.8px);
+      transform: scale(1.04);
       transition: transform 0.38s ease, filter 0.38s ease;
     }
     .uni-box-card:hover .uni-box-bg {
-      transform: scale(1.18);
-      filter: blur(4px);
+      transform: scale(1.12);
+      filter: blur(1.8px);
     }
     .uni-box-scrim {
       position: absolute;
@@ -174,14 +175,18 @@
       pointer-events: none !important;
     }
 
+    .print-only-sheet { display: none; }
+
     @media print {
       body * { visibility: hidden !important; }
       #printableArea, #printableArea *, #customUniPrintRoot, #customUniPrintRoot * { visibility: visible !important; }
       #printableArea, #customUniPrintRoot {
         position: absolute !important; left: 0 !important; top: 0 !important;
         width: 100% !important; background: #fff !important; color: #000 !important;
-        padding: 12px !important; box-shadow: none !important; border: none !important;
+        padding: 10px !important; box-shadow: none !important; border: none !important;
       }
+      .print-only-sheet { display: block !important; }
+      .screen-only-cards { display: none !important; }
       .no-print { display: none !important; }
     }
   </style>
@@ -1099,6 +1104,31 @@
 
   <!-- সিলেক্টিভ ইউনিভার্সিটি প্রিন্ট রুট (প্রিন্ট করার সময় ব্যবহৃত) -->
   <div id="customUniPrintRoot" class="hidden"></div>
+
+  <!-- ==================== মার্জড প্রিন্ট প্রিভিউ মোডাল (এক প্রিন্টে সব পেজ) ==================== -->
+  <div id="mergedPrintPreviewModal" class="hidden fixed inset-0 z-[70] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 no-print">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-5xl h-[92vh] rounded-3xl overflow-hidden flex flex-col border border-slate-200 dark:border-slate-800 shadow-2xl">
+      <div class="px-4 py-3 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <i data-lucide="printer" class="w-4 h-4 text-sky-400 shrink-0"></i>
+          <h3 id="mergedPrintTitle" class="text-sm font-bold truncate">মার্জড প্রিন্ট প্রিভিউ</h3>
+          <span id="mergedPrintMeta" class="text-[10px] font-bold bg-sky-500/25 text-sky-200 border border-sky-400/30 px-2 py-0.5 rounded-full shrink-0"></span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="triggerMergedIframePrint()" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 shadow-sm transition">
+            <i data-lucide="printer" class="w-4 h-4"></i> সব একসাথে প্রিন্ট করুন
+          </button>
+          <button type="button" onclick="closeMergedPrintPreview()" aria-label="বন্ধ করুন" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-3 py-2 rounded-xl">বন্ধ করুন</button>
+        </div>
+      </div>
+      <div class="flex-1 bg-slate-200 dark:bg-slate-950 relative overflow-hidden">
+        <iframe id="mergedPrintIframe" class="w-full h-full border-0 bg-white"></iframe>
+      </div>
+      <div class="px-4 py-2 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-300 shrink-0">
+        <span id="mergedPrintHint">নির্বাচিত ক্রম অনুযায়ী সব ফাইল একটি PDF-এ মার্জ করা হয়েছে। উপরের বাটনে ক্লিক করে এক ক্লিকে প্রিন্ট করুন।</span>
+      </div>
+    </div>
+  </div>
 
   <!-- টোস্ট নোটিফিকেশন -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] bg-slate-900 dark:bg-sky-600 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl hidden max-w-[90vw] text-center"></div>
@@ -2395,6 +2425,92 @@
         `;
       });
 
+      // প্রিন্টের জন্য ফর্মাল A4 রিপোর্ট শিট (বক্সি কার্ডের বদলে সব তথ্য সুন্দর টেবিলে)
+      const printUniRows = [];
+      CORE_UNIS.forEach((u, i) => {
+        const base = getUniColStart0(i);
+        const uObj = rich[u.key] || {};
+        const applied = uObj.applied || c[base] || "";
+        const otp = uObj.otp || "";
+        const payMob = uObj.payMob || c[base + 1] || "";
+        const appId = uObj.id || c[base + 2] || "";
+        const pass = uObj.pass || c[base + 3] || "";
+        const note = uObj.note || "";
+        const examDate = uObj.examDate || "";
+        const examCentre = uObj.examCentre || "";
+        const units = Array.isArray(uObj.units) ? uObj.units : [];
+        const docs = Array.isArray(uObj.docs) ? uObj.docs : [];
+        if (appId || pass || note || examDate || examCentre || units.length > 0 || docs.length > 0) {
+          printUniRows.push({ name: getCleanUniTitle(u), short: u.short, units, appId, pass, applied, otp, payMob, note, examDate, examCentre, docs });
+        }
+      });
+      let printExtras = [];
+      try { printExtras = JSON.parse(c[47] || "[]"); } catch (e) {}
+      printExtras.forEach(ex => {
+        printUniRows.push({
+          name: ex.uniName || "অতিরিক্ত বিশ্ববিদ্যালয়",
+          short: "EXTRA",
+          units: ex.units ? [String(ex.units)] : [],
+          appId: ex.id || "",
+          pass: ex.pass || "",
+          applied: ex.applied || "",
+          otp: ex.otp || "",
+          payMob: ex.payMob || "",
+          note: ex.note || "",
+          examDate: "",
+          examCentre: "",
+          docs: Array.isArray(ex.docs) ? ex.docs : []
+        });
+      });
+      const formalPrintSheetHtml = `
+        <div class="print-only-sheet" style="font-family:'Hind Siliguri',sans-serif;color:#0f172a;">
+          <div style="border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;">
+            <div>
+              <div style="font-size:11px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:0.05em;">Admission Hub Pro — শিক্ষার্থীর পূর্ণাঙ্গ তথ্য</div>
+              <h2 style="margin:2px 0 0 0;font-size:20px;font-weight:800;">${escapeHtml(c[1] || "-")} <span style="font-size:13px;font-weight:600;color:#475569;">(#${escapeHtml(c[0] || "-")})</span></h2>
+            </div>
+            <div style="font-size:10px;color:#64748b;text-align:right;">প্রিন্ট তারিখ: ${new Date().toLocaleDateString("bn-BD")}</div>
+          </div>
+          <table style="width:100%;border-collapse:collapse;font-size:11px;margin-bottom:14px;">
+            <tr>
+              <td style="padding:5px 7px;border:1px solid #cbd5e1;"><b>বাবার নাম:</b> ${escapeHtml(c[2] || "-")}</td>
+              <td style="padding:5px 7px;border:1px solid #cbd5e1;"><b>মায়ের নাম:</b> ${escapeHtml(c[3] || "-")}</td>
+              <td style="padding:5px 7px;border:1px solid #cbd5e1;"><b>জন্মতারিখ:</b> ${escapeHtml(c[4] || "-")}</td>
+            </tr>
+            <tr>
+              <td style="padding:5px 7px;border:1px solid #cbd5e1;"><b>HSC Roll:</b> ${escapeHtml(c[5] || "-")}</td>
+              <td style="padding:5px 7px;border:1px solid #cbd5e1;"><b>SSC Roll:</b> ${escapeHtml(c[6] || "-")}</td>
+              <td style="padding:5px 7px;border:1px solid #cbd5e1;"><b>রেজিস্ট্রেশন নং:</b> ${escapeHtml(c[7] || "-")}</td>
+            </tr>
+            <tr>
+              <td style="padding:5px 7px;border:1px solid #cbd5e1;"><b>ব্যক্তিগত মোবাইল:</b> ${escapeHtml(c[8] || "-")}</td>
+              <td colspan="2" style="padding:5px 7px;border:1px solid #cbd5e1;"><b>ডিফল্ট পেমেন্ট নং:</b> ${escapeHtml(c[9] || "-")}</td>
+            </tr>
+          </table>
+          <h3 style="font-size:13px;font-weight:800;margin:0 0 8px 0;border-left:4px solid #0284c7;padding-left:8px;">আবেদনকৃত বিশ্ববিদ্যালয়সমূহের বিস্তারিত (${printUniRows.length}টি)</h3>
+          ${printUniRows.length ? printUniRows.map((row, idx) => `
+            <div style="border:1px solid #94a3b8;border-radius:8px;padding:8px 10px;margin-bottom:9px;page-break-inside:avoid;">
+              <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:4px;margin-bottom:5px;">
+                <div style="font-size:12.5px;font-weight:800;">${idx + 1}. ${escapeHtml(row.name)} <span style="font-size:10.5px;font-weight:600;color:#475569;">(${escapeHtml(row.short)})</span></div>
+                <div style="font-size:10.5px;font-weight:700;color:#0f172a;">${row.units.length ? "ইউনিট: " + escapeHtml(row.units.join(", ")) : ""}${row.note ? (row.units.length ? " • " : "") + escapeHtml(row.note) : ""}</div>
+              </div>
+              <table style="width:100%;border-collapse:collapse;font-size:10.5px;">
+                <tr>
+                  <td style="padding:3px 5px;border:1px solid #e2e8f0;width:50%;"><b>Application / User ID:</b> <span style="font-family:monospace;">${escapeHtml(row.appId || "-")}</span></td>
+                  <td style="padding:3px 5px;border:1px solid #e2e8f0;width:50%;"><b>Password / PIN:</b> <span style="font-family:monospace;">${escapeHtml(row.pass === "••••••" ? "•••••• (হাইড করা)" : (row.pass || "-"))}</span></td>
+                </tr>
+                <tr>
+                  <td style="padding:3px 5px;border:1px solid #e2e8f0;"><b>আবেদনের মোবাইল:</b> ${escapeHtml(row.applied || "-")}</td>
+                  <td style="padding:3px 5px;border:1px solid #e2e8f0;"><b>OTP মোবাইল:</b> ${escapeHtml(row.otp || "-")} • <b>পেমেন্ট:</b> ${escapeHtml(row.payMob || "-")}</td>
+                </tr>
+                ${(row.examDate || row.examCentre) ? `<tr><td style="padding:3px 5px;border:1px solid #e2e8f0;"><b>পরীক্ষার তারিখ/সময়:</b> ${escapeHtml(row.examDate || "-")}</td><td style="padding:3px 5px;border:1px solid #e2e8f0;"><b>পরীক্ষার কেন্দ্র:</b> ${escapeHtml(row.examCentre || "-")}</td></tr>` : ""}
+              </table>
+              ${row.docs.length ? `<div style="font-size:10px;color:#334155;margin-top:4px;"><b>সংযুক্ত ফাইল (${row.docs.length}টি):</b> ${row.docs.map(d => escapeHtml(d.label)).join(", ")}</div>` : ""}
+            </div>
+          `).join("") : `<p style="font-size:11px;color:#64748b;">কোনো আবেদনকৃত বিশ্ববিদ্যালয়ের তথ্য পাওয়া যায়নি।</p>`}
+        </div>
+      `;
+
       const unappliedList = CORE_UNIS.filter((u, i) => !isUniAppliedForStudent(c, rich, u, i));
       const unappliedUnisHtml = unappliedList.length ? `
         <div class="bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 space-y-2.5">
@@ -2496,8 +2612,9 @@
       const payIdx = registerCopy(c[9], "Payment No");
 
       return `
+        ${formalPrintSheetHtml}
         ${adminAccessBox}
-        <div class="bg-sky-50/70 dark:bg-sky-950/30 border border-sky-100 dark:border-sky-900/60 rounded-2xl p-4 space-y-3">
+        <div class="screen-only-cards bg-sky-50/70 dark:bg-sky-950/30 border border-sky-100 dark:border-sky-900/60 rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between gap-2 border-b border-sky-100 dark:border-sky-900 pb-2">
             <h4 class="font-bold text-sky-950 dark:text-sky-200 text-base truncate">${escapeHtml(c[1])}</h4>
             <span class="text-xs font-bold bg-sky-600 text-white px-2.5 py-0.5 rounded-lg shrink-0">ID: #${escapeHtml(c[0])}</span>
@@ -2529,7 +2646,7 @@
               <b class="text-xl font-extrabold text-amber-600 dark:text-amber-400">${unappliedList.length}</b>
             </div>
           </div>
-          <div data-portal-scope class="space-y-3">
+          <div data-portal-scope class="screen-only-cards space-y-3">
             <div class="no-print bg-slate-50/90 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80 rounded-2xl p-2.5 sm:p-3 space-y-2.5">
               <div class="uni-pill-strip flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
                 <button type="button" onclick="clearPortalUniSearch(this)" class="px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 whitespace-nowrap bg-slate-900 dark:bg-sky-600 text-white shadow-xs transition hover:opacity-90">সব (${jumpPills.length})</button>
@@ -2745,57 +2862,55 @@
           `;
         }
 
-        const pdfDocsToOpen = [];
+        const mergeEntries = [];
+        const externalDriveDocs = [];
         const tempBlobUrls = [];
 
-        for (const pos of selectedDocPositions) {
+        for (let i = 0; i < selectedDocPositions.length; i++) {
+          const pos = selectedDocPositions[i];
           const d = item.docs[pos];
           if (!d) continue;
-          const isImg = /.(png|jpe?g|webp|gif)/i.test(d.label || "");
+          btn.innerText = `ফাইল ${i + 1}/${selectedDocPositions.length} লোড হচ্ছে...`;
           if (studentPortalReadOnly && d.fileId && currentPortalToken && currentPortalKey) {
             try {
               const res = await apiPost({ action: "getStudentPortalFile", token: currentPortalToken, key: currentPortalKey, fileId: d.fileId });
               if (res.status === "success" && res.base64) {
-                const blob = base64ToBlob(res.base64, res.mimeType || "application/pdf");
-                const bUrl = URL.createObjectURL(blob);
-                tempBlobUrls.push(bUrl);
-                if (res.mimeType && res.mimeType.startsWith("image/")) {
-                  html += `<div style="page-break-before:always;text-align:center;"><h4 style="margin:0 0 8px 0;">${escapeHtml(d.label)}</h4><img src="${bUrl}" style="max-width:100%;max-height:92vh;object-fit:contain;"></div>`;
-                } else {
-                  pdfDocsToOpen.push({ label: d.label, url: bUrl });
-                }
+                mergeEntries.push({ base64: res.base64, mimeType: res.mimeType || "application/pdf", name: d.label });
               }
             } catch (e) {}
-          } else if (isImg && d.viewUrl) {
-            html += `<div style="page-break-before:always;text-align:center;"><h4 style="margin:0 0 8px 0;">${escapeHtml(d.label)}</h4><p style="font-size:12px;">Google Drive ফাইল: ${escapeHtml(d.label)}</p></div>`;
-            pdfDocsToOpen.push({ label: d.label, url: d.viewUrl });
           } else if (d.viewUrl) {
-            pdfDocsToOpen.push({ label: d.label, url: d.viewUrl });
+            externalDriveDocs.push({ label: d.label, url: d.viewUrl });
           }
         }
+
+        closeUniPrintModal();
 
         if (html) {
           printRoot.innerHTML = html;
           printRoot.classList.remove("hidden");
           const prevProfileArea = document.getElementById("printableArea");
           if (prevProfileArea) prevProfileArea.setAttribute("id", "printableArea_suspended");
-          closeUniPrintModal();
-          setTimeout(() => {
-            window.print();
+          await new Promise(resolve => {
             setTimeout(() => {
-              printRoot.classList.add("hidden");
-              printRoot.innerHTML = "";
-              if (prevProfileArea) prevProfileArea.setAttribute("id", "printableArea");
-              tempBlobUrls.forEach(u => URL.revokeObjectURL(u));
-            }, 800);
-          }, 250);
-        } else {
-          closeUniPrintModal();
+              window.print();
+              setTimeout(() => {
+                printRoot.classList.add("hidden");
+                printRoot.innerHTML = "";
+                if (prevProfileArea) prevProfileArea.setAttribute("id", "printableArea");
+                tempBlobUrls.forEach(u => URL.revokeObjectURL(u));
+                resolve();
+              }, 600);
+            }, 220);
+          });
         }
 
-        if (pdfDocsToOpen.length) {
-          if (confirm(`${pdfDocsToOpen.length}টি সংযুক্ত PDF/ডকুমেন্ট আলাদা ট্যাবে খুলে প্রিন্ট করতে চান?`)) {
-            pdfDocsToOpen.forEach(p => window.open(p.url, "_blank", "noopener,noreferrer"));
+        if (mergeEntries.length) {
+          await mergeAndOpenPrintPreview(mergeEntries, `${item.uniObj.short} — মার্জড ডকুমেন্ট প্রিন্ট`, false);
+        }
+
+        if (externalDriveDocs.length) {
+          if (confirm(`${externalDriveDocs.length}টি Google Drive ফাইল প্রিভিউ ট্যাবে খুলতে চান?`)) {
+            externalDriveDocs.forEach(p => window.open(p.url, "_blank", "noopener,noreferrer"));
           }
         }
       } finally {
@@ -3553,6 +3668,8 @@
     }
 
     function updateShopBulkBar() {
+      const modalCountEl = document.getElementById("shopModalSelCount");
+      if (modalCountEl) modalCountEl.textContent = `সিলেক্টেড: ${shopSelectedDocIndices.size}টি`;
       const bar = document.getElementById("shopBulkBar");
       const cnt = document.getElementById("shopBulkCount");
       if (!bar || !cnt) return;
@@ -3587,18 +3704,181 @@
       updateShopBulkBar();
     }
 
+    let activeMergedPdfUrl = null;
+
+    function base64ToUint8Array(base64) {
+      const bin = atob(base64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    async function convertImageBytesToPng(bytes, mimeType) {
+      return new Promise((resolve, reject) => {
+        const blob = new Blob([bytes], { type: mimeType || "image/png" });
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const canvas = document.createElement("canvas");
+            canvas.width = img.naturalWidth || img.width;
+            canvas.height = img.naturalHeight || img.height;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0);
+            canvas.toBlob(async pngBlob => {
+              URL.revokeObjectURL(url);
+              if (!pngBlob) { reject(new Error("PNG convert failed")); return; }
+              resolve(new Uint8Array(await pngBlob.arrayBuffer()));
+            }, "image/png");
+          } catch (err) {
+            URL.revokeObjectURL(url);
+            reject(err);
+          }
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Image load failed")); };
+        img.src = url;
+      });
+    }
+
+    async function mergeAndOpenPrintPreview(entries, titleText, protectPrintOnly) {
+      if (!entries || !entries.length) { showToast("প্রিন্ট করার মতো ফাইল পাওয়া যায়নি"); return; }
+      if (typeof PDFLib === "undefined" || !PDFLib.PDFDocument) {
+        alert("PDF মার্জার লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।");
+        return;
+      }
+      const mergedPdf = await PDFLib.PDFDocument.create();
+      const A4_W = 595.28, A4_H = 841.89, MARGIN = 24;
+      let addedCount = 0;
+
+      for (const entry of entries) {
+        try {
+          const bytes = base64ToUint8Array(entry.base64);
+          const mime = String(entry.mimeType || "").toLowerCase();
+          if (mime.includes("pdf") || (!mime.startsWith("image/") && String(entry.name || "").toLowerCase().endsWith(".pdf"))) {
+            const srcDoc = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true });
+            const copiedPages = await mergedPdf.copyPages(srcDoc, srcDoc.getPageIndices());
+            copiedPages.forEach(p => mergedPdf.addPage(p));
+            addedCount++;
+          } else if (mime.startsWith("image/")) {
+            let embedded;
+            if (mime.includes("jpeg") || mime.includes("jpg")) {
+              embedded = await mergedPdf.embedJpg(bytes);
+            } else if (mime.includes("png")) {
+              embedded = await mergedPdf.embedPng(bytes);
+            } else {
+              const pngBytes = await convertImageBytesToPng(bytes, mime);
+              embedded = await mergedPdf.embedPng(pngBytes);
+            }
+            const page = mergedPdf.addPage([A4_W, A4_H]);
+            const maxW = A4_W - MARGIN * 2;
+            const maxH = A4_H - MARGIN * 2;
+            const scale = Math.min(maxW / embedded.width, maxH / embedded.height, 1.5);
+            const drawW = embedded.width * scale;
+            const drawH = embedded.height * scale;
+            page.drawImage(embedded, {
+              x: (A4_W - drawW) / 2,
+              y: (A4_H - drawH) / 2,
+              width: drawW,
+              height: drawH
+            });
+            addedCount++;
+          }
+        } catch (err) {
+          console.warn("Merge skip:", entry.name, err);
+        }
+      }
+
+      if (!addedCount || mergedPdf.getPageCount() === 0) {
+        alert("নির্বাচিত ফাইলগুলো মার্জ করা যায়নি।");
+        return;
+      }
+
+      if (activeMergedPdfUrl) {
+        URL.revokeObjectURL(activeMergedPdfUrl);
+        activeMergedPdfUrl = null;
+      }
+      const outBytes = await mergedPdf.save();
+      const blob = new Blob([outBytes], { type: "application/pdf" });
+      activeMergedPdfUrl = URL.createObjectURL(blob);
+
+      const modal = document.getElementById("mergedPrintPreviewModal");
+      const iframe = document.getElementById("mergedPrintIframe");
+      const titleEl = document.getElementById("mergedPrintTitle");
+      const metaEl = document.getElementById("mergedPrintMeta");
+      const hintEl = document.getElementById("mergedPrintHint");
+
+      titleEl.textContent = titleText || "মার্জড প্রিন্ট প্রিভিউ";
+      metaEl.textContent = `${addedCount}টি ফাইল • ${mergedPdf.getPageCount()} পৃষ্ঠা`;
+      hintEl.textContent = protectPrintOnly
+        ? "🔒 প্রিন্ট-অনলি মোড: সব ফাইল ক্রম অনুযায়ী এক সাথে মার্জ হয়েছে। উপরের বাটনে ক্লিক করে এক প্রিন্টে সব বের করুন।"
+        : "নির্বাচিত ক্রম অনুযায়ী সব ফাইল একটি PDF-এ মার্জ করা হয়েছে। উপরের বাটনে ক্লিক করে এক ক্লিকে প্রিন্ট করুন।";
+      iframe.src = activeMergedPdfUrl + (protectPrintOnly ? "#toolbar=0&navpanes=0&scrollbar=1" : "#navpanes=0");
+      modal.classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function triggerMergedIframePrint() {
+      const iframe = document.getElementById("mergedPrintIframe");
+      if (!iframe || !iframe.contentWindow) return;
+      try {
+        iframe.contentWindow.focus();
+        iframe.contentWindow.print();
+      } catch (e) {
+        alert("সরাসরি প্রিন্ট চালু করা যায়নি। ডেস্কটপ ব্রাউজার দিয়ে চেষ্টা করুন।");
+      }
+    }
+
+    function closeMergedPrintPreview() {
+      const modal = document.getElementById("mergedPrintPreviewModal");
+      const iframe = document.getElementById("mergedPrintIframe");
+      modal.classList.add("hidden");
+      if (iframe) iframe.src = "about:blank";
+      if (activeMergedPdfUrl) {
+        setTimeout(() => { if (activeMergedPdfUrl) { URL.revokeObjectURL(activeMergedPdfUrl); activeMergedPdfUrl = null; } }, 2000);
+      }
+    }
+
+    async function fetchAndMergeShopIndices(indices, titleText, btn) {
+      if (!indices || !indices.length) { showToast("আগে প্রিন্ট করার ফাইল নির্বাচন করুন"); return; }
+      const orig = btn ? btn.innerHTML : "";
+      if (btn) btn.disabled = true;
+      const entries = [];
+      try {
+        for (let i = 0; i < indices.length; i++) {
+          const docIndex = indices[i];
+          if (btn) btn.innerText = `মার্জ হচ্ছে (${i + 1}/${indices.length})...`;
+          const res = await apiPost({ action: "getPrintFile", fileToken: currentFileToken, fileKey: currentFileKey, docIndex });
+          if (res.status !== "success") {
+            if (res.status === "expired") {
+              alert("লিংকটির মেয়াদ শেষ বা পরিবর্তন হয়েছে — নতুন লিংক সংগ্রহ করুন।");
+              location.reload();
+              return;
+            }
+            continue;
+          }
+          toggleDocPrintedState(docIndex, true);
+          entries.push({ base64: res.base64, mimeType: res.mimeType || "application/pdf", name: res.name || `doc_${docIndex}` });
+        }
+        if (!entries.length) {
+          alert("কোনো ফাইল লোড করা যায়নি।");
+          return;
+        }
+        if (btn) btn.innerText = "PDF তৈরি হচ্ছে...";
+        await mergeAndOpenPrintPreview(entries, titleText, currentFilePrintOnly);
+        showToast(`${entries.length}টি ফাইল এক প্রিন্টে মার্জ হয়েছে!`);
+      } catch (e) {
+        alert("ফাইল মার্জ করতে সমস্যা হয়েছে।");
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerHTML = orig; lucide.createIcons(); }
+      }
+    }
+
     async function printSelectedShopFiles() {
       const indices = Array.from(shopSelectedDocIndices);
-      if (!indices.length) { showToast("আগে প্রিন্ট করার ফাইল নির্বাচন করুন"); return; }
       const btn = document.getElementById("shopBulkPrintBtn");
-      const orig = btn ? btn.innerHTML : "";
-      if (btn) { btn.disabled = true; btn.innerText = "প্রিন্ট হচ্ছে..."; }
-      for (const idx of indices) {
-        const dummyBtn = document.createElement("button");
-        await printSingleFile(idx, dummyBtn);
-      }
-      if (btn) { btn.disabled = false; btn.innerHTML = orig; lucide.createIcons(); }
-      showToast(`${indices.length}টি ফাইল প্রিন্টের জন্য পাঠানো হয়েছে!`);
+      await fetchAndMergeShopIndices(indices, `নির্বাচিত ${indices.length}টি ফাইল (মার্জড প্রিন্ট)`, btn);
     }
 
     async function downloadSelectedShopZip() {
@@ -3629,14 +3909,8 @@
     async function printShopUniAllDocs(cardKey, btn) {
       const item = shopUniRegistry[cardKey];
       if (!item || !item.docs.length) return;
-      const orig = btn ? btn.innerHTML : "";
-      if (btn) { btn.disabled = true; btn.innerText = "প্রিন্ট হচ্ছে..."; }
-      for (const d of item.docs) {
-        const dummyBtn = document.createElement("button");
-        await printSingleFile(d.index, dummyBtn);
-      }
-      if (btn) { btn.disabled = false; btn.innerHTML = orig; lucide.createIcons(); }
-      showToast(`${item.coreObj.short}-এর ${item.docs.length}টি ফাইল প্রিন্টের জন্য পাঠানো হয়েছে!`);
+      const indices = item.docs.map(d => d.index);
+      await fetchAndMergeShopIndices(indices, `${item.coreObj.short} — সব ফাইল (মার্জড প্রিন্ট)`, btn);
     }
 
     async function zipShopUniAllDocs(cardKey, btn) {
@@ -3661,6 +3935,13 @@
         alert("নেটওয়ার্ক সমস্যা হয়েছে।");
       } finally {
         if (btn) { btn.disabled = false; btn.innerHTML = orig; lucide.createIcons(); }
+      }
+    }
+
+    function continueSelectingOtherUnis() {
+      closeUniDetailModal();
+      if (shopSelectedDocIndices.size > 0) {
+        showToast(`মোট ${shopSelectedDocIndices.size}টি ফাইল সিলেক্টেড রয়েছে — অন্য বিশ্ববিদ্যালয়ের ফাইলও যোগ করুন`);
       }
     }
 
@@ -3702,6 +3983,10 @@
             <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300">🔒 শুধুমাত্র প্রিন্টযোগ্য ফাইল (কোনো পাসওয়ার্ড বা ব্যক্তিগত তথ্য নেই)</span>
             <button type="button" onclick="toggleShopUniSelectAll('${escapeHtml(cardKey)}')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800">এই ভার্সিটির সব সিলেক্ট/আনসিলেক্ট</button>
           </div>
+          <div class="bg-indigo-50/80 dark:bg-indigo-950/35 border border-indigo-200/80 dark:border-indigo-800/70 rounded-xl px-3 py-2 text-[11px] text-indigo-800 dark:text-indigo-200 flex flex-wrap items-center justify-between gap-2">
+            <span>এখানে ফাইল টিক দিয়ে পপআপ বন্ধ করলেও সিলেকশন মুছবে না—পরে সবগুলো <b>এক প্রিন্টে মার্জ</b> করে বের করতে পারবেন।</span>
+            <span id="shopModalSelCount" class="font-extrabold bg-indigo-600 text-white px-2 py-0.5 rounded-full shrink-0">সিলেক্টেড: ${shopSelectedDocIndices.size}টি</span>
+          </div>
           <div class="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
             ${item.docs.map(d => {
               const meta = getDocTypeMeta(d.label);
@@ -3741,9 +4026,11 @@
             ` : ""}
           ` : `<span class="text-[11px] text-slate-500">কোনো ফাইল নেই</span>`}
         </div>
-        <div class="flex items-center gap-2 ml-auto">
-          <span class="hidden md:inline text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">🔒 শুধু ডকুমেন্ট (পাসওয়ার্ড মুক্ত)</span>
-          <button type="button" onclick="closeUniDetailModal()" class="bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-100 text-xs font-bold px-4 py-2.5 rounded-xl">বন্ধ করুন</button>
+        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto sm:ml-auto justify-end">
+          <button type="button" onclick="continueSelectingOtherUnis()" class="bg-indigo-50 dark:bg-indigo-950/70 hover:bg-indigo-100 dark:hover:bg-indigo-900 text-indigo-700 dark:text-indigo-200 border border-indigo-200 dark:border-indigo-800 text-[11px] font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 transition">
+            <i data-lucide="layers" class="w-3.5 h-3.5"></i> অন্যান্য ইউনিভার্সিটির আরও ফাইল সিলেক্ট করুন
+          </button>
+          <button type="button" onclick="closeUniDetailModal()" class="bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-100 text-xs font-bold px-4 py-2 rounded-xl">বন্ধ করুন</button>
         </div>
       `;
 
